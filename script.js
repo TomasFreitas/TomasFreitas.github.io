@@ -6,11 +6,16 @@ const faceta = document.getElementById('faceta'), abas = document.querySelector(
 const risco = document.createElement('span');
 risco.className = 'risco'; abas.append(risco);
 function revela(alvo, frase) {
-  alvo.replaceChildren(...frase.split(' ').flatMap((p, i) => {
-    const s = document.createElement('span');
-    s.textContent = p; s.style.setProperty('--i', i);
-    return [s, ' '];
-  }));
+  // quebra de linha no texto vira quebra de linha na tela
+  let i = 0;
+  alvo.replaceChildren(...frase.split('\n').flatMap((linha, n) => [
+    ...(n ? [document.createElement('br')] : []),
+    ...linha.split(' ').flatMap(p => {
+      const s = document.createElement('span');
+      s.textContent = p; s.style.setProperty('--i', i++);
+      return [s, ' '];
+    })
+  ]));
 }
 function marca() {
   const b = abas.querySelector('[aria-pressed="true"]');

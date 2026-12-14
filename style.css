@@ -265,3 +265,4 @@ main>section:not(.hero){max-width:none;padding:96px max(20px,calc((100% - 1200px
 /* dica certa para cada aparelho, e nomes do índice com altura boa para o dedo */
 .com-toque{display:none}
 @media (hover:none){.com-mouse{display:none}.com-toque{display:inline}.indice button{padding:9px 0}.indice{row-gap:0}}
+.faceta{white-space:pre-line}
