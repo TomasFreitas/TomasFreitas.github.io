@@ -14,8 +14,7 @@ nav{display:flex;gap:28px}nav a{padding:8px 0;border-bottom:2px solid transparen
 .botao:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(219,233,255,.25)}
 .grande{padding:16px 44px}
 section{max-width:1240px;margin:0 auto;padding:110px 20px}
-.rotulo{font:400 13px 'JetBrains Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--suave)}
-h2{font-size:clamp(30px,4.4vw,52px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 20px}
+h2{font-size:clamp(30px,4.4vw,52px);line-height:1.15;letter-spacing:-.02em;margin:0 0 20px}
 .sub{color:var(--suave);max-width:54ch;margin-bottom:32px}
 
 .hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:20px;min-height:calc(100svh - 76px);padding-block:24px}
@@ -153,11 +152,9 @@ footer{text-align:center;padding:100px 20px 80px;border-top:1px solid var(--linh
 
 .feitos h4 small{display:block;margin-bottom:2px;color:var(--suave);font:600 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
 
-/* Blocos: cada seção ocupa sua faixa, com fundo alternado, linha e número */
-main{counter-reset:bloco}
-main>section:not(.hero){counter-increment:bloco;max-width:none;padding:96px max(20px,calc((100% - 1200px)/2));border-top:1px solid var(--linha);scroll-margin-top:76px}
-#projetos,#tecnologias{background:#0b0b10}
-main>section:not(.hero)>.rotulo::before,.fixo>.rotulo::before{content:"0" counter(bloco);color:#7fb2ff;margin-right:14px}
+/* Blocos: cada seção ocupa sua faixa, com fundo alternado e linha */
+main>section:not(.hero){max-width:none;padding:96px max(20px,calc((100% - 1200px)/2));border-top:1px solid var(--linha);scroll-margin-top:76px}
+#tecnologias,#robotica{background:#0b0b10}
 .palco{grid-template-columns:1fr 1.15fr;align-items:center}
 @property --brilho{syntax:'<percentage>';inherits:true;initial-value:50%}
 .feitos{transition:--brilho .4s ease-out}
@@ -202,7 +199,7 @@ main>section:not(.hero)>.rotulo::before,.fixo>.rotulo::before{content:"0" counte
 /* Galeria de projetos: rolar a página leva os cartões para o lado */
 main>section#projetos{padding:0;--beira:max(20px,calc((100vw - 1200px)/2))}
 .fixo{padding:64px 0}
-.fixo>.rotulo,.fixo>h2,.fixo>.chamariz{padding-inline:var(--beira)}
+.fixo>h2,.fixo>.chamariz{padding-inline:var(--beira)}
 .fixo>h2{margin-bottom:4px}
 .chamariz{color:var(--suave)}
 .pista{position:relative;display:flex;align-items:flex-start;gap:clamp(20px,3vw,44px);padding:24px var(--beira)}
@@ -238,3 +235,6 @@ main>section#projetos{padding:0;--beira:max(20px,calc((100vw - 1200px)/2))}
   .fixo .pista .projeto{width:clamp(290px,min(30vw,46vh),440px);gap:14px}
   .fixo .pista .info>p{font-size:15px}
 }
+/* o nome da tecnologia não disputa com o título da seção */
+.leitura h3{font-size:26px;line-height:1.3}
+.leitura h3:empty{display:none}
