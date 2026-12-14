@@ -143,3 +143,20 @@ footer{text-align:center;padding:100px 20px 80px;border-top:1px solid var(--linh
 .retrato::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(circle 300px at var(--lx) var(--ly),#4f9dff,transparent 100%)}
 @keyframes surgir{from{opacity:0;filter:brightness(0) blur(8px)}}
 @keyframes respirar{to{scale:1.035}}
+
+/* Contato */
+#contato{text-align:left;padding:90px max(20px,calc((100% - 1200px)/2)) 40px;scroll-margin-top:60px}
+.contatos{list-style:none;margin:36px 0 0;padding:0}
+.contatos li{border-bottom:1px solid var(--linha);transition:opacity .25s}
+.contatos a{display:flex;align-items:center;gap:22px;padding:20px 4px;color:#fff;text-decoration:none;transition:color .25s,padding .35s cubic-bezier(.2,.7,.3,1)}
+.contatos i{width:28px;height:28px;flex:none;background:currentColor;-webkit-mask:var(--icone) center/contain no-repeat;mask:var(--icone) center/contain no-repeat;transition:transform .35s}
+.contatos b{font-size:clamp(30px,3.6vw,46px);line-height:1;letter-spacing:-.03em}
+.contatos span{margin-left:auto;color:var(--suave);font:400 15px 'JetBrains Mono',monospace}
+.contatos em{font-style:normal;font-size:30px;transition:transform .35s}
+.contatos:hover li,.contatos:focus-within li{opacity:.35}
+.contatos li:hover,.contatos li:focus-within{opacity:1}
+.contatos a:hover,.contatos a:focus-visible{color:var(--tom);padding-inline:22px}
+.contatos a:hover i,.contatos a:focus-visible i{transform:scale(1.2) rotate(-8deg)}
+.contatos a:hover em,.contatos a:focus-visible em{transform:translate(6px,-6px)}
+.fim{margin-top:40px;color:var(--suave);font-size:14px}
+@media (max-width:600px){.contatos span{display:none}.contatos em{margin-left:auto}}
