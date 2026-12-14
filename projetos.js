@@ -47,6 +47,15 @@
   janela.addEventListener('close', agenda);
   new IntersectionObserver(es => { visivel = es[0].isIntersecting; agenda(); }, { threshold: .35 }).observe(vitrine);
 
+  // no computador, a lista fica no meio da altura da tela do projeto, não do bloco com o texto
+  const lista = vitrine.querySelector('.escolhas'), moldura = obras[0].querySelector('.moldura');
+  const alinha = () => {
+    const lado = getComputedStyle(vitrine).gridTemplateColumns.split(' ').length > 1;
+    lista.style.marginTop = lado ? (moldura.offsetHeight - lista.offsetHeight) / 2 + 'px' : '';
+  };
+  new ResizeObserver(alinha).observe(moldura);
+  document.fonts.ready.then(alinha);
+
   // a tela inclina e a luz segue o mouse, como na foto do topo
   if (!calmo) obras.forEach(o => {
     const m = o.querySelector('.moldura');

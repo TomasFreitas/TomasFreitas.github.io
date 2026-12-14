@@ -251,7 +251,7 @@ main>section:not(.hero){max-width:none;padding:96px max(20px,calc((100% - 1200px
 }
 @media (prefers-reduced-motion:reduce){.moldura,.obra .moldura img{transition:none}.vitrine.rodando .escolhas [aria-current="true"]::after,.obra .desc span{animation:none}}
 /* a tela cabe na altura da janela, com o texto logo abaixo */
-@media (min-width:861px){.palco-proj{width:min(100%,calc((100svh - 440px)*1.6),760px);justify-self:end}.mais-proj{margin-top:28px}}
+@media (min-width:861px){.palco-proj{width:min(100%,max(540px,calc((100svh - 440px)*1.6)),760px);justify-self:end}.mais-proj{margin-top:28px}}
 .moldura button{white-space:nowrap}
 .obra .links span,.mais-proj span{margin-left:4px}
 /* celular: nome centralizado e a borda de cima da foto some aos poucos, sem corte */
@@ -261,3 +261,4 @@ main>section:not(.hero){max-width:none;padding:96px max(20px,calc((100% - 1200px
     -webkit-mask-image:radial-gradient(ellipse 50% 62% at 50% 46%,#000 42%,transparent 100%),linear-gradient(transparent,#000 22%,#000 62%,transparent 98%);
     mask-image:radial-gradient(ellipse 50% 62% at 50% 46%,#000 42%,transparent 100%),linear-gradient(transparent,#000 22%,#000 62%,transparent 98%)}
 }
+@media (min-width:861px){.vitrine{align-items:start}}
