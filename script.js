@@ -70,15 +70,30 @@ todos('.marco').forEach(el => el.addEventListener('pointermove', e => {
   el.style.setProperty('--y', e.clientY - r.top + 'px');
 }));
 
-// A foto do topo e a luz sobre ela seguem o cursor
-const retrato = document.querySelector('.retrato');
-if (!calmo) document.querySelector('.hero').addEventListener('pointermove', e => {
+// A foto do topo e a luz sobre ela seguem o cursor; sem mouse (celular), seguem o dedo e, parados, passeiam sozinhos
+const retrato = document.querySelector('.retrato'), topoHero = document.querySelector('.hero');
+let ultimoToque = -Infinity;
+function luz(x, y) {
   const r = retrato.getBoundingClientRect();
-  retrato.style.setProperty('--dx', (e.clientX / innerWidth - .5).toFixed(3));
-  retrato.style.setProperty('--dy', (e.clientY / innerHeight - .5).toFixed(3));
-  retrato.style.setProperty('--lx', e.clientX - r.left + 'px');
-  retrato.style.setProperty('--ly', e.clientY - r.top + 'px');
-});
+  retrato.style.setProperty('--dx', (x / innerWidth - .5).toFixed(3));
+  retrato.style.setProperty('--dy', (y / innerHeight - .5).toFixed(3));
+  retrato.style.setProperty('--lx', x - r.left + 'px');
+  retrato.style.setProperty('--ly', y - r.top + 'px');
+}
+if (!calmo) {
+  topoHero.addEventListener('pointermove', e => { luz(e.clientX, e.clientY); if (e.pointerType !== 'mouse') ultimoToque = performance.now(); });
+  topoHero.addEventListener('pointerdown', e => { luz(e.clientX, e.clientY); ultimoToque = performance.now(); });
+  topoHero.addEventListener('touchmove', e => { const t = e.touches[0]; luz(t.clientX, t.clientY); ultimoToque = performance.now(); }, { passive: true });
+  const semMouse = matchMedia('(hover: none)');
+  let vendo = true;
+  new IntersectionObserver(es => { vendo = es[0].isIntersecting; }).observe(retrato);
+  (function passeia(t) {
+    requestAnimationFrame(passeia);
+    if (!semMouse.matches || !vendo || t - ultimoToque < 2500) return;
+    const r = retrato.getBoundingClientRect();
+    luz(r.left + r.width * (.5 + .3 * Math.sin(t / 2300)), r.top + r.height * (.38 + .16 * Math.sin(t / 1700)));
+  })(0);
+}
 
 // Contato: o título vira a rede escolhida e o fundo ganha a cor dela
 const contato = document.getElementById('contato'), chamada = contato.querySelector('.chamada');

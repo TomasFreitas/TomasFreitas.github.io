@@ -118,7 +118,7 @@ footer{text-align:center;padding:100px 20px 80px;border-top:1px solid var(--linh
 /* a foto surge do escuro, respira devagar e acompanha o cursor */
 .retrato{position:relative;isolation:isolate;--dx:0;--dy:0;--lx:70%;--ly:35%}
 .retrato img{translate:calc(var(--dx)*18px) calc(var(--dy)*12px);transition:translate .6s cubic-bezier(.2,.7,.3,1);animation:surgir 1.8s ease-out both,respirar 9s ease-in-out 1.8s infinite alternate}
-.retrato::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(circle 300px at var(--lx) var(--ly),#4f9dff,transparent 100%)}
+.retrato::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(circle min(300px,32vw) at var(--lx) var(--ly),#4f9dff,transparent 100%)}
 @keyframes surgir{from{opacity:0;filter:brightness(0) blur(8px)}}
 @keyframes respirar{to{scale:1.035}}
 
