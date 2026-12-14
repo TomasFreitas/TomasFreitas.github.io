@@ -102,6 +102,24 @@ try {
     }));
   }
 
+// guarda a altura do texto mais longo, para o bloco não mudar de tamanho a cada troca
+  function reserva(alvo, frases) {
+    let largura = 0;
+    const mede = () => {
+      if (alvo.clientWidth === largura) return;
+      largura = alvo.clientWidth;
+      const c = alvo.cloneNode();
+      c.removeAttribute('id'); c.setAttribute('aria-hidden', 'true');
+      c.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;min-height:0;width:${largura}px`;
+      alvo.after(c);
+      alvo.style.minHeight = Math.max(...frases.map(f => (c.textContent = f, c.offsetHeight))) + 'px';
+      c.remove();
+    };
+    new ResizeObserver(mede).observe(alvo);
+    document.fonts.ready.then(() => { largura = 0; mede(); });
+  }
+  reserva(texto, itens.map(t => t.texto));
+
   let ativa = -1, afunda = -1, ate = 0, quieto = -Infinity, proxima = 0, inicio = 0;
   function escolhe(i, demo) {
     if (!demo) quieto = performance.now();

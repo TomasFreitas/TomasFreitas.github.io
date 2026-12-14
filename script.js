@@ -25,6 +25,24 @@ todos('.facetas button').forEach(botao => ['click', 'pointerenter'].forEach(ev =
 new ResizeObserver(marca).observe(abas);
 document.fonts.ready.then(marca);
 
+// guarda a altura do texto mais longo, para o bloco não mudar de tamanho a cada troca
+function reserva(alvo, frases) {
+  let largura = 0;
+  const mede = () => {
+    if (alvo.clientWidth === largura) return;
+    largura = alvo.clientWidth;
+    const c = alvo.cloneNode();
+    c.removeAttribute('id'); c.setAttribute('aria-hidden', 'true');
+    c.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;min-height:0;width:${largura}px`;
+    alvo.after(c);
+    alvo.style.minHeight = Math.max(...frases.map(f => (c.textContent = f, c.offsetHeight))) + 'px';
+    c.remove();
+  };
+  new ResizeObserver(mede).observe(alvo);
+  document.fonts.ready.then(() => { largura = 0; mede(); });
+}
+reserva(faceta, [...todos('.facetas button')].map(b => b.dataset.texto));
+
 // Entrada dos blocos
 const olho = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('visto'); olho.unobserve(e.target); }
