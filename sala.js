@@ -259,45 +259,48 @@ try {
 
   const robo = grupo(); robo.userData = { alvo: '#sobre', nome: 'Sobre mim' };
   const corpo = grupo(0, 0, 0, robo); corpo.scale.setScalar(1.55);
-  const rosa = mat('#ec3f96', { roughness: .4 }), amarelo = mat('#f4c21f', { roughness: .45 }), preto = mat('#15161c', { roughness: .55 });
+  const chassi = mat('#1c1e27', { roughness: .35, metalness: .3 }), amarelo = mat('#f4c21f', { roughness: .45 }), preto = mat('#15161c', { roughness: .55 });
   const rodas = [];
   [-.5, .5].forEach(z => {
     const r = grupo(-.34, .27, z, corpo); rodas.push(r);
     const lado = Math.sign(z);
     peca(new THREE.TorusGeometry(.19, .08, 16, 40), mat('#121318', { roughness: .95 }), 0, 0, 0, r).scale.z = 1.25;
     for (let i = 0; i < 20; i++) { const a = i * Math.PI / 10; bloco(.035, .022, .19, '#1d1e25', Math.cos(a) * .268, Math.sin(a) * .268, 0, r, .005).rotation.z = a; }
-    cil(.135, .135, .15, amarelo, 0, 0, 0, r).rotation.x = Math.PI / 2;
-    [0, 1, 2].forEach(k => bloco(.035, .2, .02, '#c99a0e', 0, 0, lado * .082, r).rotation.z = k * Math.PI / 3);
+    cil(.135, .135, .15, mat('#eef1f8'), 0, 0, 0, r).rotation.x = Math.PI / 2;
+    [0, 1, 2].forEach(k => bloco(.035, .2, .02, '#9aa3b8', 0, 0, lado * .082, r).rotation.z = k * Math.PI / 3);
     cil(.035, .035, .03, metal('#dfe5f0'), 0, 0, lado * .095, r).rotation.x = Math.PI / 2;
     bloco(.44, .17, .14, amarelo, -.22, .27, z * .62, corpo, .04); // motor
   });
   // Chassi recortado: traseira larga, pescoço fino e cabeça dos sensores
-  const forma = new THREE.Shape([[-.56, -.27], [.05, -.27], [.26, -.11], [.6, -.11], [.7, -.34], [.94, -.34], [.94, .34], [.7, .34], [.6, .11], [.26, .11], [.05, .27], [-.56, .27]]
+  const forma = new THREE.Shape([[-.56, -.27], [.05, -.27], [.26, -.11], [.54, -.11], [.8, -.42], [.96, -.42], [.96, .42], [.8, .42], [.54, .11], [.26, .11], [.05, .27], [-.56, .27]]
     .map(([x, y]) => new THREE.Vector2(x, y)));
-  peca(new THREE.ExtrudeGeometry(forma, { depth: .05, bevelThickness: .015, bevelSize: .015, bevelSegments: 2 }), rosa, 0, .17, 0, corpo).rotation.x = -Math.PI / 2;
+  peca(new THREE.ExtrudeGeometry(forma, { depth: .05, bevelThickness: .015, bevelSize: .015, bevelSegments: 2 }), chassi, 0, .17, 0, corpo).rotation.x = -Math.PI / 2;
   // Bateria
   bloco(.4, .17, .46, preto, -.3, .33, 0, corpo, .03);
   // Placa controladora com chips, pinos e porta USB
-  bloco(.42, .035, .36, mat('#1463b5', { roughness: .35 }), .14, .26, 0, corpo, .008);
+  bloco(.42, .035, .36, mat('#c4232f', { roughness: .35 }), .14, .26, 0, corpo, .008);
   bloco(.16, .04, .07, '#0b0c10', .12, .3, .05, corpo, .006);
   bloco(.11, .08, .1, metal('#cfd6e4'), -.02, .31, -.09, corpo, .008);
+  [-.13, .13].forEach(x => bloco(.07, .07, .07, mat('#1f9d55'), .14 + x, .31, -.14, corpo, .008)); // bornes
   [-.15, .15].forEach(z => bloco(.34, .06, .03, '#0b0c10', .15, .3, z, corpo, .004));
   [.26, .31].forEach(x => bola(.016, brilho('#3ee6b0', 3), x, .29, -.07, corpo));
   // Sensores de linha na frente, em arco
-  bloco(.17, .035, .6, mat('#0d0e14', { roughness: .4 }), .82, .25, 0, corpo, .008);
-  for (let i = 0; i < 7; i++) { const z = -.24 + i * .08; bloco(.045, .03, .045, brilho('#4fb8ff', 2.5), .88 - z * z * 1.1, .28, z, corpo, .008); }
-  [[.74, -.27], [.74, .27], [.9, -.29], [.9, .29]].forEach(([x, z]) => cil(.018, .018, .03, metal('#dfe5f0'), x, .245, z, corpo));
+  bloco(.15, .035, .74, mat('#0d0e14', { roughness: .4 }), .82, .25, 0, corpo, .008);
+  for (let i = 0; i < 7; i++) { const z = -.3 + i * .1; bloco(.045, .03, .045, brilho('#4fb8ff', 2.5), .88 - z * z * 1.1, .28, z, corpo, .008); }
+  [[.8, -.36], [.8, .36], [.92, -.37], [.92, .37]].forEach(([x, z]) => cil(.018, .018, .03, mat('#eef1f8'), x, .245, z, corpo));
   bola(.07, metal('#eee'), .76, .09, 0, corpo); // roda boba
   // Fios
   fio([[.02, .31, .1], [-.08, .52, .16], [-.28, .43, .1]], '#e23b4a', .012, corpo);
   fio([[.05, .31, .12], [-.1, .48, .24], [-.45, .36, .28]], '#f4c21f', .012, corpo);
-  fio([[.34, .3, .05], [.55, .4, .03], [.78, .28, .06]], '#2b2d36', .012, corpo);
-  fio([[.34, .3, -.05], [.55, .37, -.04], [.78, .28, -.06]], '#dfe5f0', .012, corpo);
+  ['#8a5a2b', '#e23b4a', '#ff8a1f', '#f4c21f', '#2fa866', '#2f7bff'].forEach((cor, i) => {
+    const z = -.045 + i * .018;
+    fio([[.33, .3, z], [.5, .4, z], [.68, .34, z], [.8, .28, z]], cor, .009, corpo);
+  });
   // Aerofólio com o nome da equipe
-  [-.17, .17].forEach(z => bloco(.05, .42, .05, rosa, -.55, .43, z, corpo, .01).rotation.z = .25);
+  [-.17, .17].forEach(z => bloco(.05, .42, .05, chassi, -.55, .43, z, corpo, .01).rotation.z = .25);
   const asa = grupo(-.62, .66, 0, corpo); asa.rotation.z = .2;
-  bloco(.24, .045, .78, rosa, 0, 0, 0, asa, .015);
-  [-.4, .4].forEach(z => bloco(.26, .13, .035, rosa, 0, .03, z, asa, .012));
+  bloco(.24, .045, .78, chassi, 0, 0, 0, asa, .015);
+  [-.4, .4].forEach(z => bloco(.26, .13, .035, chassi, 0, .03, z, asa, .012));
   const nome = textura(512, 128, g => { g.fillStyle = '#16171d'; g.fillRect(0, 0, 512, 128); g.fillStyle = '#fff'; g.font = '800 92px Manrope, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ARES', 256, 70); });
   const placa = plano(.68, .17, nome, 0, .025, 0, asa); placa.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
 
