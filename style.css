@@ -167,10 +167,10 @@ main>section:not(.hero){counter-increment:bloco;max-width:none;padding:96px max(
 #projetos,#tecnologias{background:#0b0b10}
 main>section:not(.hero)>.rotulo::before{content:"0" counter(bloco);color:#7fb2ff;margin-right:14px}
 .palco{grid-template-columns:1fr 1.15fr;align-items:center}
-@property --lx{syntax:'<percentage>';inherits:true;initial-value:50%}
-.feitos{transition:--lx .4s ease-out}
+@property --brilho{syntax:'<percentage>';inherits:true;initial-value:50%}
+.feitos{transition:--brilho .4s ease-out}
 .convite b{display:block;font-size:clamp(96px,10vw,140px);font-weight:700;line-height:1.05;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:transparent;
-  background:radial-gradient(circle 110px at var(--lx) 45%,#fff1cf,#c9983f 100%);-webkit-background-clip:text;background-clip:text}
+  background:radial-gradient(circle 110px at var(--brilho) 45%,#fff1cf,#c9983f 100%);-webkit-background-clip:text;background-clip:text}
 .convite p{font-size:22px;font-weight:700}
 .convite span{display:block;margin-top:12px;color:var(--suave);max-width:24ch}
 /* o total fica no meio do espaço livre ao lado da lista */

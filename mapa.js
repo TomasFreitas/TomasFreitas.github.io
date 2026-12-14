@@ -116,9 +116,9 @@
   if (!calmo) {
     texto.addEventListener('pointermove', e => {
       const r = texto.getBoundingClientRect();
-      texto.style.setProperty('--lx', ((e.clientX - r.left) / r.width) * 100 + '%');
+      texto.style.setProperty('--brilho', ((e.clientX - r.left) / r.width) * 100 + '%');
     });
-    texto.addEventListener('pointerleave', () => texto.style.removeProperty('--lx'));
+    texto.addEventListener('pointerleave', () => texto.style.removeProperty('--brilho'));
   }
 
   // Cada estado cresce no próprio lugar; os menores crescem mais
