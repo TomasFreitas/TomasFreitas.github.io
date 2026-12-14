@@ -2,44 +2,25 @@
 (() => {
   const raiz = document.querySelector('.premios');
   if (!raiz) return;
-  const O = 'ouro', P = 'prata', D = 'extra';
-  // [ano, competição, resultado, tipo]
-  const TJR = 'Torneio Juvenil de Robótica', OBR = 'Olimpíada Brasileira de Robótica',
-        ITR = 'International Tournament of Robots', MNR = 'Mostra Nacional de Robótica';
-  const de = (ano, comp, tipo, ...r) => r.map(t => [ano, comp, t, tipo]);
   const LOCAIS = {
-    pb: { nome: 'Paraíba', cidades: 'João Pessoa, Patos, Catolé do Rocha e Cabedelo', premios: [
-      ...de('2026', TJR + ', estadual', O, 'Sumô 1,5 kg', 'Sumô Controlado 1,5 kg', 'Resgate no Plano', 'Resgate de Alto Risco'),
-      ...de('2025', TJR + ', estadual', O, 'Sumô 1,5 kg'),
-      ...de('2024', TJR + ', estadual', O, 'Sumô 1,5 kg', 'Resgate no Plano', 'Cabo de Guerra'),
-      ...de('2024', OBR, O, 'Campeão regional de Resgate', 'Campeão estadual de Resgate'),
-      ...de('2024', 'Robotec Paraíba', O, 'Sumô 1,5 kg', 'Resgate', 'Sumô 500 g Controlado'),
-      ...de('2024', 'Robotec Paraíba', P, '2º lugar, Sumô 500 g Autônomo', '2º lugar, Cabo de Guerra'),
-      ...de('2024', 'IFPB', D, 'Destaque do Ano pelo desempenho em competições'),
-      ...de('2023', TJR + ', estadual', O, 'Sumô 1,5 kg', 'Resgate no Plano'),
-      ...de('2023', OBR, O, 'Campeão regional de Resgate', 'Campeão estadual de Resgate'),
-      ...de('2023', 'Simpósio de Pesquisa e Inovação do IFPB', O, 'Campeão geral da Mostra de Robótica'),
-      ...de('2023', 'IFPB', D, 'Homenagem da Reitora'),
-      ...de('2022', 'IFPB', D, 'Destaque do Ano pelo desempenho em competições'),
-      ...de('2026', TJR + ', etapa Catolé do Rocha', O, 'Sumô 1,5 kg', 'Resgate no Plano'),
-      ...de('2026', TJR + ', etapa Patos', O, 'Sumô 1,5 kg')] },
-    cl: { nome: 'Chile', cidades: 'Santiago', premios: [
-      ...de('2026', ITR, O, 'Sumô 1,5 kg', 'Resgate no Plano', 'Resgate de Alto Risco'),
-      ...de('2026', ITR, P, '2º lugar, Cabo de Guerra')] },
-    ma: { nome: 'Maranhão', cidades: 'São Luís', premios: de('2026', 'Liga Nacional de Robótica', O, 'Sumô 1,5 kg') },
-    ce: { nome: 'Ceará', cidades: 'Fortaleza', premios: de('2026', 'CONNEPI', O, 'Sumô 1,5 kg') },
-    sp: { nome: 'São Paulo', cidades: 'São Paulo', premios: de('2025', TJR + ', nacional', P, 'Vice-campeão, Sumô 1,5 kg') },
-    go: { nome: 'Goiás', cidades: 'Goiânia', premios: [
-      ...de('2024', OBR + ', nacional', D, '4º lugar do Brasil', 'Prêmio de Divulgação Científica', 'Classificado para o Super Regional das Américas e o Mundial da RoboCup 2025'),
-      ...de('2024', MNR, D, 'Finalista nacional')] },
-    ba: { nome: 'Bahia', cidades: 'Salvador', premios: [
-      ...de('2023', OBR + ', nacional', D, 'Melhor Estratégia de Resgate', '8º lugar do Brasil'),
-      ...de('2023', MNR, D, 'Finalista nacional e bolsa CNPq Júnior')] },
-    outras: { nome: 'Online', cidades: 'Competições disputadas a distância', premios: [
-      ...de('2023', ITR, O, 'Sumô 1,5 kg'),
-      ...de('2023', ITR, P, '2º lugar, Resgate no Plano'),
-      ...de('2022', ITR, P, '2º lugar, Viagem ao Centro da Terra'),
-      ...de('2022', TJR + ', nacional', P, 'Vice-campeão, Viagem ao Centro da Terra')] }
+    pb: ['Paraíba', [
+      ['Torneio Juvenil de Robótica', 'Campeão 13 vezes, em estaduais e etapas, de 2023 a 2026'],
+      ['Olimpíada Brasileira de Robótica', 'Bicampeão regional e estadual de Resgate'],
+      ['Robotec Paraíba', 'Campeão no Sumô 1,5 kg, no Resgate e no Sumô 500 g. Dois segundos lugares, em 2024'],
+      ['Instituto Federal da Paraíba', 'Campeão geral da Mostra de Robótica, destaque do ano e homenagem da Reitora']]],
+    cl: ['Chile', [['International Tournament of Robots, 2026', 'Campeão no Sumô, no Resgate no Plano e no Resgate de Alto Risco. 2º no Cabo de Guerra']]],
+    ma: ['Maranhão', [['Liga Nacional de Robótica, 2026', 'Campeão no Sumô 1,5 kg']]],
+    ce: ['Ceará', [['CONNEPI, 2026', 'Campeão no Sumô 1,5 kg']]],
+    sp: ['São Paulo', [['Torneio Juvenil de Robótica, 2025', 'Vice-campeão nacional no Sumô 1,5 kg']]],
+    go: ['Goiás', [
+      ['Olimpíada Brasileira de Robótica, 2024', 'Finalista nacional: 4º lugar do Brasil, Prêmio de Divulgação Científica e vaga na RoboCup 2025'],
+      ['Mostra Nacional de Robótica, 2024', 'Finalista nacional']]],
+    ba: ['Bahia', [
+      ['Olimpíada Brasileira de Robótica, 2023', 'Finalista nacional: 8º lugar do Brasil e Melhor Estratégia de Resgate'],
+      ['Mostra Nacional de Robótica, 2023', 'Finalista nacional e bolsa CNPq Júnior']]],
+    online: ['Online', [
+      ['International Tournament of Robots, 2023', 'Campeão no Sumô e 2º no Resgate no Plano'],
+      ['Torneios de 2022', 'Vice-campeão nacional na Viagem ao Centro da Terra']]]
   };
   // [local, cidade, lon, lat, deslocamento do rótulo (x, y), âncora]
   const PINS = [
@@ -48,7 +29,7 @@
     ['ma', 'São Luís', -44.30, -2.53], ['ce', 'Fortaleza', -38.54, -3.73], ['ba', 'Salvador', -38.50, -12.97],
     ['go', 'Goiânia', -49.25, -16.69], ['sp', 'São Paulo', -46.63, -23.55], ['cl', 'Santiago', -70.65, -33.45]];
 
-  const svg = raiz.querySelector('svg'), painel = raiz.querySelector('.painel-premios');
+  const svg = raiz.querySelector('svg'), lista = raiz.querySelector('.lugares');
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const xy = (lon, lat) => [(lon + 82) * 10 * Math.cos(15 * Math.PI / 180), (13 - lat) * 10];
   const cria = (tag, attrs, pai = svg) => {
@@ -57,7 +38,7 @@
     return pai.appendChild(el);
   };
   const inteiro = svg.getAttribute('viewBox').split(' ').map(Number);
-  let vista = [...inteiro], local = null, ano = '', quadro = 0;
+  let vista = [...inteiro], local = null, quadro = 0;
 
   const arco = cria('path', { class: 'arco' });
   const pins = PINS.map(([uf, cidade, lon, lat, dx = 0, dy = -1.3, ancora = 'middle']) => {
@@ -93,7 +74,7 @@
     quadro = requestAnimationFrame(passo);
   };
   const enquadrar = uf => {
-    if (!uf || uf === 'outras') return [...inteiro];
+    if (!uf || uf === 'online') return [...inteiro];
     const meus = pins.filter(p => p.uf === uf);
     const media = k => meus.reduce((s, p) => s + p[k], 0) / meus.length;
     if (uf === 'pb') return [media('x') + 2 - 31, media('y') - 25, 62, 50];
@@ -103,31 +84,17 @@
     return [(ax + bx) / 2 - larg / 2, (ay + by) / 2 - alt / 2, larg, alt];
   };
 
-  const doAno = uf => LOCAIS[uf].premios.filter(p => !ano || p[0] === ano);
-  const item = ([a, comp, res, tipo]) => `<li class="${tipo}"><b>${res}</b><small>${comp}${a ? ' · ' + a : ''}</small></li>`;
+  lista.innerHTML = Object.entries(LOCAIS).map(([uf, [nome, feitos]]) =>
+    `<li data-uf="${uf}"><button type="button" aria-expanded="false">${nome}</button><div class="feitos"><dl>${
+      feitos.map(([c, t]) => `<dt>${c}</dt><dd>${t}</dd>`).join('')}</dl></div></li>`).join('');
 
   const atualizar = () => {
-    const ativos = Object.keys(LOCAIS).filter(uf => doAno(uf).length);
-    if (local && !ativos.includes(local)) local = null;
-    raiz.querySelectorAll('[data-uf]').forEach(el => {
-      el.classList.toggle('apagado', !ativos.includes(el.dataset.uf));
-      el.classList.toggle('aceso', el.dataset.uf === local);
-      if (el.tagName === 'BUTTON') { el.disabled = !ativos.includes(el.dataset.uf); el.setAttribute('aria-pressed', el.dataset.uf === local); }
-    });
-    raiz.querySelectorAll('[data-ano]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ano === ano));
-    svg.classList.toggle('perto', !!local && local !== 'outras');
-    if (local) {
-      const l = LOCAIS[local], lista = doAno(local);
-      painel.innerHTML = `<h3>${l.nome}</h3><p>${l.cidades ? l.cidades + ' · ' : ''}${lista.length} ${lista.length > 1 ? 'premiações' : 'premiação'}</p><ul>${lista.map(item).join('')}</ul>`;
-    } else {
-      const total = ativos.reduce((s, uf) => s + doAno(uf).length, 0);
-      painel.innerHTML = `<h3>${ano || '2022 a 2026'}</h3><p>${total} premiações. Escolha um local no mapa.</p><ol>${ativos.map(uf =>
-        `<li><button type="button" data-ir="${uf}"><span>${LOCAIS[uf].nome}</span><b>${doAno(uf).length}</b><i style="width:${Math.max(4, doAno(uf).length / doAno(ativos[0]).length * 100)}%"></i></button></li>`).join('')}</ol>`;
-    }
-    painel.scrollTop = 0;
+    raiz.querySelectorAll('[data-uf]').forEach(el => el.classList.toggle('aceso', el.dataset.uf === local));
+    lista.querySelectorAll('li').forEach(li => li.firstChild.setAttribute('aria-expanded', li.dataset.uf === local));
+    svg.classList.toggle('perto', !!local && local !== 'online');
     // arco da Paraíba até o local escolhido
     arco.removeAttribute('d');
-    if (local && local !== 'pb' && local !== 'outras') {
+    if (local && local !== 'pb' && local !== 'online') {
       const [ax, ay] = xy(-37.3, -7), b = pins.find(p => p.uf === local);
       const mx = (ax + b.x) / 2, my = (ay + b.y) / 2 - Math.hypot(b.x - ax, b.y - ay) * .28;
       arco.setAttribute('d', `M${ax} ${ay}Q${mx} ${my} ${b.x} ${b.y}`);
@@ -135,14 +102,13 @@
     voar(enquadrar(local));
   };
 
-  const escolher = uf => { local = local === uf ? null : uf; atualizar(); };
   raiz.addEventListener('click', e => {
-    const a = e.target.closest('[data-ano]'), ir = e.target.closest('[data-ir]'), uf = e.target.closest('[data-uf]');
-    if (a) { ano = a.dataset.ano; atualizar(); }
-    else if (ir) escolher(ir.dataset.ir);
-    else if (uf && !uf.classList.contains('apagado')) escolher(uf.dataset.uf);
-    else if (e.target.closest('svg')) { local = null; atualizar(); }
+    const alvo = e.target.closest('button, path.premiado, .pin');
+    if (alvo) { const uf = alvo.closest('[data-uf]').dataset.uf; local = local === uf ? null : uf; }
+    else if (e.target.closest('svg')) local = null;
+    else return;
+    atualizar();
   });
   new ResizeObserver(desenhar).observe(svg);
-  atualizar();
+  desenhar();
 })();
