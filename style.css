@@ -39,10 +39,6 @@ h1 span{display:block;color:#7fb2ff}
 .cena.sem3d{background:url(assets/foto.jpg) center/contain no-repeat}
 .dica{position:absolute;bottom:0;left:0;right:0;text-align:center;font:400 12px 'JetBrains Mono',monospace;color:var(--suave)}
 
-.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 24px;margin-top:30px}
-.projeto.destaque{grid-column:1/-1;display:grid;grid-template-columns:1.7fr 1fr;gap:32px;align-items:center}
-.destaque .info h3{font-size:clamp(32px,3.6vw,46px);margin-top:0}
-.projeto.viva.destaque{display:flex}
 .projeto{display:flex;flex-direction:column;min-width:0}
 .tela{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--linha);background:var(--sup);transition:box-shadow .35s,border-color .35s}
 .tela:hover{border-color:#6c7a99;box-shadow:0 0 40px rgba(180,205,255,.25)}
@@ -50,9 +46,8 @@ h1 span{display:block;color:#7fb2ff}
 .tela:hover img{transform:scale(1.03)}
 .tela button{position:absolute;right:14px;bottom:14px;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#fff;color:#000;font:700 14px Manrope,sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 .tela iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
-.projeto.viva{grid-column:1/-1}.projeto.viva .tela{aspect-ratio:auto;height:min(75vh,680px)}
 .projeto .chips,.projeto .links{margin-top:12px}
-.projeto h3{font-size:24px;margin-top:16px}.projeto h3 a:hover{color:#7fb2ff}
+.projeto h3 a:hover{color:#7fb2ff}
 .projeto p{color:var(--suave)}
 .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips li{font:400 12px 'JetBrains Mono',monospace;border:1px solid var(--linha);border-radius:6px;padding:5px 10px}
@@ -85,8 +80,6 @@ footer{text-align:center;padding:100px 20px 80px;border-top:1px solid var(--linh
   .hero{grid-template-columns:1fr}
   .hero{min-height:0}
   nav{display:none}
-  .grade{grid-template-columns:1fr}.projeto.destaque{display:flex}
-  .projeto.viva .tela{aspect-ratio:auto}
   section{padding-block:70px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.surge{opacity:1;transform:none}}
@@ -165,7 +158,7 @@ footer{text-align:center;padding:100px 20px 80px;border-top:1px solid var(--linh
 main{counter-reset:bloco}
 main>section:not(.hero){counter-increment:bloco;max-width:none;padding:96px max(20px,calc((100% - 1200px)/2));border-top:1px solid var(--linha);scroll-margin-top:76px}
 #projetos,#tecnologias{background:#0b0b10}
-main>section:not(.hero)>.rotulo::before{content:"0" counter(bloco);color:#7fb2ff;margin-right:14px}
+main>section:not(.hero)>.rotulo::before,.fixo>.rotulo::before{content:"0" counter(bloco);color:#7fb2ff;margin-right:14px}
 .palco{grid-template-columns:1fr 1.15fr;align-items:center}
 @property --brilho{syntax:'<percentage>';inherits:true;initial-value:50%}
 .feitos{transition:--brilho .4s ease-out}
@@ -177,41 +170,6 @@ main>section:not(.hero)>.rotulo::before{content:"0" counter(bloco);color:#7fb2ff
 .feitos{display:flex;flex-direction:column;justify-content:center}
 .convite{text-align:center}.convite span{margin-inline:auto}
 
-/* Carrossel de projetos */
-.carrossel{grid-column:1/-1;min-width:0;overflow:hidden;margin:-16px -40px 0;padding:40px 40px 0}
-.pista{display:grid;justify-items:center;touch-action:pan-y}
-.carrossel .projeto{grid-area:1/1;width:calc((100% - 72px)/3);translate:calc(var(--o,0)*(100% + 36px));
-  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;
-  transition:translate .7s cubic-bezier(.3,.7,.2,1),transform .25s ease-out,opacity .4s}
-.carrossel .projeto>*{transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s}
-.carrossel .tela{box-shadow:0 14px 30px rgba(0,0,0,.55);animation:flutuar 6s ease-in-out infinite alternate}
-.carrossel .projeto:nth-child(2n) .tela{animation-delay:-3s}
-.carrossel .tela::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle 220px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent)}
-.carrossel .projeto:hover .tela{transform:translateZ(70px) scale(1.03);box-shadow:0 34px 60px rgba(0,0,0,.7),0 0 40px rgba(127,178,255,.22)}
-.carrossel .projeto:hover .tela::after{opacity:1}
-.carrossel .projeto:hover h3{transform:translateZ(55px)}
-.carrossel .projeto:hover>p,.carrossel .projeto:hover .chips{transform:translateZ(32px)}
-.carrossel .projeto.longe{opacity:0;pointer-events:none}
-.carrossel.aberto .projeto.viva{width:100%;translate:0;transform:none}
-.carrossel.aberto .projeto.viva .tela{animation:none;transform:none}
-.carrossel.aberto .projeto:not(.viva){opacity:0;pointer-events:none}
-@keyframes flutuar{from{translate:0 -5px}to{translate:0 7px}}
-.carrossel{position:relative}
-.pista{cursor:grab}.pista:active{cursor:grabbing}
-.seta{position:absolute;top:113px;z-index:4;width:64px;height:64px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(20,20,28,.28);backdrop-filter:blur(18px) saturate(1.3);color:rgba(255,255,255,.75);cursor:pointer;transition:translate .25s ease-out,scale .25s,background .25s,color .25s}
-.seta.ant{left:8px}.seta.prox{right:8px}
-.seta>svg{grid-area:1/1;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.seta .ponta{width:20px;height:20px;stroke:currentColor;stroke-width:1.5}
-.relogio{width:64px;height:64px;rotate:-90deg}
-.relogio circle{stroke:rgba(255,255,255,.35);stroke-width:1;stroke-dasharray:100;animation:encher 4.5s linear infinite paused}
-.na-tela .relogio circle{animation-play-state:running}
-.carrossel:hover .relogio circle,.carrossel:focus-within .relogio circle,.carrossel.aberto .relogio circle{animation-play-state:paused}
-@keyframes encher{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
-.seta:hover,.seta:focus-visible{scale:1.06;background:rgba(40,40,52,.45);color:#fff}
-.seta:hover .ponta{animation:atravessa .45s ease-out}
-.seta:active{scale:.94}
-@keyframes atravessa{45%{translate:var(--ida,12px) 0;opacity:0}46%{translate:calc(var(--ida,12px)*-1) 0;opacity:0}}
-.seta.ant{--ida:-12px}
 /* altura fixa: a lista não pode se mexer quando o texto ao lado muda de tamanho */
 @media (min-width:861px){.escolha{height:540px;align-items:stretch}.lugares{align-self:center}.feitos{min-height:0;overflow-y:auto}.feitos>div{margin-block:auto}.feitos{justify-content:flex-start}}
 
@@ -224,13 +182,6 @@ main>section:not(.hero)>.rotulo::before{content:"0" counter(bloco);color:#7fb2ff
   main>section:not(.hero){scroll-margin-top:110px;padding-block:64px}
 }
 @media (max-width:860px){
-  /* um projeto por vez */
-  .carrossel{margin:-16px -20px 0;padding:30px 20px 0}
-  .carrossel .projeto{width:100%}
-  .seta{top:104px;width:44px;height:44px;background:rgba(14,14,20,.55)}
-  .relogio{width:44px;height:44px}
-  .seta.ant{left:6px}.seta.prox{right:6px}
-
   /* mapa em cima, cidades em linha e os prêmios embaixo */
   .palco{grid-template-columns:minmax(0,1fr)}
   .palco svg{height:420px}
@@ -248,4 +199,48 @@ main>section:not(.hero)>.rotulo::before{content:"0" counter(bloco);color:#7fb2ff
 
   .redes{gap:22px}
   .redes a{font-size:12px;min-width:48px}
+}
+
+/* Galeria de projetos: rolar a página leva os cartões para o lado */
+main>section#projetos{padding:0;--beira:max(20px,calc((100vw - 1200px)/2))}
+.fixo{padding:64px 0}
+.fixo>.rotulo,.fixo>h2{padding-inline:var(--beira)}
+.pista{display:flex;align-items:flex-start;gap:clamp(20px,3vw,44px);padding:24px var(--beira);counter-reset:projeto}
+.pista .projeto{flex:none;width:min(84vw,440px);gap:18px;counter-increment:projeto}
+.pista .tela{box-shadow:0 18px 40px rgba(0,0,0,.6);transform:perspective(900px) rotateY(var(--torce,0deg));transition:box-shadow .35s,border-color .35s,translate .35s cubic-bezier(.2,.7,.3,1)}
+.pista .projeto:hover .tela{translate:0 -10px;box-shadow:0 34px 60px rgba(0,0,0,.7),0 0 40px rgba(127,178,255,.22)}
+.info h3{display:flex;align-items:baseline;gap:14px;font-size:24px}
+.info h3::before{content:counter(projeto,decimal-leading-zero);font-size:40px;font-weight:800;letter-spacing:-.04em;color:#7fb2ff}
+.info>p{color:var(--suave);margin-top:4px;line-height:1.5}
+.info .chips,.info .links{margin-top:10px}
+.info .links{color:#fff}
+.mais{flex:none;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding-inline:20px;font-size:22px;font-weight:700;white-space:nowrap}
+.mais .botao{font-size:16px}
+
+/* travada: ocupa a tela e os cartões alternam em cima e embaixo */
+.galeria.presa .fixo{position:sticky;top:var(--topo,76px);height:calc(100svh - var(--topo,76px));overflow:clip;display:flex;flex-direction:column;justify-content:center;padding:0}
+.galeria.presa .pista{width:max-content;will-change:transform}
+.galeria.presa .projeto{width:clamp(300px,min(32vw,58vh),480px)}
+.galeria.presa .projeto:nth-child(odd){margin-top:44px}
+.galeria.presa .projeto:nth-child(even){flex-direction:column-reverse}
+/* sem travar (celular): fila de arrastar */
+.galeria:not(.presa) .pista{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--beira);scrollbar-width:none}
+.galeria:not(.presa) .pista>*{scroll-snap-align:start}
+.galeria:not(.presa) .projeto{flex-direction:column-reverse;justify-content:flex-end}
+
+.janela{width:min(1100px,94vw);height:min(720px,88vh);margin:auto;padding:0;border:1px solid var(--linha);border-radius:14px;background:var(--sup);color:#fff;overflow:hidden}
+.janela[open]{display:flex;flex-direction:column}
+.janela::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(8px)}
+.janela form{display:flex;justify-content:flex-end;padding:8px}
+.janela button{min-height:40px;padding:0 18px;border:0;border-radius:99px;background:#fff;color:#000;font:700 14px Manrope,sans-serif;cursor:pointer}
+.janela iframe{flex:1;width:100%;border:0;background:#fff}
+/* telas baixas: tudo menor para os cartões caberem inteiros */
+@media (min-width:861px) and (max-height:760px){
+  .galeria.presa h2{font-size:32px;margin-bottom:0}
+  .galeria.presa .pista{padding-block:12px}
+  .galeria.presa .projeto{width:320px;gap:12px}
+  .galeria.presa .projeto:nth-child(odd){margin-top:24px}
+  .galeria.presa .info h3{font-size:20px}.galeria.presa .info h3::before{font-size:30px}
+  .galeria.presa .info>p{font-size:15px}
+  .galeria.presa .chips{display:none}
 }

@@ -14,15 +14,16 @@ const olho = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .12 });
 todos('.surge').forEach(el => olho.observe(el));
 
-// Projeto rodando dentro da própria página
+// Projeto rodando em uma janela por cima da própria página
+const janela = document.querySelector('.janela');
 todos('[data-ao-vivo]').forEach(tela => tela.querySelector('button').addEventListener('click', () => {
   const q = document.createElement('iframe');
   q.src = tela.dataset.aoVivo; q.title = tela.querySelector('img').alt;
-  tela.append(q);
-  tela.closest('.projeto').classList.add('viva');
-  tela.scrollIntoView({ block: 'center' });
+  janela.append(q);
+  janela.showModal();
   q.focus();
 }));
+janela?.addEventListener('close', () => janela.querySelector('iframe')?.remove());
 
 // Brilho nos cartões
 todos('.marco').forEach(el => el.addEventListener('pointermove', e => {
