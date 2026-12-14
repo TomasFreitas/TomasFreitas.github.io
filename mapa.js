@@ -3,7 +3,7 @@
   const raiz = document.querySelector('.premios');
   if (!raiz) return;
   const O = 'ouro', P = 'prata', D = 'extra';
-  // [ano ('' = sem ano informado), competição, resultado, tipo]
+  // [ano, competição, resultado, tipo]
   const TJR = 'Torneio Juvenil de Robótica', OBR = 'Olimpíada Brasileira de Robótica',
         ITR = 'International Tournament of Robots', MNR = 'Mostra Nacional de Robótica';
   const de = (ano, comp, tipo, ...r) => r.map(t => [ano, comp, t, tipo]);
@@ -21,8 +21,8 @@
       ...de('2023', 'Simpósio de Pesquisa e Inovação do IFPB', O, 'Campeão geral da Mostra de Robótica'),
       ...de('2023', 'IFPB', D, 'Homenagem da Reitora'),
       ...de('2022', 'IFPB', D, 'Destaque do Ano pelo desempenho em competições'),
-      ...de('', TJR + ', etapa Catolé do Rocha', O, 'Sumô 1,5 kg', 'Resgate no Plano'),
-      ...de('', TJR + ', etapa Patos', O, 'Sumô 1,5 kg')] },
+      ...de('2026', TJR + ', etapa Catolé do Rocha', O, 'Sumô 1,5 kg', 'Resgate no Plano'),
+      ...de('2026', TJR + ', etapa Patos', O, 'Sumô 1,5 kg')] },
     cl: { nome: 'Chile', cidades: 'Santiago', premios: [
       ...de('2026', ITR, O, 'Sumô 1,5 kg', 'Resgate no Plano', 'Resgate de Alto Risco'),
       ...de('2026', ITR, P, '2º lugar, Cabo de Guerra')] },
@@ -35,7 +35,7 @@
     ba: { nome: 'Bahia', cidades: 'Salvador', premios: [
       ...de('2023', OBR + ', nacional', D, 'Melhor Estratégia de Resgate', '8º lugar do Brasil'),
       ...de('2023', MNR, D, 'Finalista nacional e bolsa CNPq Júnior')] },
-    outras: { nome: 'Outras', cidades: '', premios: [
+    outras: { nome: 'Online', cidades: 'Competições disputadas a distância', premios: [
       ...de('2023', ITR, O, 'Sumô 1,5 kg'),
       ...de('2023', ITR, P, '2º lugar, Resgate no Plano'),
       ...de('2022', ITR, P, '2º lugar, Viagem ao Centro da Terra'),
