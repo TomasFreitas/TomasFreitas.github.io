@@ -52,49 +52,6 @@ try {
   bloco(.12, .22, 10, '#3a4170', -4.96, .12, 0); bloco(10, .22, .12, '#3a4170', 0, .12, -4.96);
   bloco(.08, .08, 10, brilho('#4f7dff'), -4.96, 6.1, 0); bloco(10, .08, .08, brilho('#b45cff'), 0, 6.1, -4.96);
 
-  // Janela em arco: noite no sertão, com lua, serras e mandacarus
-  const janela = grupo(-4.98, 3.55, -2.85);
-  janela.rotation.y = Math.PI / 2;
-  const vista = textura(600, 725, g => {
-    g.beginPath(); g.moveTo(0, 725); g.lineTo(0, 300); g.arc(300, 300, 300, Math.PI, 0); g.lineTo(600, 725); g.clip();
-    const ceu = g.createLinearGradient(0, 0, 0, 725);
-    [[0, '#070b26'], [.5, '#1d2766'], [.78, '#6a4a8f'], [1, '#e08a72']].forEach(([p, c]) => ceu.addColorStop(p, c));
-    g.fillStyle = ceu; g.fillRect(0, 0, 600, 725);
-    for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(255,255,255,${.25 + (i % 6) * .13})`; g.beginPath(); g.arc((i * 137.5) % 600, (i * 83) % 430, .8 + (i % 4) * .5, 0, 7); g.fill(); }
-    const halo = g.createRadialGradient(405, 215, 40, 405, 215, 190);
-    halo.addColorStop(0, 'rgba(255,238,200,.55)'); halo.addColorStop(1, 'rgba(255,238,200,0)');
-    g.fillStyle = halo; g.fillRect(200, 20, 400, 400);
-    g.fillStyle = '#fff1cf'; g.beginPath(); g.arc(405, 215, 66, 0, 7); g.fill();
-    g.fillStyle = 'rgba(200,180,150,.35)'; [[385, 195, 15], [428, 232, 11], [408, 250, 7]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); });
-    const serra = (cor, pontos) => { g.fillStyle = cor; g.beginPath(); g.moveTo(0, 725); pontos.forEach(([x, y]) => g.lineTo(x, y)); g.lineTo(600, 725); g.fill(); };
-    serra('#3d2d66', [[0, 560], [90, 505], [170, 540], [290, 470], [380, 535], [470, 500], [600, 555]]);
-    serra('#221a45', [[0, 610], [130, 580], [240, 620], [360, 575], [480, 625], [600, 590]]);
-    serra('#0d0a1f', [[0, 670], [160, 650], [320, 675], [460, 655], [600, 672]]);
-    // mandacarus
-    g.strokeStyle = '#0d0a1f'; g.lineCap = 'round'; g.lineJoin = 'round';
-    const braco = (l, ...p) => { g.lineWidth = l; g.beginPath(); g.moveTo(...p[0]); p.slice(1).forEach(q => g.lineTo(...q)); g.stroke(); };
-    braco(30, [105, 680], [105, 470]); braco(19, [105, 590], [58, 590], [58, 522]); braco(19, [105, 560], [150, 560], [150, 498]);
-    braco(20, [505, 680], [505, 560]); braco(13, [505, 625], [540, 625], [540, 582]); braco(13, [505, 645], [474, 645], [474, 612]);
-  });
-  peca(new THREE.PlaneGeometry(2.4, 2.9), new THREE.MeshBasicMaterial({ map: vista, transparent: true, toneMapped: false }), 0, .25, .02, janela);
-  const moldura = mat('#c89a6b', { roughness: .45 });
-  peca(new THREE.TorusGeometry(1.24, .085, 12, 64, Math.PI), moldura, 0, .5, .06, janela);
-  [-1.24, 1.24].forEach(x => bloco(.17, 1.75, .16, moldura, x, -.34, .06, janela));
-  bloco(.06, 2.9, .07, moldura, 0, .25, .05, janela); bloco(2.4, .06, .07, moldura, 0, .5, .05, janela);
-  bloco(2.85, .14, .46, moldura, 0, -1.25, .2, janela);
-  // Vasos no peitoril
-  [[-.82, .2], [.85, .15]].forEach(([x, r]) => {
-    cil(r * .8, r * .62, r * 1.3, '#c9674a', x, -1.18 + r * .65, .28, janela);
-    bola(r * .62, '#2fa866', x, -1.18 + r * 1.75, .28, janela).scale.set(.75, 1.5, .75);
-  });
-  // Luar entrando no quarto
-  const luar = textura(256, 256, g => {
-    const l = g.createLinearGradient(0, 0, 256, 0); l.addColorStop(0, 'rgba(150,180,255,.3)'); l.addColorStop(1, 'rgba(150,180,255,0)');
-    g.fillStyle = l; g.beginPath(); g.moveTo(0, 40); g.lineTo(256, 0); g.lineTo(256, 256); g.lineTo(0, 216); g.fill();
-  });
-  const faixa = peca(new THREE.PlaneGeometry(3.6, 2.8), new THREE.MeshBasicMaterial({ map: luar, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }), -3.15, .025, -2.65);
-  faixa.rotation.x = -Math.PI / 2; faixa.castShadow = faixa.receiveShadow = false;
-
   // ---------- Bancada ----------
   const monitores = grupo(); monitores.userData = { alvo: '#projetos', nome: 'Projetos' };
   const tampo = '#b98a5e';
@@ -187,6 +144,7 @@ try {
 
   // ---------- Troféus e medalhas ----------
   const trofeus = grupo(); trofeus.userData = { alvo: '#robotica', nome: 'Títulos' };
+  trofeus.position.z = -1.3; // centraliza a estante na parede
   [2.55, 4.15].forEach(y => { bloco(.95, .1, 4.4, '#b98a5e', -4.52, y, 1.6, trofeus); [-.3, 3.5].forEach(z => bloco(.6, .09, .09, metal('#333'), -4.7, y - .1, z, trofeus)); });
   const perfil = [[0, 0], [.1, 0], [.07, .08], [.05, .28], [.11, .34], [.24, .48], [.3, .72], [.33, .9], [.29, .9], [.26, .72], [.18, .52], [0, .46]].map(p => new THREE.Vector2(...p));
   [[2.6, .2, 1, '#f5b83d'], [2.6, 1.5, 1.3, '#f5b83d'], [2.6, 2.85, .85, '#d5dbe6'], [4.2, .7, .9, '#c57a3d'], [4.2, 2.3, 1.15, '#f5b83d']].forEach(([y, z, s, cor]) => {
