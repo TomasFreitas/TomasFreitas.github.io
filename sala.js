@@ -215,7 +215,7 @@ try {
   bloco(6.55, .04, 5.55, '#222845', 1.3, 0, 1.6, sala, .015);
   peca(new THREE.PlaneGeometry(6.4, 5.4), mat('#fff', { map: tapete, roughness: .8 }), 1.3, .03, 1.6).rotation.x = -Math.PI / 2;
 
-  const robo = grupo(); robo.userData = { alvo: '#sobre', nome: 'Sobre mim' };
+  const robo = grupo(); robo.userData = { alvo: '#inicio', nome: 'Sobre mim' };
   const corpo = grupo(0, 0, 0, robo); corpo.scale.setScalar(.75);
   const chassi = mat('#1c1e27', { roughness: .35, metalness: .3 }), amarelo = mat('#f4c21f', { roughness: .45 }), preto = mat('#15161c', { roughness: .55 });
   const rodas = [];

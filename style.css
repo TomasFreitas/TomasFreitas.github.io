@@ -18,13 +18,20 @@ section{max-width:1240px;margin:0 auto;padding:110px 20px}
 h2{font-size:clamp(30px,4.4vw,52px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 20px}
 .sub{color:var(--suave);max-width:54ch;margin-bottom:32px}
 
-.hero{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:20px;min-height:calc(100svh - 76px);padding-block:24px}
-h1{font-size:clamp(40px,5.6vw,76px);line-height:1.18;letter-spacing:-.03em}
-.palavra{display:block;overflow:hidden;height:1.18em}
-.palavra b{display:inline-block;color:#7fb2ff;transition:transform .35s,opacity .35s}
-.palavra b.sai{transform:translateY(-100%);opacity:0}
-.palavra b.entra{transform:translateY(100%);opacity:0;transition:none}
-.ola{font-size:21px;margin-top:30px}.papel{color:var(--suave);font-size:19px;max-width:32ch;margin:6px 0 28px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:20px;min-height:calc(100svh - 76px);padding-block:24px}
+h1{font-size:clamp(68px,10.5vw,150px);line-height:.95;letter-spacing:-.045em}
+h1 span{display:block;color:#7fb2ff}
+.papel{color:var(--suave);font-size:20px;max-width:34ch;margin:22px 0 30px}
+.facetas{display:flex;flex-wrap:wrap;gap:22px}
+.facetas button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;color:var(--suave);font:600 16px Manrope,sans-serif;cursor:pointer}
+.facetas button[aria-pressed="true"]{color:#fff;border-color:#7fb2ff}
+.faceta{min-height:3.2em;max-width:44ch;margin:14px 0 26px;font-size:18px}
+.acoes{display:flex;flex-wrap:wrap;gap:14px}
+.retrato{position:relative;justify-self:center;width:min(100%,460px,calc((100svh - 140px)*.8));aspect-ratio:4/5;border-radius:24px;overflow:hidden}
+.retrato img,.retrato canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.retrato canvas{touch-action:pan-y}
+.retrato.vivo img{opacity:0}
+#oficina .cena{max-width:min(760px,calc(100svh - 270px));margin:auto}
 .cena{position:relative;aspect-ratio:1/1;width:100%;max-height:calc(100svh - 110px)}
 #sala{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
 #sala:active{cursor:grabbing}
@@ -69,15 +76,12 @@ h1{font-size:clamp(40px,5.6vw,76px);line-height:1.18;letter-spacing:-.03em}
 .painel p{color:var(--suave)}.painel .resumo{margin-top:8px;max-width:68ch}.painel .cargo{color:#fff;margin-top:2px}
 
 
-.sobre{display:grid;grid-template-columns:.8fr 1fr;gap:56px;align-items:center}
-.foto img{width:100%;display:block;border-radius:20px}
-.sobre h3{margin:24px 0 6px}
 footer{text-align:center;padding:100px 20px 80px;border-top:1px solid var(--linha)}
 
 .surge{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}.surge.visto{opacity:1;transform:none}
 
 @media(max-width:920px){
-  .hero,.sobre{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr}
   .hero{min-height:0}
   nav{display:none}
   .grade{grid-template-columns:1fr}.projeto.destaque{display:flex}
@@ -130,3 +134,5 @@ footer{text-align:center;padding:100px 20px 80px;border-top:1px solid var(--linh
 .lista{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .sem3d .oficina{display:none}.sem3d .lista{position:static;width:auto;height:auto;clip-path:none;display:flex;flex-wrap:wrap;gap:12px;list-style:none;padding:0}
 @media (max-width:860px){.oficina{grid-template-columns:1fr;text-align:center}.leitura p{margin-inline:auto}}
+/* no celular a foto vem logo depois do nome */
+@media (max-width:920px){.hero .quem{display:contents}.hero{gap:0}.hero h1{order:-2}.hero .retrato{order:-1;width:min(100%,340px,42svh);margin:20px auto 0}.hero .papel{margin:20px 0}.hero .facetas{gap:16px}}

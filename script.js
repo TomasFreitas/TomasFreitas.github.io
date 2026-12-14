@@ -1,19 +1,12 @@
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const todos = s => document.querySelectorAll(s);
 
-// Palavra que troca no título
-const palavra = document.getElementById('palavra');
-const lista = ['software.', 'robôs.', 'jogos.', 'produtos.'];
-let n = 0;
-if (!calmo) setInterval(() => {
-  palavra.classList.add('sai');
-  setTimeout(() => {
-    palavra.textContent = lista[++n % lista.length];
-    palavra.classList.replace('sai', 'entra');
-    palavra.offsetWidth; // força o navegador a aplicar o estado antes de animar
-    palavra.classList.remove('entra');
-  }, 350);
-}, 2200);
+// Assuntos sobre o Tomás, no topo
+const faceta = document.getElementById('faceta');
+todos('.facetas button').forEach(botao => ['click', 'pointerenter'].forEach(ev => botao.addEventListener(ev, () => {
+  todos('.facetas button').forEach(b => b.setAttribute('aria-pressed', b === botao));
+  faceta.textContent = botao.dataset.texto;
+})));
 
 // Entrada dos blocos
 const olho = new IntersectionObserver(es => es.forEach(e => {
