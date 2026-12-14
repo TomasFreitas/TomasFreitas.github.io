@@ -40,3 +40,22 @@ if (!calmo) document.querySelector('.hero').addEventListener('pointermove', e =>
   retrato.style.setProperty('--lx', e.clientX - r.left + 'px');
   retrato.style.setProperty('--ly', e.clientY - r.top + 'px');
 });
+
+// Contato: o título vira a rede escolhida e o fundo ganha a cor dela
+const contato = document.getElementById('contato'), chamada = contato.querySelector('.chamada');
+const titulo = document.getElementById('chamada'), sub = document.getElementById('chamada-sub');
+const padrao = [titulo.textContent, sub.textContent];
+let espera;
+function mostra(t, s, cor) {
+  contato.style.setProperty('--luz', cor);
+  clearTimeout(espera);
+  if (titulo.textContent === t) return chamada.classList.remove('troca');
+  chamada.classList.add('troca');
+  espera = setTimeout(() => { titulo.textContent = t; sub.textContent = s; chamada.classList.remove('troca'); }, calmo ? 0 : 200);
+}
+contato.querySelectorAll('.redes a').forEach(a => {
+  const entra = () => mostra(a.dataset.titulo, a.dataset.sub, getComputedStyle(a).getPropertyValue('--tom'));
+  const sai = () => mostra(...padrao, '#16233d');
+  a.addEventListener('pointerenter', entra); a.addEventListener('focus', entra);
+  a.addEventListener('pointerleave', sai); a.addEventListener('blur', sai);
+});
