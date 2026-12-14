@@ -254,3 +254,10 @@ main>section:not(.hero){max-width:none;padding:96px max(20px,calc((100% - 1200px
 @media (min-width:861px){.palco-proj{width:min(100%,calc((100svh - 440px)*1.6),760px);justify-self:end}.mais-proj{margin-top:28px}}
 .moldura button{white-space:nowrap}
 .obra .links span,.mais-proj span{margin-left:4px}
+/* celular: nome centralizado e a foto sobe por trás dele, com a luz sumindo sem corte */
+@media (max-width:920px){
+  .hero h1{text-align:center;position:relative;z-index:1;margin-top:8px}
+  .hero .retrato{height:54svh;margin-top:-64px;
+    -webkit-mask-image:radial-gradient(ellipse 52% 50% at 50% 54%,#000 52%,transparent 100%);
+    mask-image:radial-gradient(ellipse 52% 50% at 50% 54%,#000 52%,transparent 100%)}
+}
