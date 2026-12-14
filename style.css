@@ -73,6 +73,21 @@ h1{font-size:clamp(40px,5.6vw,76px);line-height:1.18;letter-spacing:-.03em}
 .marco{border:1px solid var(--linha);border-radius:18px;padding:30px;background:radial-gradient(380px circle at var(--x,-500px) var(--y,-500px),rgba(127,178,255,.2),transparent 60%),var(--sup)}
 .marco strong{display:block;font-size:clamp(52px,7vw,92px);line-height:1;letter-spacing:-.04em}
 .marco h3{font-size:26px;line-height:1.25}.marco p{color:var(--suave)}
+.marco p{margin-top:8px}
+.historico{font-size:26px;margin:48px 0 16px}
+.comps{display:grid;gap:12px}
+.comp{border:1px solid var(--linha);border-radius:18px;background:var(--sup)}
+.comp summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px;cursor:pointer;list-style:none}
+.comp summary::-webkit-details-marker{display:none}
+.comp summary::after{content:"+";font-size:30px;color:var(--suave);transition:transform .3s}
+.comp[open] summary::after{transform:rotate(45deg)}
+.comp b{display:block;font-size:20px}.comp small{color:var(--suave);font-size:15px}
+.anos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;padding:4px 26px 28px}
+.anos h4{font:400 13px 'JetBrains Mono',monospace;letter-spacing:.12em;margin-bottom:10px;color:var(--suave)}
+.anos ul{list-style:none;padding:0}
+.anos li{position:relative;padding:5px 0 5px 22px}
+.anos li::before{content:"";position:absolute;left:0;top:13px;width:10px;height:10px;border-radius:50%;background:#7fb2ff}
+.anos li.ouro::before{background:#e3ad45}.anos li.prata::before{background:#c3ccd8}
 .marco.ouro{grid-column:span 2;background:linear-gradient(135deg,#c98a2b,#6b3f0c);border-color:#d9a24a}
 .marco.ouro h3{font-size:clamp(30px,4.4vw,54px)}.marco.ouro p{color:#fff}
 

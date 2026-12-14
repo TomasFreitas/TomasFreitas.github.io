@@ -213,8 +213,8 @@ try {
       g.fillStyle = '#555'; [[100, 455], [500, 455]].forEach(([a, b]) => g.fillRect(a, b, 140, 2));
     }), x, y, -4.91);
   };
-  certificado(3.6, 4.75, ['Campeão Sul-Americano', 'de Robótica'], 'Chile');
-  certificado(3.6, 2.95, ['Olimpíada Brasileira', 'de Robótica'], 'Medalhista');
+  certificado(3.6, 4.75, ['International Tournament', 'of Robots'], 'Três vezes campeão, Chile 2026');
+  certificado(3.6, 2.95, ['Olimpíada Brasileira', 'de Robótica'], 'Bicampeão Estadual');
 
   // Prateleira com livros
   bloco(3.4, .1, .55, '#b98a5e', -1.1, 4.55, -4.72);
