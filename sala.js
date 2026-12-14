@@ -187,24 +187,24 @@ try {
     bola(.11, '#0b0c10', Math.cos(a) * .72, .14, Math.sin(a) * .72, cad);
   }
 
-  // ---------- Troféus ----------
+  // ---------- Troféus e medalhas ----------
   const trofeus = grupo(); trofeus.userData = { alvo: '#robotica', nome: 'Títulos' };
-  bloco(.95, .1, 3.6, '#8a6a4a', -4.52, 3.0, 1.9, trofeus);
+  [2.55, 4.15].forEach(y => { bloco(.95, .1, 4.4, '#b98a5e', -4.52, y, 1.6, trofeus); [-.3, 3.5].forEach(z => bloco(.6, .09, .09, metal('#333'), -4.7, y - .1, z, trofeus)); });
   const perfil = [[0, 0], [.1, 0], [.07, .08], [.05, .28], [.11, .34], [.24, .48], [.3, .72], [.33, .9], [.29, .9], [.26, .72], [.18, .52], [0, .46]].map(p => new THREE.Vector2(...p));
-  [[.8, 1, '#d5dbe6'], [1.9, 1.45, '#f5b83d'], [3, .9, '#c57a3d']].forEach(([z, e, cor]) => {
-    const t = grupo(-4.5, 3.05, z, trofeus); t.scale.setScalar(e);
+  [[2.6, .2, 1, '#f5b83d'], [2.6, 1.5, 1.3, '#f5b83d'], [2.6, 2.85, .85, '#d5dbe6'], [4.2, .7, .9, '#c57a3d'], [4.2, 2.3, 1.15, '#f5b83d']].forEach(([y, z, s, cor]) => {
+    const t = grupo(-4.5, y, z, trofeus); t.scale.setScalar(s);
     const m = metal(cor, { side: THREE.DoubleSide });
-    bloco(.46, .2, .46, '#171922', 0, .1, 0, t);
+    bloco(.46, .2, .46, '#171922', 0, .1, 0, t); bloco(.02, .09, .26, metal(cor), .235, .1, 0, t);
     peca(new THREE.LatheGeometry(perfil, 40), m, 0, .2, 0, t);
     [-.31, .31].forEach(dz => peca(new THREE.TorusGeometry(.14, .026, 10, 28), m, 0, .9, dz, t).rotation.y = Math.PI / 2);
   });
-
-  // Medalhas
-  ['#f5b83d', '#d5dbe6', '#c57a3d', '#f5b83d', '#d5dbe6', '#f5b83d'].forEach((cor, i) => {
-    const z = .35 + i * .6, fita = ['#2f55d4', '#1faa62', '#c0392b'][i % 3];
-    [-.07, .07].forEach(dz => bloco(.02, .62, .09, fita, -4.93, 2.6, z + dz, trofeus).rotation.x = dz * 2.2);
-    cil(.21, .21, .05, metal(cor), -4.9, 2.15, z, trofeus).rotation.z = Math.PI / 2;
-    peca(new THREE.TorusGeometry(.14, .018, 8, 28), metal('#ffffff'), -4.87, 2.15, z, trofeus).rotation.y = Math.PI / 2;
+  // Troféu em forma de estrela
+  bloco(.4, .18, .4, '#171922', -4.5, 4.3, 3.35, trofeus); cil(.04, .04, .3, metal('#f5b83d'), -4.5, 4.52, 3.35, trofeus);
+  peca(new THREE.OctahedronGeometry(.26), metal('#f5b83d'), -4.5, 4.9, 3.35, trofeus);
+  ['#f5b83d', '#d5dbe6', '#c57a3d', '#f5b83d', '#d5dbe6', '#f5b83d', '#f5b83d'].forEach((cor, i) => {
+    const z = -.1 + i * .54, fita = ['#2f55d4', '#1faa62', '#c0392b'][i % 3];
+    [-.07, .07].forEach(dz => bloco(.02, .62, .09, fita, -4.93, 2.17, z + dz, trofeus).rotation.x = dz * 2.2);
+    cil(.21, .21, .05, metal(cor), -4.9, 1.72, z, trofeus).rotation.z = Math.PI / 2;
   });
 
   // ---------- Parede do fundo ----------
@@ -241,45 +241,55 @@ try {
   for (let i = 0; i < 14; i++) { const a = i * 2.4; const f = bola(.13, i % 2 ? '#2fa866' : '#237a4b', .1 + Math.cos(a) * .17, 4.98 + (i % 4) * .09, -4.7 + Math.sin(a) * .15); f.scale.set(1, .5, .7); f.rotation.z = a; }
 
   // ---------- Pista e robô ----------
-  const curva = new THREE.EllipseCurve(1.3, 1.6, 2.6, 2.1);
-  const tapete = textura(1024, 896, g => {
-    g.fillStyle = '#1b2040'; g.fillRect(0, 0, 1024, 896);
-    g.strokeStyle = '#262c54'; g.lineWidth = 3; for (let i = 0; i <= 1024; i += 128) { g.strokeRect(i, 0, 128, 896); g.strokeRect(0, i, 1024, 128); }
-    g.strokeStyle = '#dbe4ff'; g.lineWidth = 16; g.beginPath(); g.ellipse(512, 448, 2.6 / 6.4 * 1024, 2.1 / 5.4 * 896, 0, 0, 7); g.stroke();
-    g.fillStyle = '#1faa62'; g.fillRect(470, 40, 40, 62); g.fillRect(520, 40, 40, 62);
-    g.fillStyle = '#d23b3b'; g.fillRect(920, 420, 70, 56);
-    for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#111' : '#fff'; g.fillRect(450 + i * 16, 790, 16, 34); }
+  // Traçado do seguidor de linha: o mesmo caminho é desenhado no tapete e percorrido pelo robô
+  const curva = new THREE.CatmullRomCurve3([[-1, .1], [.8, -.45], [2.5, .2], [3.7, 0], [3.85, 1.4], [2.6, 2.05], [3.6, 3.2], [2.5, 3.7], [1, 2.95], [-.4, 3.6], [-1.25, 2.5], [-.35, 1.35]]
+    .map(([x, z]) => new THREE.Vector3(x, 0, z)), true, 'centripetal');
+  const tapete = textura(1280, 1080, g => {
+    const px = p => [(p.x + 1.9) / 6.4 * 1280, (p.z + 1.1) / 5.4 * 1080];
+    g.fillStyle = '#d7dcea'; g.fillRect(0, 0, 1280, 1080);
+    g.strokeStyle = '#b9c0d4'; g.lineWidth = 3; for (let i = 0; i <= 1280; i += 160) g.strokeRect(i, 0, 160, 1080);
+    g.strokeRect(0, 360, 1280, 360);
+    g.strokeStyle = '#0c0d12'; g.lineWidth = 26; g.lineJoin = 'round'; g.beginPath();
+    curva.getSpacedPoints(400).forEach((p, i) => i ? g.lineTo(...px(p)) : g.moveTo(...px(p))); g.closePath(); g.stroke();
+    // marcas ao longo da linha: largada, chegada e os verdes de curva da OBR
+    const marca = (t, desenha) => { const d = curva.getTangentAt(t); g.save(); g.translate(...px(curva.getPointAt(t))); g.rotate(Math.atan2(d.z, d.x)); desenha(); g.restore(); };
+    marca(.04, () => { for (let i = 0; i < 4; i++) for (let j = 0; j < 8; j++) { g.fillStyle = (i + j) % 2 ? '#0c0d12' : '#fff'; g.fillRect(i * 13 - 26, j * 13 - 52, 13, 13); } });
+    [.3, .68].forEach(t => marca(t, () => { g.fillStyle = '#12a35c'; g.fillRect(-22, 20, 44, 44); }));
+    marca(.86, () => { g.fillStyle = '#d63343'; g.fillRect(-36, -52, 72, 104); });
   });
-  peca(new THREE.PlaneGeometry(6.4, 5.4), mat('#fff', { map: tapete }), 1.3, .03, 1.6).rotation.x = -Math.PI / 2;
+  bloco(6.55, .04, 5.55, '#222845', 1.3, 0, 1.6, sala, .015);
+  peca(new THREE.PlaneGeometry(6.4, 5.4), mat('#fff', { map: tapete, roughness: .8 }), 1.3, .03, 1.6).rotation.x = -Math.PI / 2;
 
   const robo = grupo(); robo.userData = { alvo: '#sobre', nome: 'Sobre mim' };
-  const corpo = grupo(0, 0, 0, robo); corpo.scale.setScalar(1.25);
+  const corpo = grupo(0, 0, 0, robo); corpo.scale.setScalar(1.4);
   const rodas = [];
   [-.47, .47].forEach(z => {
-    const r = grupo(-.2, .27, z, corpo); rodas.push(r);
-    peca(new THREE.TorusGeometry(.2, .075, 12, 32), mat('#14151a', { roughness: .95 }), 0, 0, 0, r);
-    for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; bloco(.05, .03, .15, '#0a0a0d', Math.cos(a) * .27, Math.sin(a) * .27, 0, r).rotation.z = a; }
-    cil(.13, .13, .12, metal('#f5b83d'), 0, 0, 0, r).rotation.x = Math.PI / 2;
-    [0, 1, 2].forEach(k => bloco(.035, .24, .13, metal('#ccd'), 0, 0, 0, r).rotation.z = k * Math.PI / 3);
-    bloco(.3, .17, .17, '#f0c419', -.2, .27, z * .62, corpo);
+    const r = grupo(-.18, .26, z, corpo); rodas.push(r);
+    const lado = Math.sign(z);
+    peca(new THREE.TorusGeometry(.185, .075, 16, 40), mat('#101116', { roughness: .9 }), 0, 0, 0, r);
+    cil(.15, .15, .11, metal('#e8ecf6'), 0, 0, 0, r).rotation.x = Math.PI / 2;
+    [0, 1, 2].forEach(k => bloco(.045, .25, .02, '#20232e', 0, 0, lado * .062, r).rotation.z = k * Math.PI / 3);
+    cil(.045, .045, .04, metal('#e23b4a'), 0, 0, lado * .075, r).rotation.x = Math.PI / 2;
   });
-  bloco(1.05, .08, .7, mat('#0f9d72', { metalness: .4, roughness: .3 }), .02, .26, 0, corpo, .03);
-  [[-.28, -.24], [-.28, .24], [.28, -.24], [.28, .24]].forEach(([x, z]) => cil(.028, .028, .24, metal('#d9a441'), x, .42, z, corpo));
-  bloco(.8, .06, .62, mat('#3ee6b0', { transparent: true, opacity: .75 }), 0, .56, 0, corpo, .03);
-  bloco(.46, .05, .4, '#1656a8', -.1, .62, 0, corpo); bloco(.14, .05, .14, '#0b0c10', -.12, .66, 0, corpo);
-  for (let i = 0; i < 7; i++) [-.17, .17].forEach(z => bloco(.028, .08, .028, metal('#f5b83d'), -.28 + i * .055, .68, z, corpo, .005));
-  bloco(.11, .1, .18, metal('#ccd'), -.36, .66, -.05, corpo);
+  // Chassi e carenagem
+  bloco(.92, .16, .66, mat('#171a26', { roughness: .4 }), .02, .26, 0, corpo, .08);
+  bloco(.62, .24, .58, mat('#e23b4a', { roughness: .3, metalness: .25 }), -.08, .45, 0, corpo, .11);
+  bloco(.5, .03, .07, '#fff', -.08, .575, 0, corpo, .01);
   // Sensor ultrassônico (os "olhos")
-  bloco(.08, .22, .5, '#1656a8', .42, .7, 0, corpo);
-  [-.13, .13].forEach(z => { cil(.1, .1, .1, metal('#d5dbe6'), .5, .7, z, corpo).rotation.z = Math.PI / 2; cil(.06, .06, .02, '#0b0c10', .56, .7, z, corpo).rotation.z = Math.PI / 2; });
-  // Barra de sensores de linha e roda boba
-  bloco(.16, .05, .8, '#12131a', .66, .14, 0, corpo); bloco(.24, .04, .12, metal('#99a'), .54, .2, 0, corpo);
-  for (let i = 0; i < 6; i++) bloco(.05, .03, .05, brilho('#ff3b30', 3), .72, .18, -.3 + i * .12, corpo);
-  bola(.08, metal('#eee'), .38, .09, 0, corpo);
-  fio([[-.2, .65, .12], [.05, .92, .2], [.4, .78, .12]], '#e24b4b', .014, corpo);
-  fio([[-.15, .65, -.12], [.15, .86, -.22], [.4, .76, -.12]], '#f5b83d', .014, corpo);
-  fio([[-.3, .65, .05], [-.45, .5, .2], [.2, .22, .25], [.62, .17, .2]], '#4f7dff', .014, corpo);
-  cil(.014, .014, .38, metal('#bbb'), -.38, .8, .2, corpo); bola(.055, brilho('#ff4b4b', 3), -.38, 1.01, .2, corpo);
+  bloco(.1, .24, .5, '#1f49b8', .36, .48, 0, corpo, .03);
+  [-.13, .13].forEach(z => {
+    cil(.1, .1, .1, metal('#dfe5f0'), .44, .49, z, corpo).rotation.z = Math.PI / 2;
+    cil(.062, .062, .03, '#07080c', .495, .49, z, corpo).rotation.z = Math.PI / 2;
+    bola(.018, brilho('#ffffff', 2), .512, .515, z + .022, corpo);
+  });
+  // Barra de sensores de linha
+  [-.2, .2].forEach(z => bloco(.3, .04, .06, metal('#aab2c5'), .56, .2, z, corpo));
+  bloco(.15, .07, .76, '#11131b', .7, .13, 0, corpo, .025);
+  for (let i = 0; i < 5; i++) bloco(.06, .025, .06, brilho('#3ee6b0', 2.5), .7, .175, -.28 + i * .14, corpo, .01);
+  bola(.07, metal('#eee'), .34, .1, 0, corpo);
+  // Antena com LED
+  cil(.012, .012, .34, metal('#bbb'), -.32, .73, .2, corpo); bola(.05, brilho('#3ee6b0', 3), -.32, .92, .2, corpo);
+  const luzRobo = new THREE.PointLight('#3ee6b0', 1.2, 1.8); luzRobo.position.set(.8, .3, 0); corpo.add(luzRobo);
 
   cena.add(new THREE.HemisphereLight('#8a9bff', '#0d0a18', .8));
   const sol = new THREE.DirectionalLight('#c8d2ff', .8);
@@ -330,9 +340,9 @@ try {
   render.setAnimationLoop(agora => {
     const dt = Math.min(.05, (agora - antes) / 1000); antes = agora;
     if (!visivel) return;
-    if (!calmo) t += dt * .11;
-    const p = curva.getPoint(t % 1), d = curva.getTangent(t % 1);
-    robo.position.set(p.x, 0, p.y); robo.rotation.y = -Math.atan2(d.y, d.x);
+    if (!calmo) t += dt * .065;
+    const p = curva.getPointAt(t % 1), d = curva.getTangentAt(t % 1);
+    robo.position.set(p.x, 0, p.z); robo.rotation.y = -Math.atan2(d.z, d.x);
     if (!calmo) { rodas.forEach(r => r.rotation.z -= dt * 5); helices.forEach(h => h.rotation.x += dt * 8); }
     orbita.update();
     render.render(cena, camera);
