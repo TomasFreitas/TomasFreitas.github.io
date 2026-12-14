@@ -173,3 +173,20 @@ main>section:not(.hero)>.rotulo::before{content:"0" counter(bloco);color:#7fb2ff
 /* o total fica no meio do espaço livre ao lado da lista */
 .feitos{display:flex;flex-direction:column;justify-content:center}
 .convite{text-align:center}.convite span{margin-inline:auto}
+
+/* Carrossel de projetos */
+.carrossel{grid-column:1/-1;min-width:0;overflow:hidden;margin-top:24px}
+.pista{display:grid;justify-items:center;padding:8px 0;touch-action:pan-y}
+.carrossel .projeto{grid-area:1/1;width:min(620px,100%);cursor:pointer;
+  transform:translateX(calc(var(--o,0)*68%)) scale(calc(1 - var(--d,0)*.24));
+  transform-origin:50% 35%;filter:brightness(calc(1 - var(--d,0)*.6));
+  transition:transform .7s cubic-bezier(.3,.7,.2,1),filter .7s,opacity .5s,width .4s}
+.carrossel .projeto.ativa{cursor:auto}
+.carrossel .projeto.longe{opacity:0;pointer-events:none}
+.carrossel .projeto>:not(.tela){text-align:center;justify-content:center;transition:opacity .4s}
+.carrossel .projeto:not(.ativa)>:not(.tela){opacity:0}
+.carrossel.aberto .projeto.ativa{width:100%}
+.carrossel.aberto .projeto:not(.ativa){opacity:0;pointer-events:none}
+.setas{display:flex;justify-content:center;gap:14px;margin-top:26px}
+.setas button{width:48px;height:48px;border-radius:50%;border:1px solid var(--linha);background:none;color:#fff;font-size:20px;cursor:pointer;transition:background .25s,color .25s}
+.setas button:hover,.setas button:focus-visible{background:var(--cor);color:#000}
