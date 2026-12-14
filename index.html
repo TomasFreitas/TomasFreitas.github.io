@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script>try{if(localStorage.getItem('idioma')==='en')document.documentElement.classList.add('traduzindo')}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -24,6 +25,7 @@
   <nav aria-label="Seções">
     <a href="#inicio">Sobre</a><a href="#tecnologias">Tecnologias</a><a href="#experiencia">Trajetória</a><a href="#robotica">Robótica</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a>
   </nav>
+  <div class="idioma" role="group" aria-label="Idioma"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button></div>
   <a class="botao claro" href="https://github.com/TomasFreitas">GitHub</a>
 </header>
 <main id="conteudo">
@@ -201,6 +203,7 @@
   </ul>
   <p class="fim">Tomás Freitas, 2026</p>
 </footer>
+<script src="i18n.js"></script>
 <script src="pontos.js" defer></script>
   <script src="script.js"></script>
 <script src="projetos.js"></script>
