@@ -262,3 +262,6 @@ main>section:not(.hero){max-width:none;padding:96px max(20px,calc((100% - 1200px
     mask-image:radial-gradient(ellipse 50% 62% at 50% 46%,#000 42%,transparent 100%),linear-gradient(transparent,#000 22%,#000 62%,transparent 98%)}
 }
 @media (min-width:861px){.vitrine{align-items:start}}
+/* dica certa para cada aparelho, e nomes do índice com altura boa para o dedo */
+.com-toque{display:none}
+@media (hover:none){.com-mouse{display:none}.com-toque{display:inline}.indice button{padding:9px 0}.indice{row-gap:0}}
