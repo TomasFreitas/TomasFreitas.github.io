@@ -16,13 +16,16 @@ todos('.surge').forEach(el => olho.observe(el));
 
 // Projeto rodando em uma janela por cima da própria página
 const janela = document.querySelector('.janela');
-todos('[data-ao-vivo]').forEach(tela => tela.querySelector('button').addEventListener('click', () => {
+// um só ouvinte, para valer também nas cópias da fila
+document.addEventListener('click', e => {
+  const tela = e.target.closest('button')?.closest('[data-ao-vivo]');
+  if (!tela) return;
   const q = document.createElement('iframe');
   q.src = tela.dataset.aoVivo; q.title = tela.querySelector('img').alt;
   janela.append(q);
   janela.showModal();
   q.focus();
-}));
+});
 janela?.addEventListener('close', () => janela.querySelector('iframe')?.remove());
 
 // Brilho nos cartões
