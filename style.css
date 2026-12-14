@@ -214,3 +214,38 @@ main>section:not(.hero)>.rotulo::before{content:"0" counter(bloco);color:#7fb2ff
 .seta.ant{--ida:-12px}
 /* altura fixa: a lista não pode se mexer quando o texto ao lado muda de tamanho */
 @media (min-width:861px){.escolha{height:540px;align-items:stretch}.lugares{align-self:center}.feitos{min-height:0;overflow-y:auto}.feitos>div{margin-block:auto}.feitos{justify-content:flex-start}}
+
+/* Celular e tablet: fica no fim para valer sobre as regras do computador */
+@media (max-width:920px){
+  html{scroll-padding-top:110px}
+  .topo{flex-wrap:wrap;row-gap:4px;padding-block:10px}
+  nav{display:flex;order:3;width:100%;justify-content:space-between;gap:4px;overflow-x:auto;scrollbar-width:none}
+  nav a{padding:10px 0;font-size:clamp(11.5px,3.1vw,15px);white-space:nowrap}
+  main>section:not(.hero){scroll-margin-top:110px;padding-block:64px}
+}
+@media (max-width:860px){
+  /* um projeto por vez */
+  .carrossel{margin:-16px -20px 0;padding:30px 20px 0}
+  .carrossel .projeto{width:100%}
+  .seta{top:104px;width:44px;height:44px;background:rgba(14,14,20,.55)}
+  .relogio{width:44px;height:44px}
+  .seta.ant{left:6px}.seta.prox{right:6px}
+
+  /* mapa em cima, cidades em linha e os prêmios embaixo */
+  .palco{grid-template-columns:minmax(0,1fr)}
+  .palco svg{height:420px}
+  .premios h3{text-align:center}
+  .escolha{grid-template-columns:minmax(0,1fr);gap:20px}
+  .lugares{display:flex;flex-wrap:wrap;justify-content:center;column-gap:18px}
+  .lugares button{font-size:18px;min-height:44px}
+  .lugares .aceso button{transform:none}
+  .feitos{min-height:250px;justify-content:flex-start}
+
+  /* o teclado vem antes da explicação, para a tecla e o texto ficarem juntos */
+  .leitura{order:2}
+  .leitura h3{font-size:34px}
+  #teclado{height:300px}
+
+  .redes{gap:22px}
+  .redes a{font-size:12px;min-width:48px}
+}

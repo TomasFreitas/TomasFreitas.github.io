@@ -10,10 +10,10 @@
   // Lê os pixels do logo (ignora o fundo branco); cores escuras viram branco para aparecer no preto
   function amostra(img) {
     const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
-    const k = Math.min(Math.min(620, larg * .86) / img.naturalWidth, alt * .82 / img.naturalHeight);
+    const k = Math.min(Math.min(620, larg * (larg < 600 ? .98 : .86)) / img.naturalWidth, alt * .82 / img.naturalHeight);
     c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
     x.drawImage(img, 0, 0, c.width, c.height);
-    const d = x.getImageData(0, 0, c.width, c.height).data, passo = larg < 600 ? 3 : 4, lista = [];
+    const d = x.getImageData(0, 0, c.width, c.height).data, passo = larg < 600 ? 2 : 4, lista = [];
     for (let py = 0; py < c.height; py += passo) for (let px = 0; px < c.width; px += passo) {
       const i = (py * c.width + px) * 4, [r, v, a] = [d[i], d[i + 1], d[i + 2]];
       if (d[i + 3] < 128 || (r > 225 && v > 225 && a > 225)) continue;
@@ -39,7 +39,8 @@
 
   function pinta() {
     g.clearRect(0, 0, larg, alt);
-    for (const p of pts) { g.fillStyle = p.cor; g.fillRect(p.x - 1.3, p.y - 1.3, 2.6, 2.6); }
+    const t = larg < 600 ? 1.8 : 2.6; // no celular o logo é menor, então os pontos também
+    for (const p of pts) { g.fillStyle = p.cor; g.fillRect(p.x - t / 2, p.y - t / 2, t, t); }
   }
   function quadro() {
     requestAnimationFrame(quadro);
