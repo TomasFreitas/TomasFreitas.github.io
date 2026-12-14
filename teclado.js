@@ -6,9 +6,9 @@ try {
   const tela = document.getElementById('teclado'), nome = document.getElementById('tec-nome'), texto = document.getElementById('tec-texto');
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const itens = [...caixa.querySelectorAll('.lista li')].map(li => ({ ...li.dataset, nome: li.textContent }));
-  const colunas = Math.ceil(Math.sqrt(itens.length)), linhas = Math.ceil(itens.length / colunas);
+  const colunas = Math.ceil(itens.length / 3), linhas = Math.ceil(itens.length / colunas);
   // teclas físicas na mesma posição das teclas da tela
-  const fisicas = ['12345', 'qwert', 'asdfg', 'zxcvb'].slice(colunas > 3 ? 0 : 1).flatMap(l => [...l.slice(0, colunas)]);
+  const fisicas = ['123456', 'qwerty', 'asdfgh'].flatMap(l => [...l.slice(0, colunas)]);
 
   const render = new THREE.WebGLRenderer({ canvas: tela, antialias: true, alpha: true });
   render.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -32,7 +32,7 @@ try {
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(item.sigla, 128, 136);
     } else {
       const img = new Image();
-      img.onload = () => { const d = /mysql|django|java\.svg/.test(item.icone) ? [-3, 0, 3] : [0];
+      img.onload = () => { const d = /mysql|postgresql|django|java\.svg/.test(item.icone) ? [-3, 0, 3] : [0];
         for (const dx of d) for (const dy of d) g.drawImage(img, 30 + dx, 30 + dy, 196, 196); // engrossa só os logos de traço fino
         g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 256); t.needsUpdate = true; };
       img.src = item.icone;
@@ -46,7 +46,8 @@ try {
     const topo = new THREE.Mesh(new THREE.PlaneGeometry(.92, .92), new THREE.MeshBasicMaterial({ map: legenda(item), transparent: true, toneMapped: false }));
     topo.rotation.x = -Math.PI / 2; topo.position.y = .316;
     g.add(corpo, topo);
-    g.position.set((i % colunas - (colunas - 1) / 2) * passo, 0, (Math.floor(i / colunas) - (linhas - 1) / 2) * passo);
+    const naLinha = Math.min(colunas, itens.length - Math.floor(i / colunas) * colunas); // última fileira centralizada
+    g.position.set((i % colunas - (naLinha - 1) / 2) * passo, 0, (Math.floor(i / colunas) - (linhas - 1) / 2) * passo);
     g.userData = { i, altura: calmo ? .2 : 5 + i * .7 };
     g.position.y = g.userData.altura;
     teclado.add(g); return g;
@@ -85,9 +86,9 @@ try {
   function ajusta() {
     const { width: w, height: h } = tela.getBoundingClientRect();
     render.setSize(w, h, false);
-    const a = w / h, m = Math.max(lx, lz) * .54;
-    camera.left = -m * Math.max(1, a); camera.right = -camera.left;
-    camera.top = m * Math.max(1, 1 / a); camera.bottom = -camera.top;
+    const a = w / h, m = Math.max(lx * .57 / a, lz * .78);
+    camera.left = -m * a; camera.right = -camera.left;
+    camera.top = m; camera.bottom = -camera.top;
     camera.updateProjectionMatrix();
   }
   new ResizeObserver(ajusta).observe(tela); ajusta();
