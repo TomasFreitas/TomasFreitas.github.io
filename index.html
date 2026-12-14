@@ -59,28 +59,30 @@
     <div class="oficina">
       <div class="leitura" aria-live="polite">
         <h3 id="tec-nome"></h3>
-        <p id="tec-texto">Aperte uma tecla para conhecer cada tecnologia.</p>
+        <p id="tec-texto"></p>
+        <div class="indice" id="tec-indice"></div>
+        <p class="dica-tec">Passe o mouse nas teclas ou nos nomes, toque ou digite no seu teclado.</p>
       </div>
       <canvas id="teclado" aria-hidden="true"></canvas>
     </div>
     <ul class="lista">
-      <li data-cor="#2f6fb0" data-icone="assets/tech/python.svg" data-sigla="" data-texto="Linguagem de alto nível, de sintaxe simples e com um grande ecossistema de bibliotecas. É usada em sistemas web, automação, análise de dados, inteligência artificial e jogos, como o Cristalume.">Python</li>
-      <li data-cor="#10603f" data-icone="assets/tech/django.svg" data-sigla="" data-texto="Framework web em Python que já traz autenticação, painel administrativo, acesso ao banco de dados por ORM e proteções de segurança. Serve para construir aplicações completas sem montar essa base do zero.">Django</li>
-      <li data-cor="#d9571f" data-icone="assets/tech/java.svg" data-sigla="" data-texto="Linguagem fortemente tipada e orientada a objetos, executada na máquina virtual Java (JVM), o que permite rodar o mesmo código em diferentes sistemas. É muito usada em back-end corporativo e aplicativos Android.">Java</li>
-      <li data-cor="#3b5998" data-icone="assets/tech/c.svg" data-sigla="" data-texto="Linguagem compilada e próxima do hardware, com controle direto da memória. É a base de sistemas operacionais e de microcontroladores, como os usados em robótica.">C</li>
-      <li data-cor="#00599c" data-icone="assets/tech/cplusplus.svg" data-sigla="" data-texto="Evolução do C com classes, orientação a objetos e uma ampla biblioteca padrão, sem abrir mão do desempenho. É usada em jogos, sistemas embarcados, robótica e softwares que exigem resposta rápida.">C++</li>
-      <li data-cor="#0099c2" data-icone="assets/tech/go.svg" data-sigla="" data-texto="Linguagem compilada criada no Google, simples de ler e com concorrência nativa por meio de goroutines. É indicada para APIs, microsserviços e ferramentas de infraestrutura.">Go</li>
-      <li data-cor="#d9a800" data-icone="assets/tech/javascript.svg" data-sigla="" data-texto="Linguagem que roda no navegador e torna as páginas interativas, e que também funciona no servidor com Node.js. O Prosa e os efeitos deste portfólio são feitos com ela.">JavaScript</li>
-      <li data-cor="#2a2b31" data-icone="assets/tech/nextjs.svg" data-sigla="" data-texto="Framework baseado em React que reúne front-end e back-end no mesmo projeto, com rotas por arquivos e renderização no servidor. Resulta em páginas rápidas e mais fáceis de encontrar em buscadores.">Next.js</li>
-      <li data-cor="#d8432b" data-icone="assets/tech/html5.svg" data-sigla="" data-texto="Linguagem de marcação que define a estrutura de uma página: títulos, textos, imagens, formulários e links. É a base que o navegador interpreta e que leitores de tela percorrem.">HTML</li>
-      <li data-cor="#2456c9" data-icone="assets/tech/css3.svg" data-sigla="" data-texto="Linguagem de estilos que define cores, tipografia, posicionamento e animações de uma página. Também adapta o mesmo conteúdo a telas de computador e de celular.">CSS</li>
-      <li data-cor="#c23a22" data-icone="assets/tech/git.svg" data-sigla="" data-texto="Sistema de controle de versão que registra cada alteração do código. Permite trabalhar em ramificações, comparar mudanças e voltar a uma versão anterior quando algo dá errado.">Git</li>
-      <li data-cor="#3a3f4b" data-icone="assets/tech/github.svg" data-sigla="" data-texto="Plataforma que hospeda repositórios Git e organiza o trabalho em equipe, com revisão de código por pull requests, registro de problemas e automações. Também publica sites, como este.">GitHub</li>
-      <li data-cor="#0f8f86" data-icone="assets/tech/sql.svg" data-sigla="" data-texto="Linguagem padrão dos bancos de dados relacionais. Serve para criar tabelas, inserir, consultar, atualizar e cruzar informações entre elas.">SQL</li>
-      <li data-cor="#00678f" data-icone="assets/tech/mysql.svg" data-sigla="" data-texto="Banco de dados relacional de código aberto, conhecido pela simplicidade e pelo bom desempenho em leitura. É bastante usado em sites, lojas virtuais e sistemas web.">MySQL</li>
-      <li data-cor="#336791" data-icone="assets/tech/postgresql.svg" data-sigla="" data-texto="Banco de dados relacional de código aberto, com forte garantia de integridade, consultas avançadas, campos JSON e extensões. Atende desde aplicações pequenas até grandes volumes de dados.">PostgreSQL</li>
-      <li data-cor="#1f8f62" data-icone="assets/tech/supabase.svg" data-sigla="" data-texto="Plataforma de back-end construída sobre o PostgreSQL, que entrega banco de dados, autenticação, armazenamento de arquivos, atualizações em tempo real e APIs prontas.">Supabase</li>
-      <li data-cor="#1c1d22" data-icone="assets/tech/vercel.svg" data-sigla="" data-texto="Plataforma de hospedagem que publica a aplicação a cada envio de código, gera um endereço de prévia para cada alteração e distribui o conteúdo em servidores pelo mundo. É mantida pelos criadores do Next.js.">Vercel</li>
+      <li data-grupo="Linguagens" data-cor="#2f6fb0" data-icone="assets/tech/python.svg" data-sigla="" data-texto="Linguagem de alto nível, de sintaxe simples e com um grande ecossistema de bibliotecas. É usada em sistemas web, automação, análise de dados, inteligência artificial e jogos, como o Cristalume.">Python</li>
+      <li data-grupo="Web" data-cor="#10603f" data-icone="assets/tech/django.svg" data-sigla="" data-texto="Framework web em Python que já traz autenticação, painel administrativo, acesso ao banco de dados por ORM e proteções de segurança. Serve para construir aplicações completas sem montar essa base do zero.">Django</li>
+      <li data-grupo="Linguagens" data-cor="#d9571f" data-icone="assets/tech/java.svg" data-sigla="" data-texto="Linguagem fortemente tipada e orientada a objetos, executada na máquina virtual Java (JVM), o que permite rodar o mesmo código em diferentes sistemas. É muito usada em back-end corporativo e aplicativos Android.">Java</li>
+      <li data-grupo="Linguagens" data-cor="#3b5998" data-icone="assets/tech/c.svg" data-sigla="" data-texto="Linguagem compilada e próxima do hardware, com controle direto da memória. É a base de sistemas operacionais e de microcontroladores, como os usados em robótica.">C</li>
+      <li data-grupo="Linguagens" data-cor="#00599c" data-icone="assets/tech/cplusplus.svg" data-sigla="" data-texto="Evolução do C com classes, orientação a objetos e uma ampla biblioteca padrão, sem abrir mão do desempenho. É usada em jogos, sistemas embarcados, robótica e softwares que exigem resposta rápida.">C++</li>
+      <li data-grupo="Linguagens" data-cor="#0099c2" data-icone="assets/tech/go.svg" data-sigla="" data-texto="Linguagem compilada criada no Google, simples de ler e com concorrência nativa por meio de goroutines. É indicada para APIs, microsserviços e ferramentas de infraestrutura.">Go</li>
+      <li data-grupo="Linguagens" data-cor="#d9a800" data-icone="assets/tech/javascript.svg" data-sigla="" data-texto="Linguagem que roda no navegador e torna as páginas interativas, e que também funciona no servidor com Node.js. O Prosa e os efeitos deste portfólio são feitos com ela.">JavaScript</li>
+      <li data-grupo="Web" data-cor="#2a2b31" data-icone="assets/tech/nextjs.svg" data-sigla="" data-texto="Framework baseado em React que reúne front-end e back-end no mesmo projeto, com rotas por arquivos e renderização no servidor. Resulta em páginas rápidas e mais fáceis de encontrar em buscadores.">Next.js</li>
+      <li data-grupo="Web" data-cor="#d8432b" data-icone="assets/tech/html5.svg" data-sigla="" data-texto="Linguagem de marcação que define a estrutura de uma página: títulos, textos, imagens, formulários e links. É a base que o navegador interpreta e que leitores de tela percorrem.">HTML</li>
+      <li data-grupo="Web" data-cor="#2456c9" data-icone="assets/tech/css3.svg" data-sigla="" data-texto="Linguagem de estilos que define cores, tipografia, posicionamento e animações de uma página. Também adapta o mesmo conteúdo a telas de computador e de celular.">CSS</li>
+      <li data-grupo="Ferramentas" data-cor="#c23a22" data-icone="assets/tech/git.svg" data-sigla="" data-texto="Sistema de controle de versão que registra cada alteração do código. Permite trabalhar em ramificações, comparar mudanças e voltar a uma versão anterior quando algo dá errado.">Git</li>
+      <li data-grupo="Ferramentas" data-cor="#3a3f4b" data-icone="assets/tech/github.svg" data-sigla="" data-texto="Plataforma que hospeda repositórios Git e organiza o trabalho em equipe, com revisão de código por pull requests, registro de problemas e automações. Também publica sites, como este.">GitHub</li>
+      <li data-grupo="Dados" data-cor="#0f8f86" data-icone="assets/tech/sql.svg" data-sigla="" data-texto="Linguagem padrão dos bancos de dados relacionais. Serve para criar tabelas, inserir, consultar, atualizar e cruzar informações entre elas.">SQL</li>
+      <li data-grupo="Dados" data-cor="#00678f" data-icone="assets/tech/mysql.svg" data-sigla="" data-texto="Banco de dados relacional de código aberto, conhecido pela simplicidade e pelo bom desempenho em leitura. É bastante usado em sites, lojas virtuais e sistemas web.">MySQL</li>
+      <li data-grupo="Dados" data-cor="#336791" data-icone="assets/tech/postgresql.svg" data-sigla="" data-texto="Banco de dados relacional de código aberto, com forte garantia de integridade, consultas avançadas, campos JSON e extensões. Atende desde aplicações pequenas até grandes volumes de dados.">PostgreSQL</li>
+      <li data-grupo="Dados" data-cor="#1f8f62" data-icone="assets/tech/supabase.svg" data-sigla="" data-texto="Plataforma de back-end construída sobre o PostgreSQL, que entrega banco de dados, autenticação, armazenamento de arquivos, atualizações em tempo real e APIs prontas.">Supabase</li>
+      <li data-grupo="Ferramentas" data-cor="#1c1d22" data-icone="assets/tech/vercel.svg" data-sigla="" data-texto="Plataforma de hospedagem que publica a aplicação a cada envio de código, gera um endereço de prévia para cada alteração e distribui o conteúdo em servidores pelo mundo. É mantida pelos criadores do Next.js.">Vercel</li>
     </ul>
   </section>
 
@@ -122,78 +124,64 @@
   </section>
 
   <section id="projetos">
-    <div class="galeria">
-      <div class="fixo">
-        <h2>Projetos</h2>
-        <p class="chamariz">Todos rodam aqui, direto no navegador.</p>
-        <div class="pista">
-        <article class="projeto">
-          <div class="info">
-            <h3><a href="https://tomasfreitas.github.io/Prosa/">Prosa <span aria-hidden="true">&#8599;</span></a></h3>
-            <p>Plataforma de aprendizado de idiomas baseada em diálogos do cotidiano.</p>
-            <ul class="chips"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
-            <p class="links"><a href="https://tomasfreitas.github.io/Prosa/">Abrir</a><a href="https://github.com/TomasFreitas/Prosa">Código</a></p>
+    <h2>Projetos</h2>
+    <div class="vitrine">
+      <ol class="escolhas" aria-label="Escolha um projeto">
+        <li><button type="button" aria-current="true">Prosa</button></li>
+        <li><button type="button">Doctor Gym</button></li>
+        <li><button type="button">Cristalume</button></li>
+        <li><button type="button">Team Ares</button></li>
+        <li><button type="button">The Ronaldo Quiz</button></li>
+      </ol>
+      <div class="palco-proj">
+        <article class="obra ativa">
+          <div class="moldura" data-ao-vivo="https://tomasfreitas.github.io/Prosa/">
+            <img src="assets/prosa.png" alt="Tela de Prosa">
+            <button type="button">Testar aqui mesmo</button>
           </div>
-          <div class="tela" data-ao-vivo="https://tomasfreitas.github.io/Prosa/">
-          <img src="assets/prosa.png" alt="Tela de Prosa" loading="lazy">
-          <button type="button">Testar aqui mesmo</button>
-        </div>
+          <p class="desc">Plataforma de aprendizado de idiomas baseada em diálogos do cotidiano.</p>
+          <p class="pilha">JavaScript · HTML · CSS</p>
+          <p class="links"><a href="https://tomasfreitas.github.io/Prosa/">Abrir <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/TomasFreitas/Prosa">Código <span aria-hidden="true">&#8599;</span></a></p>
         </article>
-        <article class="projeto">
-          <div class="info">
-            <h3><a href="https://tomasfreitas.github.io/Doctor-Gym/">Doctor Gym <span aria-hidden="true">&#8599;</span></a></h3>
-            <p>Gestão de academia com acessos para recepção, professor e aluno.</p>
-            <ul class="chips"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
-            <p class="links"><a href="https://tomasfreitas.github.io/Doctor-Gym/">Abrir</a><a href="https://github.com/TomasFreitas/Doctor-Gym">Código</a></p>
+        <article class="obra">
+          <div class="moldura" data-ao-vivo="https://tomasfreitas.github.io/Doctor-Gym/">
+            <img src="assets/doctorgym.png" alt="Tela de Doctor Gym" loading="lazy">
+            <button type="button">Testar aqui mesmo</button>
           </div>
-          <div class="tela" data-ao-vivo="https://tomasfreitas.github.io/Doctor-Gym/">
-          <img src="assets/doctorgym.png" alt="Tela de Doctor Gym" loading="lazy">
-          <button type="button">Testar aqui mesmo</button>
-        </div>
+          <p class="desc">Gestão de academia com acessos para recepção, professor e aluno.</p>
+          <p class="pilha">JavaScript · HTML · CSS</p>
+          <p class="links"><a href="https://tomasfreitas.github.io/Doctor-Gym/">Abrir <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/TomasFreitas/Doctor-Gym">Código <span aria-hidden="true">&#8599;</span></a></p>
         </article>
-        <article class="projeto">
-          <div class="info">
-            <h3><a href="https://tomasfreitas.github.io/Cristalume/">Cristalume <span aria-hidden="true">&#8599;</span></a></h3>
-            <p>Jogo de plataforma 2D em pixel art, desenvolvido em Python com Pygame.</p>
-            <ul class="chips"><li>Python</li><li>Pygame</li></ul>
-            <p class="links"><a href="https://tomasfreitas.github.io/Cristalume/">Jogar</a><a href="https://github.com/TomasFreitas/Cristalume">Código</a></p>
+        <article class="obra">
+          <div class="moldura" data-ao-vivo="https://tomasfreitas.github.io/Cristalume/">
+            <img src="assets/cristalume.png" alt="Tela de Cristalume" loading="lazy">
+            <button type="button">Testar aqui mesmo</button>
           </div>
-          <div class="tela" data-ao-vivo="https://tomasfreitas.github.io/Cristalume/">
-          <img src="assets/cristalume.png" alt="Tela de Cristalume" loading="lazy">
-          <button type="button">Testar aqui mesmo</button>
-        </div>
+          <p class="desc">Jogo de plataforma 2D em pixel art, desenvolvido em Python com Pygame.</p>
+          <p class="pilha">Python · Pygame</p>
+          <p class="links"><a href="https://tomasfreitas.github.io/Cristalume/">Jogar <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/TomasFreitas/Cristalume">Código <span aria-hidden="true">&#8599;</span></a></p>
         </article>
-        <article class="projeto">
-          <div class="info">
-            <h3><a href="https://tomasfreitas.github.io/Team-Ares/">Team Ares <span aria-hidden="true">&#8599;</span></a></h3>
-            <p>Site institucional do time de robótica, desenvolvido em colaboração.</p>
-            <ul class="chips"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
-            <p class="links"><a href="https://tomasfreitas.github.io/Team-Ares/">Visitar</a><a href="https://github.com/TomasFreitas/Team-Ares">Código</a></p>
+        <article class="obra">
+          <div class="moldura" data-ao-vivo="https://tomasfreitas.github.io/Team-Ares/">
+            <img src="assets/ares.png" alt="Tela de Team Ares" loading="lazy">
+            <button type="button">Testar aqui mesmo</button>
           </div>
-          <div class="tela" data-ao-vivo="https://tomasfreitas.github.io/Team-Ares/">
-          <img src="assets/ares.png" alt="Tela de Team Ares" loading="lazy">
-          <button type="button">Testar aqui mesmo</button>
-        </div>
+          <p class="desc">Site institucional do time de robótica, desenvolvido em colaboração.</p>
+          <p class="pilha">JavaScript · HTML · CSS</p>
+          <p class="links"><a href="https://tomasfreitas.github.io/Team-Ares/">Visitar <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/TomasFreitas/Team-Ares">Código <span aria-hidden="true">&#8599;</span></a></p>
         </article>
-        <article class="projeto">
-          <div class="info">
-            <h3><a href="https://tomasfreitas.github.io/The-Ronaldo-Quiz/">The Ronaldo Quiz <span aria-hidden="true">&#8599;</span></a></h3>
-            <p>Quiz interativo com dez perguntas e pontuação em tempo real.</p>
-            <ul class="chips"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
-            <p class="links"><a href="https://tomasfreitas.github.io/The-Ronaldo-Quiz/">Jogar</a><a href="https://github.com/TomasFreitas/The-Ronaldo-Quiz">Código</a></p>
+        <article class="obra">
+          <div class="moldura" data-ao-vivo="https://tomasfreitas.github.io/The-Ronaldo-Quiz/">
+            <img src="assets/quiz.png" alt="Tela de The Ronaldo Quiz" loading="lazy">
+            <button type="button">Testar aqui mesmo</button>
           </div>
-          <div class="tela" data-ao-vivo="https://tomasfreitas.github.io/The-Ronaldo-Quiz/">
-          <img src="assets/quiz.png" alt="Tela de The Ronaldo Quiz" loading="lazy">
-          <button type="button">Testar aqui mesmo</button>
-        </div>
+          <p class="desc">Quiz interativo com dez perguntas e pontuação em tempo real.</p>
+          <p class="pilha">JavaScript · HTML · CSS</p>
+          <p class="links"><a href="https://tomasfreitas.github.io/The-Ronaldo-Quiz/">Jogar <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/TomasFreitas/The-Ronaldo-Quiz">Código <span aria-hidden="true">&#8599;</span></a></p>
         </article>
-        <div class="mais">
-          <p>Quer ver mais?</p>
-          <a class="botao claro" href="https://github.com/TomasFreitas">Abrir o GitHub</a>
-        </div>
-        </div>
       </div>
     </div>
+    <p class="mais-proj"><a href="https://github.com/TomasFreitas">Mais projetos no GitHub <span aria-hidden="true">&#8599;</span></a></p>
     <dialog class="janela" aria-label="Projeto aberto">
       <form method="dialog"><button type="submit">Fechar</button></form>
     </dialog>
@@ -215,7 +203,7 @@
 </footer>
 <script src="pontos.js" defer></script>
   <script src="script.js"></script>
-<script src="carrossel.js"></script>
+<script src="projetos.js"></script>
 <script src="mapa.js"></script>
 <!-- <script type="module" src="sala.js"></script> -->
 <script type="module" src="teclado.js"></script>

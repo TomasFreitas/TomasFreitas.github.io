@@ -4,7 +4,7 @@ try {
   const THREE = await import('three');
   const { RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js');
   const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
-  const tela = document.getElementById('teclado'), nome = document.getElementById('tec-nome'), texto = document.getElementById('tec-texto');
+  const tela = document.getElementById('teclado'), nome = document.getElementById('tec-nome'), texto = document.getElementById('tec-texto'), indice = document.getElementById('tec-indice');
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const itens = [...caixa.querySelectorAll('.lista li')].map(li => ({ ...li.dataset, nome: li.textContent }));
   const colunas = Math.ceil(itens.length / 3), linhas = Math.ceil(itens.length / colunas);
@@ -79,11 +79,36 @@ try {
 
   const GIRO = -.34; // vista em diagonal
   teclado.rotation.y = GIRO;
-  let ativa = -1, afunda = -1, ate = 0;
-  function escolhe(i) {
+  // índice por grupo, ao lado: acende junto com a tecla e também aperta a tecla
+  const nomes = [];
+  for (const grupo of ['Linguagens', 'Web', 'Dados', 'Ferramentas']) {
+    const col = document.createElement('div'), titulo = document.createElement('p');
+    titulo.textContent = grupo; col.append(titulo);
+    itens.forEach((t, i) => {
+      if (t.grupo !== grupo) return;
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = t.nome; b.style.setProperty('--cor', t.cor);
+      ['pointerenter', 'focus', 'click'].forEach(ev => b.addEventListener(ev, () => escolhe(i)));
+      nomes[i] = b; col.append(b);
+    });
+    indice.append(col);
+  }
+  // as palavras do texto surgem em sequência, saindo do desfoque
+  function revela(alvo, frase) {
+    alvo.replaceChildren(...frase.split(' ').flatMap((p, i) => {
+      const s = document.createElement('span');
+      s.textContent = p; s.style.setProperty('--i', i);
+      return [s, ' '];
+    }));
+  }
+
+  let ativa = -1, afunda = -1, ate = 0, quieto = -Infinity, proxima = 0, inicio = 0;
+  function escolhe(i, demo) {
+    if (!demo) quieto = performance.now();
     afunda = i; ate = performance.now() + 220;
     if (i === ativa) return;
-    ativa = i; nome.textContent = itens[i].nome; texto.textContent = itens[i].texto;
+    nomes[ativa]?.classList.remove('ativo'); nomes[i].classList.add('ativo');
+    ativa = i; revela(nome, itens[i].nome); revela(texto, itens[i].texto);
     // cores quase pretas (Next.js, Vercel) viram branco para o nome ficar legível
     nome.style.color = /^#(1c1d22|2a2b31)$/.test(itens[i].cor) ? '#fff' : `color-mix(in srgb, ${itens[i].cor} 60%, #fff)`;
   }
@@ -123,6 +148,11 @@ try {
 
   render.setAnimationLoop(agora => {
     if (!entrou) return;
+    // sozinho, o teclado se apresenta tecla por tecla até a pessoa mexer
+    inicio ||= agora;
+    if (!calmo && visivel && agora - inicio > 1800 && agora - quieto > 7000 && agora > proxima) {
+      escolhe((ativa + 1) % itens.length, true); proxima = agora + 3200;
+    }
     teclas.forEach((t, i) => {
       const alvo = i === afunda && agora < ate ? -.2 : i === sobre ? -.12 : i === ativa ? .26 : 0;
       t.position.y += (alvo - t.position.y) * (t.position.y > 1 ? .09 : .25);

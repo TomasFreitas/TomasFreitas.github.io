@@ -1,12 +1,29 @@
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const todos = s => document.querySelectorAll(s);
 
-// Assuntos sobre o Tomás, no topo
-const faceta = document.getElementById('faceta');
+// Assuntos sobre o Tomás, no topo: o traço desliza até a aba e o texto surge palavra por palavra
+const faceta = document.getElementById('faceta'), abas = document.querySelector('.facetas');
+const risco = document.createElement('span');
+risco.className = 'risco'; abas.append(risco);
+function revela(alvo, frase) {
+  alvo.replaceChildren(...frase.split(' ').flatMap((p, i) => {
+    const s = document.createElement('span');
+    s.textContent = p; s.style.setProperty('--i', i);
+    return [s, ' '];
+  }));
+}
+function marca() {
+  const b = abas.querySelector('[aria-pressed="true"]');
+  risco.style.cssText = `left:${b.offsetLeft}px;width:${b.offsetWidth}px`;
+}
 todos('.facetas button').forEach(botao => ['click', 'pointerenter'].forEach(ev => botao.addEventListener(ev, () => {
+  if (botao.getAttribute('aria-pressed') === 'true') return;
   todos('.facetas button').forEach(b => b.setAttribute('aria-pressed', b === botao));
-  faceta.textContent = botao.dataset.texto;
+  revela(faceta, botao.dataset.texto);
+  marca();
 })));
+new ResizeObserver(marca).observe(abas);
+document.fonts.ready.then(marca);
 
 // Entrada dos blocos
 const olho = new IntersectionObserver(es => es.forEach(e => {
