@@ -15,7 +15,7 @@ try {
   const cena = new THREE.Scene(), teclado = new THREE.Group();
   cena.add(teclado);
   const camera = new THREE.OrthographicCamera(-4, 4, 4, -4, .1, 100);
-  camera.position.set(5, 11, 9); camera.lookAt(0, 0, 0);
+  camera.position.set(2.6, 11, 9); camera.lookAt(0, 0, 0);
   cena.add(new THREE.HemisphereLight('#ffffff', '#20243a', 2));
   const sol = new THREE.DirectionalLight('#ffffff', 1.6); sol.position.set(-4, 8, 5); cena.add(sol);
 
@@ -32,7 +32,9 @@ try {
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(item.sigla, 128, 136);
     } else {
       const img = new Image();
-      img.onload = () => { g.drawImage(img, 44, 44, 168, 168); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 256); t.needsUpdate = true; };
+      img.onload = () => { const d = /mysql|django|java\.svg/.test(item.icone) ? [-3, 0, 3] : [0];
+        for (const dx of d) for (const dy of d) g.drawImage(img, 30 + dx, 30 + dy, 196, 196); // engrossa só os logos de traço fino
+        g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 256); t.needsUpdate = true; };
       img.src = item.icone;
     }
     return t;
@@ -41,7 +43,7 @@ try {
   const teclas = itens.map((item, i) => {
     const g = new THREE.Group();
     const corpo = new THREE.Mesh(new RoundedBoxGeometry(1.14, .62, 1.14, 4, .16), new THREE.MeshStandardMaterial({ color: item.cor, roughness: .38 }));
-    const topo = new THREE.Mesh(new THREE.PlaneGeometry(.82, .82), new THREE.MeshBasicMaterial({ map: legenda(item), transparent: true, toneMapped: false }));
+    const topo = new THREE.Mesh(new THREE.PlaneGeometry(.92, .92), new THREE.MeshBasicMaterial({ map: legenda(item), transparent: true, toneMapped: false }));
     topo.rotation.x = -Math.PI / 2; topo.position.y = .316;
     g.add(corpo, topo);
     g.position.set((i % colunas - (colunas - 1) / 2) * passo, 0, (Math.floor(i / colunas) - (linhas - 1) / 2) * passo);
@@ -55,7 +57,7 @@ try {
     afunda = i; ate = performance.now() + 220;
     if (i === ativa) return;
     ativa = i; nome.textContent = itens[i].nome; texto.textContent = itens[i].texto;
-    nome.style.color = itens[i].cor;
+    nome.style.color = `color-mix(in srgb, ${itens[i].cor} 60%, #fff)`;
   }
 
   const raio = new THREE.Raycaster(), ponto = new THREE.Vector2();
@@ -83,7 +85,7 @@ try {
   function ajusta() {
     const { width: w, height: h } = tela.getBoundingClientRect();
     render.setSize(w, h, false);
-    const a = w / h, m = Math.max(lx, lz) * .62;
+    const a = w / h, m = Math.max(lx, lz) * .54;
     camera.left = -m * Math.max(1, a); camera.right = -camera.left;
     camera.top = m * Math.max(1, 1 / a); camera.bottom = -camera.top;
     camera.updateProjectionMatrix();
