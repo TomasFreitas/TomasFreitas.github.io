@@ -65,11 +65,9 @@ h1{font-size:clamp(40px,5.6vw,76px);line-height:1.18;letter-spacing:-.03em}
 .placa{position:relative;width:min(72%,430px);aspect-ratio:2.3;display:grid;place-items:center;padding:9%;background:#fff;border-radius:22px;
   box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 60px color-mix(in srgb,var(--tom) 45%,transparent);
   transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
-.placa img{display:block;max-width:100%;max-height:100%;object-fit:contain}
-.placa.redonda{width:auto;height:72%;aspect-ratio:1;padding:0;border-radius:50%;overflow:hidden}
-.placa.redonda img{width:100%;height:100%}
+.placa img{position:absolute;top:12%;left:9%;width:82%;height:76%;object-fit:contain}
 .painel h3{font-size:clamp(28px,3.6vw,44px);line-height:1.15}
-.painel p{color:var(--suave)}.painel .cargo{color:#fff;font-size:20px;margin-top:4px}
+.painel p{color:var(--suave)}.painel .resumo{margin-top:10px;max-width:62ch}.painel .cargo{color:#fff;font-size:20px;margin-top:4px}
 
 .marcos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .marco{border:1px solid var(--linha);border-radius:18px;padding:30px;background:radial-gradient(380px circle at var(--x,-500px) var(--y,-500px),rgba(127,178,255,.2),transparent 60%),var(--sup)}
