@@ -28,7 +28,8 @@ h1 span{display:block;color:#7fb2ff}
 .faceta{min-height:3.2em;max-width:44ch;margin:14px 0 26px;font-size:18px}
 .acoes{display:flex;flex-wrap:wrap;gap:14px}
 .retrato{justify-self:center;align-self:end;width:min(100%,620px);height:calc(100svh - 76px);margin-bottom:-24px}
-.retrato img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;
+.retrato img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.retrato{
   -webkit-mask-image:radial-gradient(ellipse 50% 62% at 50% 46%,#000 42%,transparent 100%),linear-gradient(#000 62%,transparent 98%);-webkit-mask-composite:source-in;
   mask-image:radial-gradient(ellipse 50% 62% at 50% 46%,#000 42%,transparent 100%),linear-gradient(#000 62%,transparent 98%);mask-composite:intersect}
 #oficina .cena{max-width:min(760px,calc(100svh - 270px));margin:auto}
@@ -136,3 +137,9 @@ footer{text-align:center;padding:100px 20px 80px;border-top:1px solid var(--linh
 @media (max-width:860px){.oficina{grid-template-columns:1fr;text-align:center}.leitura p{margin-inline:auto}}
 /* no celular a foto vem logo depois do nome */
 @media (max-width:920px){.hero .quem{display:contents}.hero{gap:0}.hero h1{order:-2}.hero .retrato{order:-1;width:100%;height:46svh;margin:0}.hero .papel{margin:20px 0}.hero .facetas{gap:16px}}
+/* a foto surge do escuro, respira devagar e acompanha o cursor */
+.retrato{position:relative;isolation:isolate;--dx:0;--dy:0;--lx:70%;--ly:35%}
+.retrato img{translate:calc(var(--dx)*18px) calc(var(--dy)*12px);transition:translate .6s cubic-bezier(.2,.7,.3,1);animation:surgir 1.8s ease-out both,respirar 9s ease-in-out 1.8s infinite alternate}
+.retrato::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(circle 300px at var(--lx) var(--ly),#4f9dff,transparent 100%)}
+@keyframes surgir{from{opacity:0;filter:brightness(0) blur(8px)}}
+@keyframes respirar{to{scale:1.035}}

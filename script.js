@@ -30,3 +30,13 @@ todos('.marco').forEach(el => el.addEventListener('pointermove', e => {
   el.style.setProperty('--x', e.clientX - r.left + 'px');
   el.style.setProperty('--y', e.clientY - r.top + 'px');
 }));
+
+// A foto do topo e a luz sobre ela seguem o cursor
+const retrato = document.querySelector('.retrato');
+if (!calmo) document.querySelector('.hero').addEventListener('pointermove', e => {
+  const r = retrato.getBoundingClientRect();
+  retrato.style.setProperty('--dx', (e.clientX / innerWidth - .5).toFixed(3));
+  retrato.style.setProperty('--dy', (e.clientY / innerHeight - .5).toFixed(3));
+  retrato.style.setProperty('--lx', e.clientX - r.left + 'px');
+  retrato.style.setProperty('--ly', e.clientY - r.top + 'px');
+});
