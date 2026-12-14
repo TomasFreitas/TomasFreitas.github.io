@@ -32,17 +32,11 @@
       c.inert = Math.abs(o) > 1;
     });
   }
-  // as setas: mostram quem vem, são atraídas pelo cursor e fazem os cards virarem junto
+  // as setas: são atraídas pelo cursor e fazem os cards virarem junto
   const setas = { '-1': caixa.querySelector('.ant'), '1': caixa.querySelector('.prox') };
-  const marca = () => Object.entries(setas).forEach(([p, b]) => {
-    const vem = cartas[pos.findIndex(o => (o - 2 * p + 2 * n) % n === 0)];
-    b.querySelector('img').src = vem.querySelector('.tela img').getAttribute('src');
-    b.querySelector('b').textContent = vem.querySelector('h3 a').firstChild.textContent.trim();
-  });
   let volta = 0;
   const anda = passo => {
     gira(atual + passo, passo);
-    marca();
     if (calmo) return;
     clearTimeout(volta);
     cartas.forEach(c => c.style.setProperty('--ry', passo * -22 + 'deg'));
@@ -94,5 +88,4 @@
   new IntersectionObserver(es => caixa.classList.toggle('na-tela', es[0].isIntersecting), { threshold: .4 }).observe(caixa);
 
   gira(0);
-  marca();
 })();
