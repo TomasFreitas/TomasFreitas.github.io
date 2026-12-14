@@ -258,7 +258,7 @@ try {
   peca(new THREE.PlaneGeometry(6.4, 5.4), mat('#fff', { map: tapete, roughness: .8 }), 1.3, .03, 1.6).rotation.x = -Math.PI / 2;
 
   const robo = grupo(); robo.userData = { alvo: '#sobre', nome: 'Sobre mim' };
-  const corpo = grupo(0, 0, 0, robo); corpo.scale.setScalar(1.55);
+  const corpo = grupo(0, 0, 0, robo); corpo.scale.setScalar(.75);
   const chassi = mat('#1c1e27', { roughness: .35, metalness: .3 }), amarelo = mat('#f4c21f', { roughness: .45 }), preto = mat('#15161c', { roughness: .55 });
   const rodas = [];
   [-.5, .5].forEach(z => {
@@ -296,13 +296,6 @@ try {
     const z = -.045 + i * .018;
     fio([[.33, .3, z], [.5, .4, z], [.68, .34, z], [.8, .28, z]], cor, .009, corpo);
   });
-  // Aerofólio com o nome da equipe
-  [-.17, .17].forEach(z => bloco(.05, .42, .05, chassi, -.55, .43, z, corpo, .01).rotation.z = .25);
-  const asa = grupo(-.62, .66, 0, corpo); asa.rotation.z = .2;
-  bloco(.24, .045, .78, chassi, 0, 0, 0, asa, .015);
-  [-.4, .4].forEach(z => bloco(.26, .13, .035, chassi, 0, .03, z, asa, .012));
-  const nome = textura(512, 128, g => { g.fillStyle = '#16171d'; g.fillRect(0, 0, 512, 128); g.fillStyle = '#fff'; g.font = '800 92px Manrope, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ARES', 256, 70); });
-  const placa = plano(.68, .17, nome, 0, .025, 0, asa); placa.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
 
   cena.add(new THREE.HemisphereLight('#8a9bff', '#0d0a18', .8));
   const sol = new THREE.DirectionalLight('#c8d2ff', .8);
@@ -355,9 +348,9 @@ try {
     const dt = Math.min(.05, (agora - antes) / 1000); antes = agora;
     if (!visivel) return;
     if (!calmo) t += dt * .065;
-    const atras = curva.getPointAt(t % 1), frente = curva.getPointAt((t + 1.85 / comprimento) % 1);
+    const atras = curva.getPointAt(t % 1), frente = curva.getPointAt((t + .91 / comprimento) % 1);
     const d = frente.sub(atras).normalize();
-    robo.position.set(atras.x + d.x * .52, 0, atras.z + d.z * .52); robo.rotation.y = -Math.atan2(d.z, d.x);
+    robo.position.set(atras.x + d.x * .26, 0, atras.z + d.z * .26); robo.rotation.y = -Math.atan2(d.z, d.x);
     if (!calmo) { rodas.forEach(r => r.rotation.z -= dt * 5); helices.forEach(h => h.rotation.x += dt * 8); }
     orbita.update();
     render.render(cena, camera);
