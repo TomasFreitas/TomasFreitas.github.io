@@ -272,10 +272,11 @@ main>section:not(.hero){max-width:none;padding:96px max(20px,calc((100% - 1200px
 .idioma button{min-width:36px;min-height:36px;padding:0 6px;background:none;border:0;border-radius:8px;color:#ffffff59;font:600 13px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;cursor:pointer;transition:color .2s}
 .idioma button:hover{color:#fff}
 .idioma button[aria-pressed="true"]{color:#fff}
-.idioma button+button::before{content:"/";margin-right:8px;color:#ffffff33}
 @media (max-width:920px){.idioma{margin-left:auto;margin-right:0}}
 /* computador: o menu segue no centro mesmo com o seletor de idioma */
 @media (min-width:921px){.topo{position:sticky}.topo nav{position:absolute;left:50%;translate:-50% 0}.idioma{margin-left:auto}}
 /* celular: nome, idioma e GitHub cabem na mesma linha */
-@media (max-width:920px){.topo{column-gap:8px}.idioma button{min-width:30px;padding:0 4px}.idioma button+button::before{margin-right:6px}}
+@media (max-width:920px){.topo{column-gap:8px}.idioma button{min-width:30px;padding:0 4px}}
 @media (max-width:380px){.marca{font-size:19px}.topo .botao{padding-inline:14px}.idioma button{min-width:26px}}
+/* PT / EN simétricos: a barra fica no meio, com o mesmo espaço dos dois lados */
+.idioma{gap:2px}.idioma button,.idioma button[type]{min-width:0;padding:0 6px}.idioma span{color:#ffffff33;font:600 13px "JetBrains Mono",ui-monospace,monospace}
