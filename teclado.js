@@ -58,7 +58,8 @@ try {
     afunda = i; ate = performance.now() + 220;
     if (i === ativa) return;
     ativa = i; nome.textContent = itens[i].nome; texto.textContent = itens[i].texto;
-    nome.style.color = `color-mix(in srgb, ${itens[i].cor} 60%, #fff)`;
+    // cores quase pretas (Next.js, Vercel) viram branco para o nome ficar legível
+    nome.style.color = /^#(1c1d22|2a2b31)$/.test(itens[i].cor) ? '#fff' : `color-mix(in srgb, ${itens[i].cor} 60%, #fff)`;
   }
 
   const raio = new THREE.Raycaster(), ponto = new THREE.Vector2();
