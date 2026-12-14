@@ -198,16 +198,27 @@ main>section:not(.hero)>.rotulo::before{content:"0" counter(bloco);color:#7fb2ff
 @keyframes flutuar{from{translate:0 -5px}to{translate:0 7px}}
 .carrossel{position:relative}
 .pista{cursor:grab}.pista:active{cursor:grabbing}
-.indice{display:flex;justify-content:center;gap:28px;margin-top:28px}
-.indice button{position:relative;padding:16px 0 4px;min-width:96px;background:none;border:0;color:var(--suave);font-family:inherit;font-size:13px;font-weight:600;line-height:1.4;cursor:pointer;transition:color .25s}
-.indice button:hover,.indice button:focus-visible,.indice [aria-current="true"]{color:#fff}
-.indice button::before,.indice i{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:2px}
-.indice button::before{background:var(--linha);transition:background .25s}
-.indice button:hover::before{background:rgba(255,255,255,.4)}
-.indice i{background:var(--cor);transform:scaleX(0);transform-origin:left}
-.indice [aria-current="true"] i{animation:encher 4.5s linear infinite paused;transform:none}
-.na-tela .indice [aria-current="true"] i{animation-play-state:running}
-.carrossel:hover .indice i,.carrossel:focus-within .indice i,.carrossel.aberto .indice i{animation-play-state:paused}
-@keyframes encher{from{transform:scaleX(0)}}
+.seta{position:absolute;top:113px;z-index:4;width:64px;height:64px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(14,14,20,.72);backdrop-filter:blur(12px);color:#fff;box-shadow:0 18px 36px rgba(0,0,0,.6);cursor:pointer;transition:translate .25s ease-out,scale .25s,background .25s,color .25s}
+.seta.ant{left:8px}.seta.prox{right:8px}
+.seta>svg{grid-area:1/1;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.seta .ponta{width:24px;height:24px;stroke:currentColor;stroke-width:2}
+.relogio{width:64px;height:64px;rotate:-90deg}
+.relogio circle{stroke:var(--cor);stroke-width:2;stroke-dasharray:100;animation:encher 4.5s linear infinite paused}
+.na-tela .relogio circle{animation-play-state:running}
+.carrossel:hover .relogio circle,.carrossel:focus-within .relogio circle,.carrossel.aberto .relogio circle{animation-play-state:paused}
+@keyframes encher{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.seta:hover,.seta:focus-visible{scale:1.12;background:#fff;color:#000}
+.seta:hover .ponta{animation:atravessa .45s ease-out}
+.seta:active{scale:.94}
+@keyframes atravessa{45%{translate:var(--ida,12px) 0;opacity:0}46%{translate:calc(var(--ida,12px)*-1) 0;opacity:0}}
+.seta.ant{--ida:-12px}
+.espia{position:absolute;top:50%;width:190px;padding:8px;border-radius:14px;background:#16161e;box-shadow:0 30px 60px rgba(0,0,0,.75);pointer-events:none;opacity:0;scale:.6;transition:opacity .25s,scale .35s cubic-bezier(.2,1.4,.4,1),transform .35s}
+.espia img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:8px}
+.espia b{display:block;padding:8px 2px 0;color:#fff;font-size:13px;text-align:center}
+.seta.ant .espia{left:78px;transform-origin:left;transform:translateY(-50%) perspective(600px) rotateY(40deg)}
+.seta.prox .espia{right:78px;transform-origin:right;transform:translateY(-50%) perspective(600px) rotateY(-40deg)}
+.seta:hover .espia,.seta:focus-visible .espia{opacity:1;scale:1}
+.seta.ant:hover .espia,.seta.ant:focus-visible .espia{transform:translateY(-50%) perspective(600px) rotateY(14deg)}
+.seta.prox:hover .espia,.seta.prox:focus-visible .espia{transform:translateY(-50%) perspective(600px) rotateY(-14deg)}
 /* altura fixa: a lista não pode se mexer quando o texto ao lado muda de tamanho */
 @media (min-width:861px){.escolha{height:540px;align-items:stretch}.lugares{align-self:center}.feitos{min-height:0;overflow-y:auto}.feitos>div{margin-block:auto}.feitos{justify-content:flex-start}}

@@ -32,19 +32,34 @@
       c.inert = Math.abs(o) > 1;
     });
   }
-  // índice com o nome de cada projeto; o traço do que está no meio é o relógio
-  const indice = caixa.querySelector('.indice');
-  const nomes = cartas.map((c, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = c.querySelector('h3 a').firstChild.textContent.trim();
-    b.append(document.createElement('i'));
-    b.addEventListener('click', () => { const p = pos[i]; for (let k = 0; k < Math.abs(p); k++) anda(Math.sign(p)); });
-    indice.append(b);
-    return b;
+  // as setas: mostram quem vem, são atraídas pelo cursor e fazem os cards virarem junto
+  const setas = { '-1': caixa.querySelector('.ant'), '1': caixa.querySelector('.prox') };
+  const marca = () => Object.entries(setas).forEach(([p, b]) => {
+    const vem = cartas[pos.findIndex(o => (o - 2 * p + 2 * n) % n === 0)];
+    b.querySelector('img').src = vem.querySelector('.tela img').getAttribute('src');
+    b.querySelector('b').textContent = vem.querySelector('h3 a').firstChild.textContent.trim();
   });
-  const marca = () => nomes.forEach((b, i) => b.setAttribute('aria-current', pos[i] === 0));
-  const anda = passo => { gira(atual + passo, passo); marca(); };
+  let volta = 0;
+  const anda = passo => {
+    gira(atual + passo, passo);
+    marca();
+    if (calmo) return;
+    clearTimeout(volta);
+    cartas.forEach(c => c.style.setProperty('--ry', passo * -22 + 'deg'));
+    volta = setTimeout(() => cartas.forEach(c => c.style.removeProperty('--ry')), 380);
+  };
+  Object.entries(setas).forEach(([p, b]) => b.addEventListener('click', () => anda(Number(p))));
+  if (!calmo) {
+    caixa.addEventListener('pointermove', e => {
+      const r = caixa.getBoundingClientRect();
+      Object.values(setas).forEach(b => {
+        const dx = e.clientX - r.left - b.offsetLeft - b.offsetWidth / 2, dy = e.clientY - r.top - b.offsetTop - b.offsetHeight / 2;
+        const forca = Math.hypot(dx, dy) < 170 ? .28 : 0;
+        b.style.translate = `${dx * forca}px ${dy * forca}px`;
+      });
+    });
+    caixa.addEventListener('pointerleave', () => Object.values(setas).forEach(b => b.style.translate = ''));
+  }
 
   // o card inclina na direção do cursor e um reflexo acompanha
   if (!calmo) cartas.forEach(c => {
@@ -75,7 +90,7 @@
   caixa.addEventListener('dragstart', e => e.preventDefault());
 
   // gira sozinho só quando está na tela; o CSS pausa enquanto a pessoa usa
-  indice.addEventListener('animationiteration', () => anda(1));
+  caixa.querySelector('.relogio circle').addEventListener('animationiteration', () => anda(1));
   new IntersectionObserver(es => caixa.classList.toggle('na-tela', es[0].isIntersecting), { threshold: .4 }).observe(caixa);
 
   gira(0);
