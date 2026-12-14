@@ -141,5 +141,7 @@
   });
   new ResizeObserver(desenhar).observe(svg);
   desenhar();
-  mostrar(null, false);
+  // abre já com um destino escolhido, para a lista nunca ficar vazia
+  fixo = 'cl';
+  mostrar(fixo, false);
 })();

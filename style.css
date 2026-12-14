@@ -160,3 +160,12 @@ footer{text-align:center;padding:100px 20px 80px;border-top:1px solid var(--linh
 #contato .fim{position:absolute;bottom:28px;left:0;right:0;margin:0;color:var(--suave);font-size:13px}
 
 .feitos h4 small{display:block;margin-bottom:2px;color:var(--suave);font:600 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+
+/* Blocos: cada seção ocupa sua faixa, com fundo alternado, linha e número */
+main{counter-reset:bloco}
+main>section:not(.hero){counter-increment:bloco;max-width:none;padding:96px max(20px,calc((100% - 1200px)/2));border-top:1px solid var(--linha);scroll-margin-top:76px}
+#projetos,#tecnologias{background:#0b0b10}
+main>section:not(.hero)>.rotulo::before{content:"0" counter(bloco);color:#7fb2ff;margin-right:14px}
+.palco{border:1px solid var(--linha);border-radius:24px;padding:32px;background:#08080b;grid-template-columns:1fr 1.15fr;align-items:center}
+.palco svg{height:clamp(440px,66vh,620px)}
+.escolha{min-height:460px;align-content:center}
