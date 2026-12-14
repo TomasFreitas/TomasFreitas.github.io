@@ -167,7 +167,15 @@ main>section:not(.hero){counter-increment:bloco;max-width:none;padding:96px max(
 #projetos,#tecnologias{background:#0b0b10}
 main>section:not(.hero)>.rotulo::before{content:"0" counter(bloco);color:#7fb2ff;margin-right:14px}
 .palco{grid-template-columns:1fr 1.15fr;align-items:center}
-.convite b{display:block;font-size:clamp(72px,8vw,112px);line-height:1;letter-spacing:-.04em;color:#c9983f}
+.medalha{position:relative;height:210px;display:grid;place-items:center;perspective:900px;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.medalha>*{grid-area:1/1}
+.convite b{display:block;font-size:clamp(96px,10vw,140px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#e8bc62;text-shadow:0 1px 0 #8a6522,0 2px 0 #8a6522,0 3px 0 #8a6522,0 4px 0 #8a6522,0 5px 0 #8a6522,0 6px 0 #5c4316,0 7px 0 #5c4316,0 8px 0 #5c4316,0 9px 0 #5c4316,0 10px 0 #5c4316,0 22px 30px rgba(0,0,0,.8),0 0 60px rgba(201,152,63,.45);animation:boiar 5s ease-in-out infinite alternate}
+.anel{position:relative;width:0;height:0;transform-style:preserve-3d;animation:orbitar 18s linear infinite}
+.anel i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#f0c976;box-shadow:0 0 12px #c9983f;transform:rotate(var(--a)) translateY(-150px);animation:piscar 2.5s ease-in-out infinite;animation-delay:calc(var(--i)*.1s)}
+@keyframes boiar{from{transform:translate3d(0,-6px,40px)}to{transform:translate3d(0,6px,40px)}}
+@keyframes orbitar{from{transform:rotateX(74deg) rotateZ(0)}to{transform:rotateX(74deg) rotateZ(360deg)}}
+@keyframes piscar{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.convite b,.anel i{animation:none}.anel{animation:none;transform:rotateX(74deg)}}
 .convite p{font-size:22px;font-weight:700}
 .convite span{display:block;margin-top:12px;color:var(--suave);max-width:24ch}
 /* o total fica no meio do espaço livre ao lado da lista */

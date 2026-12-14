@@ -93,7 +93,35 @@
   lista.innerHTML = ORDEM.map(uf => `<li data-uf="${uf}"><button type="button" aria-pressed="false">${LOCAIS[uf][0]}</button></li>`).join('');
   const texto = raiz.querySelector('.feitos');
   // enquanto nada é escolhido, o espaço da lista mostra o total
-  const convite = '<div class="convite"><b>25</b><p>vezes campeão</p><span>Escolha um lugar no mapa ou na lista.</span></div>';
+  // um ponto do anel para cada título
+  const TOTAL = 25;
+  const convite = `<div class="convite"><div class="medalha"><div class="anel" aria-hidden="true">${Array.from({ length: TOTAL }, (_, i) => `<i style="--a:${i * 360 / TOTAL}deg;--i:${i}"></i>`).join('')}</div><b>${TOTAL}</b></div><p>vezes campeão</p><span>Escolha um lugar no mapa ou na lista.</span></div>`;
+
+  // o número sobe de 0 até o total toda vez que aparece
+  let contagem = 0;
+  const contar = () => {
+    const b = texto.querySelector('.convite b');
+    cancelAnimationFrame(contagem);
+    if (!b || calmo) return;
+    const inicio = performance.now();
+    const passo = agora => {
+      const t = Math.min(1, (agora - inicio) / 1400);
+      b.textContent = Math.round(TOTAL * (1 - (1 - t) ** 3));
+      if (t < 1) contagem = requestAnimationFrame(passo);
+    };
+    passo(inicio);
+  };
+  new IntersectionObserver(es => es[0].isIntersecting && contar(), { threshold: .5 }).observe(texto);
+
+  // a medalha inclina na direção do cursor
+  if (!calmo) {
+    texto.addEventListener('pointermove', e => {
+      const r = texto.getBoundingClientRect();
+      texto.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 40 + 'deg');
+      texto.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 30 + 'deg');
+    });
+    texto.addEventListener('pointerleave', () => ['--rx', '--ry'].forEach(v => texto.style.removeProperty(v)));
+  }
 
   // Cada estado cresce no próprio lugar; os menores crescem mais
   const estados = [...svg.querySelectorAll('path.premiado')];
@@ -112,6 +140,7 @@
     if (mudou) {
       texto.innerHTML = uf ? `<div class="${LOCAIS[uf][1].flatMap(g => g[1]).length > 8 ? 'longo' : ''}">${LOCAIS[uf][1].map(([c, linhas, nivel]) =>
         `<section><h4>${nivel ? `<small>${nivel}</small>` : ''}${c}</h4><ul>${linhas.map(t => `<li>${t}</li>`).join('')}</ul></section>`).join('')}</div>` : convite;
+      if (!uf) contar();
       arco.removeAttribute('d');
       if (uf && uf !== 'pb' && uf !== 'online') {
         const [ax, ay] = xy(-37.3, -7), b = pins.find(p => p.uf === uf);
