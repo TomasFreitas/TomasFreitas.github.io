@@ -6,7 +6,6 @@
   const LOCAIS = {
     pb: ['Paraíba', [
       ['Torneio Juvenil de Robótica', ['Campeão no Sumô 1,5 kg (2023 a 2026)', 'Campeão no Resgate no Plano (2023, 2024 e 2026)', 'Campeão no Cabo de Guerra (2024)', 'Campeão no Sumô Controlado 1,5 kg (2026)', 'Campeão no Resgate de Alto Risco (2026)'], 'Estadual'],
-      ['Torneio Juvenil de Robótica, etapas de 2026', ['Campeão no Sumô 1,5 kg em Catolé do Rocha', 'Campeão no Resgate no Plano em Catolé do Rocha', 'Campeão no Sumô 1,5 kg em Patos']],
       ['Olimpíada Brasileira de Robótica', ['Campeão regional de Resgate (2023 e 2024)', 'Campeão estadual de Resgate (2023 e 2024)'], 'Regional e estadual'],
       ['Sumô Sertão Challenge, Cajazeiras', ['Campeão no Sumô 1,5 kg']],
       ['Robotec Paraíba, 2024', ['Campeão no Sumô 1,5 kg', 'Campeão no Resgate', 'Campeão no Sumô 500 g Controlado', '2º lugar no Sumô 500 g Autônomo', '2º lugar no Cabo de Guerra']],
@@ -24,7 +23,7 @@
     online: ['Online', [
       ['International Tournament of Robots, 2023', ['Campeão no Sumô 1,5 kg', '2º lugar no Resgate no Plano'], 'Internacional'],
       ['International Tournament of Robots, 2022', ['2º lugar na Viagem ao Centro da Terra'], 'Internacional'],
-      ['Torneio Juvenil de Robótica, 2022', ['Vice-campeão nacional na Viagem ao Centro da Terra'], 'Nacional']]]
+      ['Torneio Juvenil de Robótica, 2022', ['Vice-campeão na Viagem ao Centro da Terra']]]]
   };
   // [local, cidade, lon, lat, deslocamento do rótulo (x, y), âncora]
   const PINS = [
