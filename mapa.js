@@ -93,7 +93,7 @@
   lista.innerHTML = ORDEM.map(uf => `<li data-uf="${uf}"><button type="button" aria-pressed="false">${LOCAIS[uf][0]}</button></li>`).join('');
   const texto = raiz.querySelector('.feitos');
   // enquanto nada é escolhido, o espaço da lista mostra o total
-  const convite = '<div class="convite"><b>25</b><p>títulos de campeão</p><span>Escolha um lugar no mapa ou na lista.</span></div>';
+  const convite = '<div class="convite"><b>25</b><p>vezes campeão</p><span>Escolha um lugar no mapa ou na lista.</span></div>';
 
   // Cada estado cresce no próprio lugar; os menores crescem mais
   const estados = [...svg.querySelectorAll('path.premiado')];

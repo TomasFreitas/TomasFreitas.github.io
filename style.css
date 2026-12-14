@@ -170,3 +170,6 @@ main>section:not(.hero)>.rotulo::before{content:"0" counter(bloco);color:#7fb2ff
 .convite b{display:block;font-size:clamp(72px,8vw,112px);line-height:1;letter-spacing:-.04em;color:#c9983f}
 .convite p{font-size:22px;font-weight:700}
 .convite span{display:block;margin-top:12px;color:var(--suave);max-width:24ch}
+/* o total fica no meio do espaço livre ao lado da lista */
+.feitos{display:flex;flex-direction:column;justify-content:center}
+.convite{text-align:center}.convite span{margin-inline:auto}
