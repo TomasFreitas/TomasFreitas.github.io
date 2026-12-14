@@ -17,7 +17,7 @@
 <header class="topo">
   <a class="marca" href="#inicio">Tomás Freitas</a>
   <nav aria-label="Seções">
-    <a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#robotica">Robótica</a><a href="#sobre">Sobre</a>
+    <a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#tecnologias">Tecnologias</a><a href="#robotica">Robótica</a><a href="#sobre">Sobre</a>
   </nav>
   <a class="botao claro" href="https://github.com/TomasFreitas">GitHub</a>
 </header>
@@ -106,6 +106,29 @@
     </div>
   </section>
 
+  <section id="tecnologias">
+    <p class="rotulo">Ferramentas</p>
+    <h2>Tecnologias que uso</h2>
+    <div class="oficina">
+      <div class="leitura" aria-live="polite">
+        <h3 id="tec-nome">Aperte uma tecla</h3>
+        <p id="tec-texto">Passe o mouse, toque ou use o teclado do computador.</p>
+      </div>
+      <canvas id="teclado" aria-hidden="true"></canvas>
+    </div>
+    <ul class="lista">
+      <li data-cor="#2f6fb0" data-icone="assets/tech/python.svg" data-sigla="" data-texto="A linguagem do Cristalume, meu jogo de plataforma.">Python</li>
+      <li data-cor="#d9571f" data-icone="assets/tech/java.svg" data-sigla="" data-texto="Onde pratico orientação a objetos.">Java</li>
+      <li data-cor="#d9a800" data-icone="assets/tech/javascript.svg" data-sigla="" data-texto="Do Prosa a este site, sem precisar de framework.">JavaScript</li>
+      <li data-cor="#d8432b" data-icone="assets/tech/html5.svg" data-sigla="" data-texto="A estrutura do que publico na web.">HTML</li>
+      <li data-cor="#2456c9" data-icone="assets/tech/css3.svg" data-sigla="" data-texto="Layout, animação e telas de qualquer tamanho.">CSS</li>
+      <li data-cor="#0f8f86" data-icone="" data-sigla="SQL" data-texto="Consultas e modelagem de dados.">SQL</li>
+      <li data-cor="#3f8f45" data-icone="" data-sigla="PG" data-texto="A biblioteca por trás do Cristalume.">Pygame</li>
+      <li data-cor="#c23a22" data-icone="assets/tech/git.svg" data-sigla="" data-texto="Histórico de cada mudança, sozinho ou em equipe.">Git</li>
+      <li data-cor="#3a3f4b" data-icone="assets/tech/github.svg" data-sigla="" data-texto="Onde meus projetos ficam publicados.">GitHub</li>
+    </ul>
+  </section>
+
   <section id="robotica">
     <p class="rotulo">Robótica</p>
     <h2>De 2022 a 2026 nas arenas</h2>
@@ -146,5 +169,6 @@
   <script src="script.js"></script>
 <script src="mapa.js"></script>
 <script type="module" src="sala.js"></script>
+<script type="module" src="teclado.js"></script>
 </body>
 </html>
