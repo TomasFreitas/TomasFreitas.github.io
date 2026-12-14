@@ -44,43 +44,56 @@ try {
 
   // ---------- Arquitetura ----------
   bloco(10.4, .5, 10.4, '#10121c', -.1, -.3, -.1, sala, .12);
-  bloco(10, .06, 10, mat('#161a33', { roughness: .5 }), 0, -.02, 0);
+  const madeira = ['#2a2438', '#2e2740', '#262034', '#312a44'];
+  for (let i = 0; i < 16; i++) for (let j = 0; j < 4; j++)
+    bloco(.6, .06, 2.46, madeira[(i * 3 + j * 5) % 4], -4.7 + i * .625, -.02, -3.75 + j * 2.5 + (i % 2) * .3 - .15, sala, .012);
   bloco(.4, 6.6, 10.4, '#121842', -5.2, 3.05, -.1);
   bloco(10.4, 6.6, .4, '#171f52', .1, 3.05, -5.2);
   bloco(.12, .22, 10, '#3a4170', -4.96, .12, 0); bloco(10, .22, .12, '#3a4170', 0, .12, -4.96);
   bloco(.08, .08, 10, brilho('#4f7dff'), -4.96, 6.1, 0); bloco(10, .08, .08, brilho('#b45cff'), 0, 6.1, -4.96);
 
-  // Janela: céu de fim de tarde, moldura de madeira, peitoril e cortinas
-  const janela = grupo(-4.98, 3.85, -2.85);
+  // Janela em arco: noite no sertão, com lua, serras e mandacarus
+  const janela = grupo(-4.98, 3.55, -2.85);
   janela.rotation.y = Math.PI / 2;
-  plano(2.3, 2.1, textura(690, 630, g => {
-    const ceu = g.createLinearGradient(0, 0, 0, 630);
-    [[0, '#141a46'], [.45, '#5b3f8c'], [.72, '#d9708a'], [1, '#ffbe7d']].forEach(([p, c]) => ceu.addColorStop(p, c));
-    g.fillStyle = ceu; g.fillRect(0, 0, 690, 630);
-    for (let i = 0; i < 45; i++) { g.fillStyle = `rgba(255,255,255,${.3 + (i % 5) * .14})`; g.beginPath(); g.arc((i * 137) % 690, (i * 71) % 260, 1 + i % 3 * .6, 0, 7); g.fill(); }
-    const lua = g.createRadialGradient(500, 140, 10, 500, 140, 120);
-    lua.addColorStop(0, 'rgba(255,246,220,.55)'); lua.addColorStop(1, 'rgba(255,246,220,0)');
-    g.fillStyle = lua; g.fillRect(380, 20, 240, 240);
-    g.fillStyle = '#fff4d6'; g.beginPath(); g.arc(500, 140, 40, 0, 7); g.fill();
-    [['#6d4a86', 430, 55], ['#46336b', 490, 45], ['#221c43', 550, 35]].forEach(([cor, base, amp], k) => {
-      g.fillStyle = cor; g.beginPath(); g.moveTo(0, 630);
-      for (let x = 0; x <= 690; x += 10) g.lineTo(x, base + Math.sin(x / (90 + k * 30) + k * 2) * amp);
-      g.lineTo(690, 630); g.fill();
-    });
-  }), 0, 0, .02, janela);
-  const moldura = mat('#c89a6b', { roughness: .5 });
-  [1.11, -1.11].forEach(y => bloco(2.54, .14, .16, moldura, 0, y, .06, janela));
-  [1.2, -1.2].forEach(x => bloco(.14, 2.34, .16, moldura, x, 0, .06, janela));
-  bloco(.07, 2.1, .08, moldura, 0, 0, .06, janela); bloco(2.3, .07, .08, moldura, 0, .28, .06, janela);
-  bloco(2.75, .12, .42, moldura, 0, -1.23, .18, janela);
-  cil(.14, .11, .22, '#d9694c', .75, -1.06, .24, janela);
-  bola(.13, '#2fa866', .75, -.86, .24, janela).scale.set(.8, 1.3, .8);
-  cil(.035, .035, 3.3, metal('#d9a441'), 0, 1.42, .24, janela).rotation.z = Math.PI / 2;
-  [-1.68, 1.68].forEach(x => bola(.08, metal('#d9a441'), x, 1.42, .24, janela));
-  [-1, 1].forEach(lado => {
-    for (let i = 0; i < 4; i++) cil(.075, .11, 2.75, mat('#8f3f6b', { roughness: .95 }), lado * (1.17 + i * .13), .02, .22 + (i % 2) * .05, janela);
-    bloco(.62, .1, .22, metal('#d9a441'), lado * 1.36, -.45, .25, janela);
+  const vista = textura(600, 725, g => {
+    g.beginPath(); g.moveTo(0, 725); g.lineTo(0, 300); g.arc(300, 300, 300, Math.PI, 0); g.lineTo(600, 725); g.clip();
+    const ceu = g.createLinearGradient(0, 0, 0, 725);
+    [[0, '#070b26'], [.5, '#1d2766'], [.78, '#6a4a8f'], [1, '#e08a72']].forEach(([p, c]) => ceu.addColorStop(p, c));
+    g.fillStyle = ceu; g.fillRect(0, 0, 600, 725);
+    for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(255,255,255,${.25 + (i % 6) * .13})`; g.beginPath(); g.arc((i * 137.5) % 600, (i * 83) % 430, .8 + (i % 4) * .5, 0, 7); g.fill(); }
+    const halo = g.createRadialGradient(405, 215, 40, 405, 215, 190);
+    halo.addColorStop(0, 'rgba(255,238,200,.55)'); halo.addColorStop(1, 'rgba(255,238,200,0)');
+    g.fillStyle = halo; g.fillRect(200, 20, 400, 400);
+    g.fillStyle = '#fff1cf'; g.beginPath(); g.arc(405, 215, 66, 0, 7); g.fill();
+    g.fillStyle = 'rgba(200,180,150,.35)'; [[385, 195, 15], [428, 232, 11], [408, 250, 7]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); });
+    const serra = (cor, pontos) => { g.fillStyle = cor; g.beginPath(); g.moveTo(0, 725); pontos.forEach(([x, y]) => g.lineTo(x, y)); g.lineTo(600, 725); g.fill(); };
+    serra('#3d2d66', [[0, 560], [90, 505], [170, 540], [290, 470], [380, 535], [470, 500], [600, 555]]);
+    serra('#221a45', [[0, 610], [130, 580], [240, 620], [360, 575], [480, 625], [600, 590]]);
+    serra('#0d0a1f', [[0, 670], [160, 650], [320, 675], [460, 655], [600, 672]]);
+    // mandacarus
+    g.strokeStyle = '#0d0a1f'; g.lineCap = 'round'; g.lineJoin = 'round';
+    const braco = (l, ...p) => { g.lineWidth = l; g.beginPath(); g.moveTo(...p[0]); p.slice(1).forEach(q => g.lineTo(...q)); g.stroke(); };
+    braco(30, [105, 680], [105, 470]); braco(19, [105, 590], [58, 590], [58, 522]); braco(19, [105, 560], [150, 560], [150, 498]);
+    braco(20, [505, 680], [505, 560]); braco(13, [505, 625], [540, 625], [540, 582]); braco(13, [505, 645], [474, 645], [474, 612]);
   });
+  peca(new THREE.PlaneGeometry(2.4, 2.9), new THREE.MeshBasicMaterial({ map: vista, transparent: true, toneMapped: false }), 0, .25, .02, janela);
+  const moldura = mat('#c89a6b', { roughness: .45 });
+  peca(new THREE.TorusGeometry(1.24, .085, 12, 64, Math.PI), moldura, 0, .5, .06, janela);
+  [-1.24, 1.24].forEach(x => bloco(.17, 1.75, .16, moldura, x, -.34, .06, janela));
+  bloco(.06, 2.9, .07, moldura, 0, .25, .05, janela); bloco(2.4, .06, .07, moldura, 0, .5, .05, janela);
+  bloco(2.85, .14, .46, moldura, 0, -1.25, .2, janela);
+  // Vasos no peitoril
+  [[-.82, .2], [.85, .15]].forEach(([x, r]) => {
+    cil(r * .8, r * .62, r * 1.3, '#c9674a', x, -1.18 + r * .65, .28, janela);
+    bola(r * .62, '#2fa866', x, -1.18 + r * 1.75, .28, janela).scale.set(.75, 1.5, .75);
+  });
+  // Luar entrando no quarto
+  const luar = textura(256, 256, g => {
+    const l = g.createLinearGradient(0, 0, 256, 0); l.addColorStop(0, 'rgba(150,180,255,.3)'); l.addColorStop(1, 'rgba(150,180,255,0)');
+    g.fillStyle = l; g.beginPath(); g.moveTo(0, 40); g.lineTo(256, 0); g.lineTo(256, 256); g.lineTo(0, 216); g.fill();
+  });
+  const faixa = peca(new THREE.PlaneGeometry(3.6, 2.8), new THREE.MeshBasicMaterial({ map: luar, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }), -3.15, .025, -2.65);
+  faixa.rotation.x = -Math.PI / 2; faixa.castShadow = faixa.receiveShadow = false;
 
   // ---------- Bancada ----------
   const monitores = grupo(); monitores.userData = { alvo: '#projetos', nome: 'Projetos' };
@@ -89,6 +102,10 @@ try {
   [-3.3, 1.9].forEach(x => [-4.65, -3.15].forEach(z => bloco(.13, 1.86, .13, metal('#2b2f3d'), x, .93, z)));
   bloco(1.3, 1.1, 1.5, '#8f6745', 1.1, 1.28, -3.9);
   [1.55, 1.02].forEach(y => { bloco(1.16, .46, .05, '#a5784f', 1.1, y, -3.13); bloco(.4, .05, .05, metal('#ddd'), 1.1, y, -3.09); });
+
+  bloco(5.3, .04, .04, brilho('#7a5cff'), -.7, 1.82, -3.02);
+  cil(1.35, 1.35, .03, mat('#2b2360', { roughness: .95 }), -.9, .03, -2.15);
+  peca(new THREE.TorusGeometry(1.15, .025, 8, 64), mat('#7a5cff'), -.9, .05, -2.15).rotation.x = Math.PI / 2;
 
   // Editor de código
   const codigo = textura(800, 480, g => {
@@ -123,7 +140,7 @@ try {
   fotos[0].onload = mostra;
   setInterval(() => { atual++; mostra(); }, 2600);
 
-  [[-2.15, codigo, .14], [.2, vitrine, -.14]].forEach(([x, map, ang]) => {
+  [[-1.62, codigo, .12], [.68, vitrine, -.12]].forEach(([x, map, ang]) => {
     const m = grupo(x, 3.02, -4.3, monitores); m.rotation.y = ang;
     bloco(2.2, 1.36, .09, '#0b0c11', 0, 0, 0, m);
     plano(2.1, 1.26, map, 0, 0, .05, m);
@@ -142,11 +159,11 @@ try {
   cil(.17, .14, .34, '#e24b4b', 1.45, 2.17, -3.5); cil(.145, .145, .02, '#3a2013', 1.45, 2.34, -3.5);
   peca(new THREE.TorusGeometry(.1, .03, 10, 20), mat('#e24b4b'), 1.63, 2.18, -3.5);
   // Luminária articulada
-  cil(.24, .28, .08, metal('#d9a441'), -3.05, 2.04, -4.2);
-  fio([[-3.05, 2.05, -4.2], [-3.25, 2.75, -4.2], [-2.95, 3.25, -4.05]], '#d9a441', .04);
-  const cupula = cil(.1, .28, .32, metal('#d9a441'), -2.85, 3.18, -3.95); cupula.rotation.set(-.4, 0, .5);
-  bola(.09, brilho('#ffdf9a', 3), -2.8, 3.04, -3.9);
-  const abajur = new THREE.PointLight('#ffcf80', 6, 4); abajur.position.set(-2.7, 2.9, -3.7); sala.add(abajur);
+  cil(.2, .24, .08, metal('#d9a441'), -3.22, 2.04, -3.72);
+  fio([[-3.22, 2.05, -3.72], [-3.42, 2.7, -3.8], [-3.18, 3.14, -3.68]], '#d9a441', .04);
+  const cupula = cil(.08, .22, .28, metal('#d9a441'), -3.08, 3.08, -3.6); cupula.rotation.set(-.4, 0, .6);
+  bola(.075, brilho('#ffdf9a', 3), -3.02, 2.95, -3.55);
+  const abajur = new THREE.PointLight('#ffcf80', 6, 4); abajur.position.set(-2.95, 2.8, -3.4); sala.add(abajur);
 
   // Gabinete com ventoinhas
   const pc = grupo(-2.75, 0, -3.85);
@@ -182,6 +199,14 @@ try {
     [-.31, .31].forEach(dz => peca(new THREE.TorusGeometry(.14, .026, 10, 28), m, 0, .9, dz, t).rotation.y = Math.PI / 2);
   });
 
+  // Medalhas
+  ['#f5b83d', '#d5dbe6', '#c57a3d', '#f5b83d', '#d5dbe6', '#f5b83d'].forEach((cor, i) => {
+    const z = .35 + i * .6, fita = ['#2f55d4', '#1faa62', '#c0392b'][i % 3];
+    [-.07, .07].forEach(dz => bloco(.02, .62, .09, fita, -4.93, 2.6, z + dz, trofeus).rotation.x = dz * 2.2);
+    cil(.21, .21, .05, metal(cor), -4.9, 2.15, z, trofeus).rotation.z = Math.PI / 2;
+    peca(new THREE.TorusGeometry(.14, .018, 8, 28), metal('#ffffff'), -4.87, 2.15, z, trofeus).rotation.y = Math.PI / 2;
+  });
+
   // ---------- Parede do fundo ----------
   // Certificados emoldurados
   const certificado = (x, y, titulo, detalhe) => {
@@ -205,6 +230,15 @@ try {
   };
   certificado(3.6, 4.75, ['International Tournament', 'of Robots'], 'Três vezes campeão, Chile 2026');
   certificado(3.6, 2.95, ['Olimpíada Brasileira', 'de Robótica'], 'Bicampeão Estadual');
+
+  // Prateleira com livros
+  bloco(3.4, .1, .55, '#b98a5e', -1.1, 4.55, -4.72);
+  [['#e24b4b', .7], ['#2f55d4', .85], ['#3ee6b0', .65], ['#f5b83d', .78], ['#8b7bff', .72], ['#e6eaf5', .8]].forEach(([c, h], i) => {
+    bloco(.16, h, .42, c, -2.55 + i * .19, 4.6 + h / 2, -4.72); bloco(.1, .03, .01, '#fff', -2.55 + i * .19, 4.45 + h, -4.5);
+  });
+  // Planta na prateleira
+  cil(.2, .15, .3, '#d9d2c5', .1, 4.76, -4.7);
+  for (let i = 0; i < 14; i++) { const a = i * 2.4; const f = bola(.13, i % 2 ? '#2fa866' : '#237a4b', .1 + Math.cos(a) * .17, 4.98 + (i % 4) * .09, -4.7 + Math.sin(a) * .15); f.scale.set(1, .5, .7); f.rotation.z = a; }
 
   // ---------- Pista e robô ----------
   const curva = new THREE.EllipseCurve(1.3, 1.6, 2.6, 2.1);
