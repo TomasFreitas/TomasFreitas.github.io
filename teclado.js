@@ -28,7 +28,7 @@ try {
     const g = c.getContext('2d'), t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     if (!item.icone) {
-      g.fillStyle = '#fff'; g.font = `800 ${item.sigla.length > 2 ? 92 : 120}px Manrope, system-ui, sans-serif`;
+      g.fillStyle = '#fff'; g.font = `800 ${item.sigla.length > 3 ? 72 : item.sigla.length > 2 ? 92 : 130}px Manrope, system-ui, sans-serif`;
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(item.sigla, 128, 136);
     } else {
       const img = new Image();
@@ -83,7 +83,7 @@ try {
   function ajusta() {
     const { width: w, height: h } = tela.getBoundingClientRect();
     render.setSize(w, h, false);
-    const a = w / h, m = Math.max(lx, lz) * .72;
+    const a = w / h, m = Math.max(lx, lz) * .62;
     camera.left = -m * Math.max(1, a); camera.right = -camera.left;
     camera.top = m * Math.max(1, 1 / a); camera.bottom = -camera.top;
     camera.updateProjectionMatrix();
