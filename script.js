@@ -44,3 +44,15 @@ todos('.marco').forEach(el => el.addEventListener('pointermove', e => {
   el.style.setProperty('--x', e.clientX - r.left + 'px');
   el.style.setProperty('--y', e.clientY - r.top + 'px');
 }));
+
+// A logo inclina conforme o cursor
+todos('.vitrine').forEach(v => {
+  const p = v.querySelector('.placa');
+  v.addEventListener('pointermove', e => {
+    if (calmo) return;
+    const r = v.getBoundingClientRect();
+    p.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 26 + 'deg');
+    p.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 22 + 'deg');
+  });
+  v.addEventListener('pointerleave', () => { p.style.removeProperty('--rx'); p.style.removeProperty('--ry'); });
+});
