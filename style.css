@@ -104,7 +104,6 @@ footer{text-align:center;padding:100px 20px 80px;border-top:1px solid var(--linh
 @keyframes pulso{from{transform:scale(.4);opacity:.8}to{transform:scale(1.9);opacity:0}}
 .pin text{fill:#fff;font-weight:700;paint-order:stroke;stroke:#000;stroke-width:3px;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .2s;pointer-events:none}
 .perto .pin.aceso text,svg:not(.perto) .pin.aceso:not([data-uf=pb]) text{opacity:1}
-.premios h3{font:400 13px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--suave);margin-bottom:20px}
 .escolha{display:grid;grid-template-columns:auto 1fr;gap:32px;min-height:360px}
 .lugares{list-style:none;padding:0}
 .lugares button{font:inherit;font-size:clamp(22px,2.2vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.5;white-space:nowrap;color:#4c4f5a;background:none;border:0;padding:0;cursor:pointer;transition:color .25s,transform .25s}
@@ -185,7 +184,6 @@ main>section:not(.hero)>.rotulo::before,.fixo>.rotulo::before{content:"0" counte
   /* mapa em cima, cidades em linha e os prêmios embaixo */
   .palco{grid-template-columns:minmax(0,1fr)}
   .palco svg{height:420px}
-  .premios h3{text-align:center}
   .escolha{grid-template-columns:minmax(0,1fr);gap:20px}
   .lugares{display:flex;flex-wrap:wrap;justify-content:center;column-gap:18px}
   .lugares button{font-size:18px;min-height:44px}
