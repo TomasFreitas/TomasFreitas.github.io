@@ -3,7 +3,7 @@ const todos = s => document.querySelectorAll(s);
 
 // Palavra que troca no título
 const palavra = document.getElementById('palavra');
-const lista = ['ideias', 'robôs', 'código', 'desafios'];
+const lista = ['software.', 'robôs.', 'jogos.', 'produtos.'];
 let n = 0;
 if (!calmo) setInterval(() => {
   palavra.classList.add('sai');
