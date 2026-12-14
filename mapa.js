@@ -92,6 +92,8 @@
   const ORDEM = ['cl', 'sp', 'pb', 'ma', 'go', 'ce', 'ba', 'online'];
   lista.innerHTML = ORDEM.map(uf => `<li data-uf="${uf}"><button type="button" aria-pressed="false">${LOCAIS[uf][0]}</button></li>`).join('');
   const texto = raiz.querySelector('.feitos');
+  // enquanto nada é escolhido, o espaço da lista mostra o total
+  const convite = '<div class="convite"><b>25</b><p>títulos de campeão</p><span>Escolha um lugar no mapa ou na lista.</span></div>';
 
   // Cada estado cresce no próprio lugar; os menores crescem mais
   const estados = [...svg.querySelectorAll('path.premiado')];
@@ -109,7 +111,7 @@
     svg.classList.toggle('perto', aproximar && !!uf && uf !== 'online');
     if (mudou) {
       texto.innerHTML = uf ? `<div class="${LOCAIS[uf][1].flatMap(g => g[1]).length > 8 ? 'longo' : ''}">${LOCAIS[uf][1].map(([c, linhas, nivel]) =>
-        `<section><h4>${nivel ? `<small>${nivel}</small>` : ''}${c}</h4><ul>${linhas.map(t => `<li>${t}</li>`).join('')}</ul></section>`).join('')}</div>` : '';
+        `<section><h4>${nivel ? `<small>${nivel}</small>` : ''}${c}</h4><ul>${linhas.map(t => `<li>${t}</li>`).join('')}</ul></section>`).join('')}</div>` : convite;
       arco.removeAttribute('d');
       if (uf && uf !== 'pb' && uf !== 'online') {
         const [ax, ay] = xy(-37.3, -7), b = pins.find(p => p.uf === uf);
@@ -141,7 +143,6 @@
   });
   new ResizeObserver(desenhar).observe(svg);
   desenhar();
-  // abre já com um destino escolhido, para a lista nunca ficar vazia
-  fixo = 'cl';
-  mostrar(fixo, false);
+  mostrar(null, false);
+  texto.innerHTML = convite;
 })();
