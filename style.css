@@ -175,12 +175,24 @@ main>section:not(.hero)>.rotulo::before{content:"0" counter(bloco);color:#7fb2ff
 .convite{text-align:center}.convite span{margin-inline:auto}
 
 /* Carrossel de projetos */
-.carrossel{grid-column:1/-1;min-width:0;overflow:hidden;margin-top:24px}
+.carrossel{grid-column:1/-1;min-width:0;overflow:hidden;margin:-16px -40px 0;padding:40px 40px 0}
 .pista{display:grid;justify-items:center;touch-action:pan-y}
-.carrossel .projeto{grid-area:1/1;width:calc((100% - 48px)/3);transform:translateX(calc(var(--o,0)*(100% + 24px)));transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .4s}
+.carrossel .projeto{grid-area:1/1;width:calc((100% - 72px)/3);translate:calc(var(--o,0)*(100% + 36px));
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;
+  transition:translate .7s cubic-bezier(.3,.7,.2,1),transform .25s ease-out,opacity .4s}
+.carrossel .projeto>*{transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s}
+.carrossel .tela{box-shadow:0 14px 30px rgba(0,0,0,.55);animation:flutuar 6s ease-in-out infinite alternate}
+.carrossel .projeto:nth-child(2n) .tela{animation-delay:-3s}
+.carrossel .tela::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle 220px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent)}
+.carrossel .projeto:hover .tela{transform:translateZ(70px) scale(1.03);box-shadow:0 34px 60px rgba(0,0,0,.7),0 0 40px rgba(127,178,255,.22)}
+.carrossel .projeto:hover .tela::after{opacity:1}
+.carrossel .projeto:hover h3{transform:translateZ(55px)}
+.carrossel .projeto:hover>p,.carrossel .projeto:hover .chips{transform:translateZ(32px)}
 .carrossel .projeto.longe{opacity:0;pointer-events:none}
-.carrossel.aberto .projeto.viva{width:100%;transform:none}
+.carrossel.aberto .projeto.viva{width:100%;translate:0;transform:none}
+.carrossel.aberto .projeto.viva .tela{animation:none;transform:none}
 .carrossel.aberto .projeto:not(.viva){opacity:0;pointer-events:none}
+@keyframes flutuar{from{translate:0 -5px}to{translate:0 7px}}
 .setas{display:flex;justify-content:center;gap:14px;margin-top:26px}
 .setas button{width:48px;height:48px;border-radius:50%;border:1px solid var(--linha);background:none;color:#fff;font-size:20px;cursor:pointer;transition:background .25s,color .25s}
 .setas button:hover,.setas button:focus-visible{background:var(--cor);color:#000}
