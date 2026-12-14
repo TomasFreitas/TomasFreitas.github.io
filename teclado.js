@@ -146,6 +146,8 @@ try {
   tela.addEventListener('pointerleave', () => { sobre = -1; mx = my = 0; });
 
   let visivel = false, entrou = false;
+  // a página já abre com a primeira tecnologia escrita; aqui só acende o índice e a tecla
+  ativa = 0; nomes[0].classList.add('ativo');
   new IntersectionObserver(es => { visivel = es[0].isIntersecting; entrou ||= visivel; }, { threshold: .25 }).observe(tela);
   addEventListener('keydown', e => {
     if (!visivel || e.ctrlKey || e.metaKey || e.altKey) return;
