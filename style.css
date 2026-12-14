@@ -50,14 +50,27 @@ h1{font-size:clamp(40px,5.6vw,76px);line-height:1.18;letter-spacing:-.03em}
 .chips li{font:400 12px 'JetBrains Mono',monospace;border:1px solid var(--linha);border-radius:6px;padding:5px 10px}
 .links{display:flex;gap:22px}.links a{min-height:44px;display:inline-flex;align-items:center;color:#fff;font-weight:700}.links a:hover{text-decoration:underline}
 
-.empresas{list-style:none;padding:0;margin-top:24px}
-.empresa{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center;padding:28px 0;border-top:1px solid var(--linha)}
-.empresa .placa{aspect-ratio:2;background:#fff;border-radius:16px;position:relative;transition:box-shadow .3s,transform .3s}
-.empresa:hover .placa{transform:translateY(-3px);box-shadow:0 10px 40px color-mix(in srgb,var(--tom) 55%,transparent)}
-.empresa .placa img{position:absolute;top:14%;left:10%;width:80%;height:72%;object-fit:contain}
-.empresa h3{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:26px;line-height:1.2}
-.quando{font:400 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--tom);border-radius:99px;padding:4px 12px}
-.empresa p{color:var(--suave);max-width:70ch}.empresa .cargo{color:#fff;margin:2px 0 6px}
+.carreira{display:grid;grid-template-columns:250px 1fr;gap:40px;margin-top:16px;align-items:start}
+.empresas{list-style:none;padding:0}
+.empresas button{display:flex;gap:14px;width:100%;text-align:left;background:none;border:0;border-left:2px solid var(--linha);padding:14px 16px;font:800 20px Manrope,system-ui,sans-serif;color:#5b6070;cursor:pointer;transition:color .3s,border-color .3s}
+.empresas b{font:400 12px 'JetBrains Mono',monospace;padding-top:8px}
+.empresas button.ativa{color:#fff;border-color:var(--tom)}
+.paineis{display:grid}
+.painel{grid-area:1/1;position:relative;padding:22px 26px 24px;border-radius:22px;border:1px solid var(--linha);background:var(--sup);overflow:hidden;visibility:hidden;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s,visibility .35s,border-color .3s}
+.painel.ativa{visibility:visible;opacity:1;transform:none}
+.painel:hover{border-color:var(--tom)}
+.quando{font:400 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--tom);border-radius:99px;padding:5px 12px}
+.vitrine{position:relative;height:clamp(170px,25vh,250px);display:grid;place-items:center;margin:14px 0 18px;border-radius:18px;perspective:900px;overflow:hidden;
+  background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--tom) 55%,#000),#07070a 70%)}
+.vitrine i{position:absolute;aspect-ratio:1;height:70%;border-radius:50%;border:1px solid color-mix(in srgb,var(--tom) 70%,transparent);animation:onda 6s linear infinite;opacity:0}
+.vitrine i:nth-child(2){animation-delay:2s}.vitrine i:nth-child(3){animation-delay:4s}
+@keyframes onda{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.3);opacity:0}}
+.placa{position:relative;width:min(60%,300px);aspect-ratio:2.3;display:grid;place-items:center;padding:9%;background:#fff;border-radius:22px;
+  box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 60px color-mix(in srgb,var(--tom) 45%,transparent);
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.placa img{position:absolute;top:12%;left:9%;width:82%;height:76%;object-fit:contain}
+.painel h3{font-size:28px;line-height:1.2}
+.painel p{color:var(--suave)}.painel .resumo{margin-top:8px;max-width:68ch}.painel .cargo{color:#fff;margin-top:2px}
 
 
 .sobre{display:grid;grid-template-columns:.8fr 1fr;gap:56px;align-items:center}
@@ -73,7 +86,7 @@ footer{text-align:center;padding:100px 20px 80px;border-top:1px solid var(--linh
   nav{display:none}
   .grade{grid-template-columns:1fr}.projeto.destaque{display:flex}
   .projeto.viva .tela{aspect-ratio:auto}
-  .empresa{grid-template-columns:1fr;gap:14px}.empresa .placa{width:170px}
+  .carreira{grid-template-columns:1fr;gap:16px}.empresas{display:flex;overflow-x:auto}.empresas button{border-left:0;border-bottom:2px solid var(--linha);flex:1;justify-content:center;text-align:center;padding:10px 4px;font-size:13px}.empresas li{flex:1;display:flex}.empresas b{display:none}.painel{padding:18px}
   section{padding-block:70px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.surge{opacity:1;transform:none}}
