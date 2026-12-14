@@ -268,7 +268,7 @@ main>section:not(.hero){max-width:none;padding:96px max(20px,calc((100% - 1200px
 .faceta{white-space:pre-line}
 /* troca de idioma, discreta, ao lado do GitHub */
 .traduzindo body{visibility:hidden}
-.idioma{display:flex;align-items:center;gap:2px;margin-right:-8px}
+.idioma{display:flex;align-items:center;gap:2px;margin-right:12px}
 .idioma button{min-width:36px;min-height:36px;padding:0 6px;background:none;border:0;border-radius:8px;color:#ffffff59;font:600 13px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;cursor:pointer;transition:color .2s}
 .idioma button:hover{color:#fff}
 .idioma button[aria-pressed="true"]{color:#fff}
