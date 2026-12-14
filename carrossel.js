@@ -32,12 +32,19 @@
       c.inert = Math.abs(o) > 1;
     });
   }
-  // a linha de tempo é o relógio: quando enche, a fila anda
-  const tempo = caixa.querySelector('.tempo i');
-  const anda = passo => {
-    gira(atual + passo, passo);
-    tempo.style.animation = 'none'; tempo.offsetWidth; tempo.style.animation = '';
-  };
+  // índice com o nome de cada projeto; o traço do que está no meio é o relógio
+  const indice = caixa.querySelector('.indice');
+  const nomes = cartas.map((c, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = c.querySelector('h3 a').firstChild.textContent.trim();
+    b.append(document.createElement('i'));
+    b.addEventListener('click', () => { const p = pos[i]; for (let k = 0; k < Math.abs(p); k++) anda(Math.sign(p)); });
+    indice.append(b);
+    return b;
+  });
+  const marca = () => nomes.forEach((b, i) => b.setAttribute('aria-current', pos[i] === 0));
+  const anda = passo => { gira(atual + passo, passo); marca(); };
 
   // o card inclina na direção do cursor e um reflexo acompanha
   if (!calmo) cartas.forEach(c => {
@@ -55,8 +62,6 @@
     if (arrastou) return e.preventDefault();
     if (e.target.closest('.tela button')) caixa.classList.add('aberto');
   }));
-  caixa.querySelector('.ant').addEventListener('click', () => anda(-1));
-  caixa.querySelector('.prox').addEventListener('click', () => anda(1));
   caixa.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft') anda(-1);
     if (e.key === 'ArrowRight') anda(1);
@@ -70,8 +75,9 @@
   caixa.addEventListener('dragstart', e => e.preventDefault());
 
   // gira sozinho só quando está na tela; o CSS pausa enquanto a pessoa usa
-  tempo.addEventListener('animationiteration', () => anda(1));
+  indice.addEventListener('animationiteration', () => anda(1));
   new IntersectionObserver(es => caixa.classList.toggle('na-tela', es[0].isIntersecting), { threshold: .4 }).observe(caixa);
 
   gira(0);
+  marca();
 })();

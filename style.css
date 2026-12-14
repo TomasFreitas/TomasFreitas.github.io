@@ -197,14 +197,15 @@ main>section:not(.hero)>.rotulo::before{content:"0" counter(bloco);color:#7fb2ff
 .carrossel.aberto .projeto:not(.viva){opacity:0;pointer-events:none}
 @keyframes flutuar{from{translate:0 -5px}to{translate:0 7px}}
 .carrossel{position:relative}
-.seta{position:absolute;top:118px;z-index:4;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(16,16,22,.7);backdrop-filter:blur(10px);box-shadow:0 14px 30px rgba(0,0,0,.6);color:#fff;cursor:pointer;transition:scale .25s,background .25s,color .25s}
-.seta.ant{left:12px}.seta.prox{right:12px}
-.seta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:translate .25s}
-.seta:hover,.seta:focus-visible{scale:1.14;background:var(--cor);color:#000}
-.seta.ant:hover svg{translate:-3px 0}.seta.prox:hover svg{translate:3px 0}
-.tempo{width:140px;height:2px;margin:30px auto 0;border-radius:2px;background:var(--linha);overflow:hidden}
-.tempo i{display:block;height:100%;background:var(--cor);transform-origin:left;animation:encher 4.5s linear infinite paused}
-.na-tela .tempo i{animation-play-state:running}
-.carrossel:hover .tempo i,.carrossel:focus-within .tempo i,.carrossel.aberto .tempo i{animation-play-state:paused}
+.pista{cursor:grab}.pista:active{cursor:grabbing}
+.indice{display:flex;justify-content:center;gap:28px;margin-top:28px}
+.indice button{position:relative;padding:16px 0 4px;min-width:96px;background:none;border:0;color:var(--suave);font-family:inherit;font-size:13px;font-weight:600;line-height:1.4;cursor:pointer;transition:color .25s}
+.indice button:hover,.indice button:focus-visible,.indice [aria-current="true"]{color:#fff}
+.indice button::before,.indice i{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:2px}
+.indice button::before{background:var(--linha);transition:background .25s}
+.indice button:hover::before{background:rgba(255,255,255,.4)}
+.indice i{background:var(--cor);transform:scaleX(0);transform-origin:left}
+.indice [aria-current="true"] i{animation:encher 4.5s linear infinite paused;transform:none}
+.na-tela .indice [aria-current="true"] i{animation-play-state:running}
+.carrossel:hover .indice i,.carrossel:focus-within .indice i,.carrossel.aberto .indice i{animation-play-state:paused}
 @keyframes encher{from{transform:scaleX(0)}}
-@media (prefers-reduced-motion:reduce){.tempo{display:none}}
