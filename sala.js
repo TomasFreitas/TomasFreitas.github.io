@@ -51,20 +51,37 @@ try {
   bloco(.12, .22, 10, '#3a4170', -4.96, .12, 0); bloco(10, .22, .12, '#3a4170', 0, .12, -4.96);
   bloco(.08, .08, 10, brilho('#4f7dff'), -4.96, 6.1, 0); bloco(10, .08, .08, brilho('#b45cff'), 0, 6.1, -4.96);
 
-  // Janela com cidade à noite
-  plano(2.5, 1.9, textura(500, 380, g => {
-    const ceu = g.createLinearGradient(0, 0, 0, 380); ceu.addColorStop(0, '#070b22'); ceu.addColorStop(1, '#3b2a68');
-    g.fillStyle = ceu; g.fillRect(0, 0, 500, 380);
-    for (let i = 0; i < 60; i++) { g.fillStyle = '#fff'; g.fillRect((i * 83) % 500, (i * 47) % 200, 2, 2); }
-    g.fillStyle = '#f5f1d8'; g.beginPath(); g.arc(395, 75, 32, 0, 7); g.fill();
-    for (let i = 0; i < 9; i++) {
-      const alt = 90 + (i * 67) % 150; g.fillStyle = '#0c0f20'; g.fillRect(i * 58, 380 - alt, 52, alt);
-      for (let y = 395 - alt; y < 370; y += 22) for (let x = i * 58 + 8; x < i * 58 + 44; x += 14)
-        if ((x * 7 + y * 3) % 5 < 2) { g.fillStyle = '#ffd37a'; g.fillRect(x, y, 6, 9); }
-    }
-  }), -4.98, 3.9, -2.9).rotation.y = Math.PI / 2;
-  [[0, 1.02], [0, -1.02], [0, 0]].forEach(([, dy]) => bloco(.12, .09, 2.7, '#d8ddeb', -4.95, 3.9 + dy, -2.9));
-  [-1.32, 0, 1.32].forEach(dz => bloco(.12, 2.1, .09, '#d8ddeb', -4.95, 3.9, -2.9 + dz));
+  // Janela: céu de fim de tarde, moldura de madeira, peitoril e cortinas
+  const janela = grupo(-4.98, 3.85, -2.85);
+  janela.rotation.y = Math.PI / 2;
+  plano(2.3, 2.1, textura(690, 630, g => {
+    const ceu = g.createLinearGradient(0, 0, 0, 630);
+    [[0, '#141a46'], [.45, '#5b3f8c'], [.72, '#d9708a'], [1, '#ffbe7d']].forEach(([p, c]) => ceu.addColorStop(p, c));
+    g.fillStyle = ceu; g.fillRect(0, 0, 690, 630);
+    for (let i = 0; i < 45; i++) { g.fillStyle = `rgba(255,255,255,${.3 + (i % 5) * .14})`; g.beginPath(); g.arc((i * 137) % 690, (i * 71) % 260, 1 + i % 3 * .6, 0, 7); g.fill(); }
+    const lua = g.createRadialGradient(500, 140, 10, 500, 140, 120);
+    lua.addColorStop(0, 'rgba(255,246,220,.55)'); lua.addColorStop(1, 'rgba(255,246,220,0)');
+    g.fillStyle = lua; g.fillRect(380, 20, 240, 240);
+    g.fillStyle = '#fff4d6'; g.beginPath(); g.arc(500, 140, 40, 0, 7); g.fill();
+    [['#6d4a86', 430, 55], ['#46336b', 490, 45], ['#221c43', 550, 35]].forEach(([cor, base, amp], k) => {
+      g.fillStyle = cor; g.beginPath(); g.moveTo(0, 630);
+      for (let x = 0; x <= 690; x += 10) g.lineTo(x, base + Math.sin(x / (90 + k * 30) + k * 2) * amp);
+      g.lineTo(690, 630); g.fill();
+    });
+  }), 0, 0, .02, janela);
+  const moldura = mat('#c89a6b', { roughness: .5 });
+  [1.11, -1.11].forEach(y => bloco(2.54, .14, .16, moldura, 0, y, .06, janela));
+  [1.2, -1.2].forEach(x => bloco(.14, 2.34, .16, moldura, x, 0, .06, janela));
+  bloco(.07, 2.1, .08, moldura, 0, 0, .06, janela); bloco(2.3, .07, .08, moldura, 0, .28, .06, janela);
+  bloco(2.75, .12, .42, moldura, 0, -1.23, .18, janela);
+  cil(.14, .11, .22, '#d9694c', .75, -1.06, .24, janela);
+  bola(.13, '#2fa866', .75, -.86, .24, janela).scale.set(.8, 1.3, .8);
+  cil(.035, .035, 3.3, metal('#d9a441'), 0, 1.42, .24, janela).rotation.z = Math.PI / 2;
+  [-1.68, 1.68].forEach(x => bola(.08, metal('#d9a441'), x, 1.42, .24, janela));
+  [-1, 1].forEach(lado => {
+    for (let i = 0; i < 4; i++) cil(.075, .11, 2.75, mat('#8f3f6b', { roughness: .95 }), lado * (1.17 + i * .13), .02, .22 + (i % 2) * .05, janela);
+    bloco(.62, .1, .22, metal('#d9a441'), lado * 1.36, -.45, .25, janela);
+  });
 
   // ---------- Bancada ----------
   const monitores = grupo(); monitores.userData = { alvo: '#projetos', nome: 'Projetos' };
@@ -176,16 +193,29 @@ try {
   });
 
   // ---------- Parede do fundo ----------
-  const quadro = (w, h, x, y, map) => { bloco(w + .14, h + .14, .07, '#0b0c10', x, y, -4.96); plano(w, h, map, x, y, -4.91); };
-  quadro(1.9, 1.15, 3.5, 4.5, textura(500, 300, g => {
-    g.fillStyle = '#0e0e11'; g.fillRect(0, 0, 500, 300); g.fillStyle = '#e8262d'; g.textAlign = 'center';
-    g.font = '800 120px Manrope, sans-serif'; g.fillText('ARES', 250, 180); g.fillStyle = '#fff'; g.font = '700 30px Manrope, sans-serif'; g.fillText('R O B Ó T I C A', 250, 240);
-  }));
-  quadro(1.25, 1.55, 3.5, 2.75, textura(400, 500, g => {
-    g.fillStyle = '#c98a2b'; g.fillRect(0, 0, 400, 500); g.fillStyle = '#fff'; g.textAlign = 'center';
-    g.font = '800 62px Manrope, sans-serif'; g.fillText('CAMPEÃO', 200, 150); g.fillText('SUL', 200, 250); g.fillText('AMERICANO', 200, 320);
-    g.font = '700 34px Manrope, sans-serif'; g.fillText('CHILE', 200, 430);
-  }));
+  // Certificados emoldurados
+  const certificado = (x, y, titulo, detalhe) => {
+    bloco(2.12, 1.55, .08, metal('#d9a441'), x, y, -4.96);
+    plano(1.96, 1.4, textura(740, 530, g => {
+      g.fillStyle = '#f8f3e6'; g.fillRect(0, 0, 740, 530);
+      g.strokeStyle = '#b98a2e'; g.lineWidth = 10; g.strokeRect(22, 22, 696, 486);
+      g.lineWidth = 2; g.strokeRect(40, 40, 660, 450);
+      g.textAlign = 'center';
+      g.fillStyle = '#8a6418'; g.font = '700 54px Georgia, serif'; g.fillText('CERTIFICADO', 370, 122);
+      g.fillStyle = '#555'; g.font = 'italic 24px Georgia, serif'; g.fillText('concedido a', 370, 166);
+      g.fillStyle = '#1c1c28'; g.font = 'italic 700 52px Georgia, serif'; g.fillText('Tomás Freitas', 370, 232);
+      g.fillStyle = '#999'; g.fillRect(190, 250, 360, 2);
+      g.fillStyle = '#1c1c28'; titulo.forEach((l, i) => { g.font = '700 34px Georgia, serif'; g.fillText(l, 370, 302 + i * 40); });
+      g.fillStyle = '#555'; g.font = '24px Georgia, serif'; g.fillText(detalhe, 370, 392);
+      g.fillStyle = '#c0392b'; [[350, 470], [390, 470]].forEach(([a, b], i) => { g.beginPath(); g.moveTo(a - 16, b - 30); g.lineTo(a + 16, b - 30); g.lineTo(a + (i ? 26 : -26), b + 40); g.lineTo(a, b + 24); g.fill(); });
+      g.fillStyle = '#d9a441'; g.beginPath(); g.arc(370, 446, 36, 0, 7); g.fill();
+      g.strokeStyle = '#f8f3e6'; g.lineWidth = 3; g.beginPath(); g.arc(370, 446, 26, 0, 7); g.stroke();
+      g.fillStyle = '#555'; [[100, 455], [500, 455]].forEach(([a, b]) => g.fillRect(a, b, 140, 2));
+    }), x, y, -4.91);
+  };
+  certificado(3.6, 4.75, ['Campeão Sul-Americano', 'de Robótica'], 'Chile');
+  certificado(3.6, 2.95, ['Olimpíada Brasileira', 'de Robótica'], 'Medalhista');
+
   // Prateleira com livros
   bloco(3.4, .1, .55, '#b98a5e', -1.1, 4.55, -4.72);
   [['#e24b4b', .7], ['#2f55d4', .85], ['#3ee6b0', .65], ['#f5b83d', .78], ['#8b7bff', .72], ['#e6eaf5', .8]].forEach(([c, h], i) => {
