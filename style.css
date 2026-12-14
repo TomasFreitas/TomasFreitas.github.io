@@ -193,6 +193,15 @@ main>section:not(.hero)>.rotulo::before{content:"0" counter(bloco);color:#7fb2ff
 .carrossel.aberto .projeto.viva .tela{animation:none;transform:none}
 .carrossel.aberto .projeto:not(.viva){opacity:0;pointer-events:none}
 @keyframes flutuar{from{translate:0 -5px}to{translate:0 7px}}
-.setas{display:flex;justify-content:center;gap:14px;margin-top:26px}
-.setas button{width:48px;height:48px;border-radius:50%;border:1px solid var(--linha);background:none;color:#fff;font-size:20px;cursor:pointer;transition:background .25s,color .25s}
-.setas button:hover,.setas button:focus-visible{background:var(--cor);color:#000}
+.carrossel{position:relative}
+.seta{position:absolute;top:118px;z-index:4;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(16,16,22,.7);backdrop-filter:blur(10px);box-shadow:0 14px 30px rgba(0,0,0,.6);color:#fff;cursor:pointer;transition:scale .25s,background .25s,color .25s}
+.seta.ant{left:12px}.seta.prox{right:12px}
+.seta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:translate .25s}
+.seta:hover,.seta:focus-visible{scale:1.14;background:var(--cor);color:#000}
+.seta.ant:hover svg{translate:-3px 0}.seta.prox:hover svg{translate:3px 0}
+.tempo{width:140px;height:2px;margin:30px auto 0;border-radius:2px;background:var(--linha);overflow:hidden}
+.tempo i{display:block;height:100%;background:var(--cor);transform-origin:left;animation:encher 4.5s linear infinite paused}
+.na-tela .tempo i{animation-play-state:running}
+.carrossel:hover .tempo i,.carrossel:focus-within .tempo i,.carrossel.aberto .tempo i{animation-play-state:paused}
+@keyframes encher{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.tempo{display:none}}

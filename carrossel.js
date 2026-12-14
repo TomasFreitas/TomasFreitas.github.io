@@ -5,7 +5,7 @@
   const cartas = [...caixa.querySelectorAll('.projeto')], n = cartas.length;
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pos = cartas.map((_, i) => i - 1);
-  let atual = 0, parado = false, x0 = null, arrastou = false;
+  let atual = 0, x0 = null, arrastou = false;
 
   function gira(para, passo = 0) {
     // o projeto aberto é fechado quando a fila anda
@@ -32,7 +32,12 @@
       c.inert = Math.abs(o) > 1;
     });
   }
-  const anda = passo => gira(atual + passo, passo);
+  // a linha de tempo é o relógio: quando enche, a fila anda
+  const tempo = caixa.querySelector('.tempo i');
+  const anda = passo => {
+    gira(atual + passo, passo);
+    tempo.style.animation = 'none'; tempo.offsetWidth; tempo.style.animation = '';
+  };
 
   // o card inclina na direção do cursor e um reflexo acompanha
   if (!calmo) cartas.forEach(c => {
@@ -64,12 +69,9 @@
   });
   caixa.addEventListener('dragstart', e => e.preventDefault());
 
-  // gira sozinho, e para enquanto a pessoa está usando
-  ['pointerenter', 'focusin'].forEach(ev => caixa.addEventListener(ev, () => parado = true));
-  ['pointerleave', 'focusout'].forEach(ev => caixa.addEventListener(ev, () => parado = false));
-  let visivel = false;
-  new IntersectionObserver(es => visivel = es[0].isIntersecting, { threshold: .4 }).observe(caixa);
-  if (!calmo) setInterval(() => { if (visivel && !parado && !caixa.classList.contains('aberto') && !document.hidden) anda(1); }, 4500);
+  // gira sozinho só quando está na tela; o CSS pausa enquanto a pessoa usa
+  tempo.addEventListener('animationiteration', () => anda(1));
+  new IntersectionObserver(es => caixa.classList.toggle('na-tela', es[0].isIntersecting), { threshold: .4 }).observe(caixa);
 
   gira(0);
 })();
