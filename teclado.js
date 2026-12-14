@@ -3,6 +3,7 @@ const caixa = document.getElementById('tecnologias');
 try {
   const THREE = await import('three');
   const { RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js');
+  const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
   const tela = document.getElementById('teclado'), nome = document.getElementById('tec-nome'), texto = document.getElementById('tec-texto');
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const itens = [...caixa.querySelectorAll('.lista li')].map(li => ({ ...li.dataset, nome: li.textContent }));
@@ -14,18 +15,40 @@ try {
   render.setPixelRatio(Math.min(devicePixelRatio, 2));
   const cena = new THREE.Scene(), teclado = new THREE.Group();
   cena.add(teclado);
-  const camera = new THREE.OrthographicCamera(-4, 4, 4, -4, .1, 100);
-  camera.position.set(2.6, 11, 9); camera.lookAt(0, 0, 0);
-  cena.add(new THREE.HemisphereLight('#ffffff', '#20243a', 2));
-  const sol = new THREE.DirectionalLight('#ffffff', 1.6); sol.position.set(-4, 8, 5); cena.add(sol);
+  // perspectiva, reflexos de estúdio e sombras de verdade
+  const camera = new THREE.PerspectiveCamera(26, 1, .1, 100);
+  const mira = new THREE.Vector3(2.2, 10, 9.4).normalize();
+  const estudio = new THREE.PMREMGenerator(render);
+  cena.environment = estudio.fromScene(new RoomEnvironment(), .04).texture;
+  cena.environmentIntensity = .45;
+  render.shadowMap.enabled = true;
+  render.shadowMap.type = THREE.PCFShadowMap;
+  cena.add(new THREE.HemisphereLight('#ffffff', '#1a1e36', .9));
+  const sol = new THREE.DirectionalLight('#ffffff', 2); sol.position.set(-5, 9, 4); sol.castShadow = true;
+  sol.shadow.mapSize.set(2048, 2048); sol.shadow.radius = 5; sol.shadow.bias = -.0005;
+  Object.assign(sol.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7 });
+  cena.add(sol);
+  const luzFria = new THREE.DirectionalLight('#7fb2ff', 1.1); luzFria.position.set(6, 3, -6); cena.add(luzFria);
 
   const passo = 1.28, lx = colunas * passo, lz = linhas * passo;
-  const base = new THREE.Mesh(new RoundedBoxGeometry(lx + .35, .45, lz + .35, 4, .18), new THREE.MeshStandardMaterial({ color: '#14151b', roughness: .5 }));
-  base.position.y = -.35; teclado.add(base);
+  const base = new THREE.Mesh(new RoundedBoxGeometry(lx + .5, .7, lz + .5, 6, .24), new THREE.MeshPhysicalMaterial({ color: '#111218', roughness: .34, metalness: .55, clearcoat: .6 }));
+  base.position.y = -.72; base.receiveShadow = base.castShadow = true; teclado.add(base);
+
+  // perfil de tecla mecânica: mais larga embaixo e topo menor
+  const ALTO = .62;
+  const molde = new RoundedBoxGeometry(1.14, ALTO, 1.14, 8, .15), v = molde.attributes.position;
+  for (let i = 0; i < v.count; i++) {
+    const x = v.getX(i), y = v.getY(i), z = v.getZ(i), alto = y / ALTO + .5, afina = 1 - .17 * alto;
+    v.setXYZ(i, x * afina, y, z * afina);
+  }
+  molde.computeVertexNormals();
+  const face = new THREE.PlaneGeometry(.74, .74).rotateX(-Math.PI / 2).translate(0, ALTO / 2 + .004, 0);
+  const haste = new THREE.BoxGeometry(.5, .34, .5), preto = new THREE.MeshStandardMaterial({ color: '#08080b', roughness: .7 });
 
   function legenda(item) {
-    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const c = document.createElement('canvas'); c.width = c.height = 512;
     const g = c.getContext('2d'), t = new THREE.CanvasTexture(c);
+    g.scale(2, 2); // desenho em 256, textura com o dobro da definição
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     if (!item.icone) {
       g.fillStyle = '#fff'; g.font = `800 ${item.sigla.length > 3 ? 72 : item.sigla.length > 2 ? 92 : 130}px Manrope, system-ui, sans-serif`;
@@ -34,7 +57,7 @@ try {
       const img = new Image();
       img.onload = () => { const d = /mysql|postgresql|django|java\.svg/.test(item.icone) ? [-3, 0, 3] : [0];
         for (const dx of d) for (const dy of d) g.drawImage(img, 30 + dx, 30 + dy, 196, 196); // engrossa só os logos de traço fino
-        g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 256); t.needsUpdate = true; };
+        g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 256); g.globalCompositeOperation = 'source-over'; t.needsUpdate = true; };
       img.src = item.icone;
     }
     return t;
@@ -42,10 +65,11 @@ try {
 
   const teclas = itens.map((item, i) => {
     const g = new THREE.Group();
-    const corpo = new THREE.Mesh(new RoundedBoxGeometry(1.14, .62, 1.14, 4, .16), new THREE.MeshStandardMaterial({ color: item.cor, roughness: .38 }));
-    const topo = new THREE.Mesh(new THREE.PlaneGeometry(.92, .92), new THREE.MeshBasicMaterial({ map: legenda(item), transparent: true, toneMapped: false }));
-    topo.rotation.x = -Math.PI / 2; topo.position.y = .316;
-    g.add(corpo, topo);
+    const corpo = new THREE.Mesh(molde, new THREE.MeshPhysicalMaterial({ color: item.cor, roughness: .36, clearcoat: .7, clearcoatRoughness: .28 }));
+    corpo.castShadow = corpo.receiveShadow = true;
+    const topo = new THREE.Mesh(face, new THREE.MeshBasicMaterial({ map: legenda(item), transparent: true, toneMapped: false }));
+    const pino = new THREE.Mesh(haste, preto); pino.position.y = -.36;
+    g.add(corpo, topo, pino);
     const naLinha = Math.min(colunas, itens.length - Math.floor(i / colunas) * colunas); // última fileira centralizada
     g.position.set((i % colunas - (naLinha - 1) / 2) * passo, 0, (Math.floor(i / colunas) - (linhas - 1) / 2) * passo);
     g.userData = { i, altura: calmo ? .2 : 5 + i * .7 };
@@ -53,6 +77,8 @@ try {
     teclado.add(g); return g;
   });
 
+  const GIRO = -.34; // vista em diagonal
+  teclado.rotation.y = GIRO;
   let ativa = -1, afunda = -1, ate = 0;
   function escolhe(i) {
     afunda = i; ate = performance.now() + 220;
@@ -87,9 +113,10 @@ try {
   function ajusta() {
     const { width: w, height: h } = tela.getBoundingClientRect();
     render.setSize(w, h, false);
-    const a = w / h, m = Math.max(lx * .57 / a, lz * .78);
-    camera.left = -m * a; camera.right = -camera.left;
-    camera.top = m; camera.bottom = -camera.top;
+    const a = w / h, m = Math.max(lx * .58 / a, lz * 1.02);
+    camera.aspect = a;
+    camera.position.copy(mira).multiplyScalar(m / Math.tan(camera.fov * Math.PI / 360));
+    camera.lookAt(0, -.35, 0);
     camera.updateProjectionMatrix();
   }
   new ResizeObserver(ajusta).observe(tela); ajusta();
@@ -97,10 +124,10 @@ try {
   render.setAnimationLoop(agora => {
     if (!entrou) return;
     teclas.forEach((t, i) => {
-      const alvo = i === afunda && agora < ate ? -.2 : i === sobre ? -.12 : i === ativa ? .22 : 0;
+      const alvo = i === afunda && agora < ate ? -.2 : i === sobre ? -.12 : i === ativa ? .26 : 0;
       t.position.y += (alvo - t.position.y) * (t.position.y > 1 ? .09 : .25);
     });
-    teclado.rotation.y += ((calmo ? 0 : mx * .16 + Math.sin(agora / 2600) * .05) - teclado.rotation.y) * .05;
+    teclado.rotation.y += (GIRO + (calmo ? 0 : mx * .16 + Math.sin(agora / 2600) * .05) - teclado.rotation.y) * .05;
     teclado.rotation.x += ((calmo ? 0 : -my * .07) - teclado.rotation.x) * .05;
     render.render(cena, camera);
   });
