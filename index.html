@@ -87,27 +87,47 @@
   <section id="experiencia">
     <p class="rotulo">Carreira</p>
     <h2>Experiência profissional</h2>
-    <div class="carreira surge">
-      <ol class="empresas">
-        <li><button type="button" aria-pressed="true" style="--tom:#1b5cff" class="ativa"><b>01</b>Consultor.app</button></li>
-        <li><button type="button" aria-pressed="false" style="--tom:#5865f2"><b>02</b>A3S Ventures</button></li>
-        <li><button type="button" aria-pressed="false" style="--tom:#19c37d"><b>03</b>Netline Telecom</button></li>
-      </ol>
-      <div class="paineis">
-        <article class="painel ativa" style="--tom:#1b5cff">
-          <span class="quando">Atual</span>
-          <div class="vitrine"><i></i><i></i><i></i><div class="placa"><img src="assets/logo-consultor.png" alt="Logo Consultor.app" loading="lazy"></div></div>
-          <h3>Consultor.app</h3><p class="cargo">Engenheiro de Software, Inovação</p><p class="resumo">Atuo na frente de inovação de uma plataforma portuguesa de gestão para consultorias, concebendo e desenvolvendo novas funcionalidades para o produto.</p>
+    <div class="trilha surge">
+      <svg id="pista" viewBox="0 36 1100 274" aria-label="Pista com as empresas onde trabalhei">
+        <path id="linha" d="M40 190H190C300 190 330 80 440 80H660C770 80 800 190 910 190H1060"/>
+        <path id="rastro" d="M40 190H190C300 190 330 80 440 80H660C770 80 800 190 910 190H1060"/>
+        <g class="parada" style="--tom:#19c37d" data-x="115" role="button" tabindex="0" aria-label="Netline Telecom" aria-pressed="false">
+          <circle cx="115" cy="190" r="17"/>
+          <rect x="25" y="232" width="180" height="74" rx="16"/>
+          <image href="assets/logo-netline.webp" x="43" y="242" width="144" height="54"/>
+        </g>
+        <g class="parada" style="--tom:#6d78ff" data-x="550" role="button" tabindex="0" aria-label="A3S Ventures" aria-pressed="false">
+          <circle cx="550" cy="80" r="17"/>
+          <rect x="460" y="122" width="180" height="74" rx="16"/>
+          <image href="assets/logo-a3s.png" x="478" y="132" width="144" height="54"/>
+        </g>
+        <g class="parada" style="--tom:#2f7bff" data-x="985" role="button" tabindex="0" aria-label="Consultor.app" aria-pressed="false">
+          <circle cx="985" cy="190" r="17"/>
+          <rect x="895" y="232" width="180" height="74" rx="16"/>
+          <image href="assets/logo-consultor.png" x="913" y="242" width="144" height="54"/>
+        </g>
+        <g id="carro"><g transform="scale(1.35)">
+          <circle r="42" fill="transparent"/>
+          <rect x="-29" y="-29" width="22" height="11" rx="4" fill="#0b0c10" stroke="#596078"/><rect x="-22" y="-26" width="8" height="5" rx="2" fill="#eef1f8"/><rect x="-29" y="18" width="22" height="11" rx="4" fill="#0b0c10" stroke="#596078"/><rect x="-22" y="21" width="8" height="5" rx="2" fill="#eef1f8"/>
+          <rect x="-24" y="-18" width="16" height="36" rx="3" fill="#f4c21f"/>
+          <path d="M-26-13H2L12-5H25L28-20H38V20H28L25 5H12L2 13H-26Z" fill="#1c1e27" stroke="#8891ab" stroke-width="1.2"/>
+          <rect x="-19" y="-10" width="11" height="20" rx="2" fill="#0b0c10"/>
+          <rect x="-5" y="-9" width="17" height="18" rx="2" fill="#c4232f"/>
+          <rect x="-1" y="-4" width="8" height="8" fill="#0b0c10"/>
+          <path d="M12-3H30M12 0H30M12 3H30" fill="none" stroke="#f4c21f" stroke-width="1.2"/>
+          <circle cx="32" cy="-14" r="2.4" fill="#4fb8ff"/><circle cx="34" cy="-7" r="2.4" fill="#4fb8ff"/><circle cx="34" cy="0" r="2.4" fill="#4fb8ff"/><circle cx="34" cy="7" r="2.4" fill="#4fb8ff"/><circle cx="32" cy="14" r="2.4" fill="#4fb8ff"/>
+        </g></g>
+      </svg>
+      <p class="instrucao">Arraste o robô pela pista ou clique em uma empresa</p>
+      <div class="fichas">
+        <article class="ficha" style="--tom:#19c37d">
+          <h3>Netline Telecom <span class="quando">Anterior</span></h3><p class="cargo">Desenvolvedor de Sistemas</p><p class="resumo">Desenvolvi soluções para um provedor de internet e TV por assinatura: ferramentas internas voltadas à produtividade das equipes e sistemas criados para beneficiar os clientes.</p>
         </article>
-        <article class="painel" style="--tom:#5865f2">
-          <span class="quando">Anterior</span>
-          <div class="vitrine"><i></i><i></i><i></i><div class="placa"><img src="assets/logo-a3s.png" alt="Logo A3S Ventures" loading="lazy"></div></div>
-          <h3>A3S Ventures</h3><p class="cargo">Engenheiro de Software</p><p class="resumo">Liderei tecnicamente os produtos microSaaS da empresa, assumindo a definição da arquitetura, o desenvolvimento e a entrega de cada solução.</p>
+        <article class="ficha" style="--tom:#6d78ff">
+          <h3>A3S Ventures <span class="quando">Anterior</span></h3><p class="cargo">Engenheiro de Software</p><p class="resumo">Liderei tecnicamente os produtos microSaaS da empresa, assumindo a definição da arquitetura, o desenvolvimento e a entrega de cada solução.</p>
         </article>
-        <article class="painel" style="--tom:#19c37d">
-          <span class="quando">Anterior</span>
-          <div class="vitrine"><i></i><i></i><i></i><div class="placa"><img src="assets/logo-netline.webp" alt="Logo Netline Telecom" loading="lazy"></div></div>
-          <h3>Netline Telecom</h3><p class="cargo">Desenvolvedor de Sistemas</p><p class="resumo">Desenvolvi soluções para um provedor de internet e TV por assinatura: ferramentas internas voltadas à produtividade das equipes e sistemas criados para beneficiar os clientes.</p>
+        <article class="ficha" style="--tom:#2f7bff">
+          <h3>Consultor.app <span class="quando">Atual</span></h3><p class="cargo">Engenheiro de Software, Inovação</p><p class="resumo">Atuo na frente de inovação de uma plataforma portuguesa de gestão para consultorias, concebendo e desenvolvendo novas funcionalidades para o produto.</p>
         </article>
       </div>
     </div>
@@ -149,7 +169,8 @@
   <h2>Acompanhe meu trabalho</h2>
   <a class="botao claro grande" href="https://github.com/TomasFreitas">github.com/TomasFreitas</a>
 </footer>
-<script src="script.js"></script>
+<script src="trilha.js" defer></script>
+  <script src="script.js"></script>
 <script src="mapa.js"></script>
 <script type="module" src="sala.js"></script>
 </body>
