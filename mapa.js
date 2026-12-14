@@ -6,6 +6,7 @@
     pb: ['Paraíba', [
       ['Torneio Juvenil de Robótica', 'Campeão 13 vezes, em estaduais e etapas, de 2023 a 2026'],
       ['Olimpíada Brasileira de Robótica', 'Bicampeão regional e estadual de Resgate'],
+      ['Sumô Sertão Challenge, Cajazeiras', 'Campeão'],
       ['Robotec Paraíba', 'Campeão no Sumô 1,5 kg, no Resgate e no Sumô 500 g. Dois segundos lugares, em 2024'],
       ['Instituto Federal da Paraíba', 'Campeão geral da Mostra de Robótica, destaque do ano e homenagem da Reitora']]],
     cl: ['Chile', [['International Tournament of Robots, 2026', 'Campeão no Sumô, no Resgate no Plano e no Resgate de Alto Risco. 2º no Cabo de Guerra']]],
@@ -25,6 +26,7 @@
   // [local, cidade, lon, lat, deslocamento do rótulo (x, y), âncora]
   const PINS = [
     ['pb', 'João Pessoa', -34.86, -7.12, 1, 1.6, 'start'], ['pb', 'Cabedelo', -34.83, -6.97, 1, -.8, 'start'],
+    ['pb', 'Cajazeiras', -38.56, -6.89, -.6, 1.6, 'end'],
     ['pb', 'Patos', -37.28, -7.02, 0, 2.4, 'middle'], ['pb', 'Catolé do Rocha', -37.75, -6.34, 0, -1.3, 'middle'],
     ['ma', 'São Luís', -44.30, -2.53], ['ce', 'Fortaleza', -38.54, -3.73], ['ba', 'Salvador', -38.50, -12.97],
     ['go', 'Goiânia', -49.25, -16.69], ['sp', 'São Paulo', -46.63, -23.55], ['cl', 'Santiago', -70.65, -33.45]];
@@ -85,31 +87,56 @@
     return [(x0 + x1) / 2 - larg / 2, (y0 + y1) / 2 - alt / 2, larg, alt];
   };
 
-  lista.innerHTML = Object.entries(LOCAIS).map(([uf, [nome, feitos]]) =>
-    `<li data-uf="${uf}"><button type="button" aria-expanded="false">${nome}</button><div class="feitos"><dl>${
-      feitos.map(([c, t]) => `<dt>${c}</dt><dd>${t}</dd>`).join('')}</dl></div></li>`).join('');
+  const ORDEM = ['cl', 'sp', 'pb', 'ma', 'go', 'ce', 'ba', 'online'];
+  lista.innerHTML = ORDEM.map(uf => `<li data-uf="${uf}"><button type="button" aria-pressed="false">${LOCAIS[uf][0]}</button></li>`).join('');
+  const texto = raiz.querySelector('.feitos');
 
-  const atualizar = () => {
-    raiz.querySelectorAll('[data-uf]').forEach(el => el.classList.toggle('aceso', el.dataset.uf === local));
-    lista.querySelectorAll('li').forEach(li => li.firstChild.setAttribute('aria-expanded', li.dataset.uf === local));
-    svg.classList.toggle('perto', !!local && local !== 'online');
-    // arco da Paraíba até o local escolhido
-    arco.removeAttribute('d');
-    if (local && local !== 'pb' && local !== 'online') {
-      const [ax, ay] = xy(-37.3, -7), b = pins.find(p => p.uf === local);
-      const mx = (ax + b.x) / 2, my = (ay + b.y) / 2 - Math.hypot(b.x - ax, b.y - ay) * .28;
-      arco.setAttribute('d', `M${ax} ${ay}Q${mx} ${my} ${b.x} ${b.y}`);
+  // Cada estado cresce no próprio lugar; os menores crescem mais
+  const estados = [...svg.querySelectorAll('path.premiado')];
+  estados.forEach(p => { const c = p.getBBox(); p.style.setProperty('--s', Math.min(1.35, Math.max(1.07, 1 + 14 / Math.max(c.width, c.height)))); });
+
+  let fixo = null, espera = 0;
+  // aproximar: a câmera só se move quando o mouse está fora do mapa, para o estado não fugir do cursor
+  const mostrar = (uf, aproximar) => {
+    const mudou = uf !== local;
+    local = uf;
+    raiz.querySelectorAll('[data-uf]').forEach(el => el.classList.toggle('aceso', el.dataset.uf === uf));
+    lista.querySelectorAll('li').forEach(li => li.firstChild.setAttribute('aria-pressed', li.dataset.uf === uf));
+    const estado = estados.find(p => p.dataset.uf === uf);
+    if (estado && estado.nextSibling !== arco) svg.insertBefore(estado, arco);
+    svg.classList.toggle('perto', aproximar && !!uf && uf !== 'online');
+    if (mudou) {
+      texto.innerHTML = uf ? `<dl>${LOCAIS[uf][1].map(([c, t]) => `<dt>${c}</dt><dd>${t}</dd>`).join('')}</dl>` : '<p>Passe o mouse em um lugar.</p>';
+      arco.removeAttribute('d');
+      if (uf && uf !== 'pb' && uf !== 'online') {
+        const [ax, ay] = xy(-37.3, -7), b = pins.find(p => p.uf === uf);
+        const mx = (ax + b.x) / 2, my = (ay + b.y) / 2 - Math.hypot(b.x - ax, b.y - ay) * .28;
+        arco.setAttribute('d', `M${ax} ${ay}Q${mx} ${my} ${b.x} ${b.y}`);
+      }
     }
-    voar(enquadrar(local));
+    voar(enquadrar(aproximar ? uf : null));
   };
+  const agendar = (uf, aproximar) => { clearTimeout(espera); espera = setTimeout(() => mostrar(uf, aproximar), 90); };
 
+  raiz.addEventListener('pointerover', e => {
+    if (e.pointerType === 'touch') return;
+    const alvo = e.target.closest('button, path.premiado, .pin');
+    if (!alvo) return;
+    const uf = alvo.closest('[data-uf]').dataset.uf, naLista = alvo.tagName === 'BUTTON';
+    if (uf !== local || naLista !== svg.classList.contains('perto')) agendar(uf, naLista);
+  });
+  [svg, lista].forEach(area => area.addEventListener('pointerleave', e => {
+    if (e.pointerType !== 'touch') agendar(fixo, false);
+  }));
+  lista.addEventListener('focusin', e => mostrar(e.target.closest('li').dataset.uf, true));
   raiz.addEventListener('click', e => {
     const alvo = e.target.closest('button, path.premiado, .pin');
-    if (alvo) { const uf = alvo.closest('[data-uf]').dataset.uf; local = local === uf ? null : uf; }
-    else if (e.target.closest('svg')) local = null;
-    else return;
-    atualizar();
+    if (!alvo && !e.target.closest('svg')) return;
+    fixo = alvo ? alvo.closest('[data-uf]').dataset.uf : null;
+    clearTimeout(espera);
+    mostrar(fixo, !!fixo);
   });
   new ResizeObserver(desenhar).observe(svg);
   desenhar();
+  mostrar(null, false);
 })();

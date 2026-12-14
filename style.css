@@ -96,7 +96,8 @@ footer{text-align:center;padding:100px 20px 80px;border-top:1px solid var(--linh
 .palco svg.perto{-webkit-mask-image:radial-gradient(closest-side,#000 75%,transparent 108%);mask-image:radial-gradient(closest-side,#000 75%,transparent 108%)}
 .palco path{stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .palco .pais,.palco .uf{fill:none;stroke:#2c2c36}
-.palco .premiado{fill:#2b2418;stroke:#c9983f;transition:fill .3s}
+.palco .premiado{fill:#2b2418;stroke:#c9983f;transform-box:fill-box;transform-origin:center;transition:fill .3s,transform .3s}
+.palco svg:not(.perto) .premiado.aceso{transform:scale(var(--s));filter:drop-shadow(0 0 10px rgba(255,200,90,.55))}
 .palco .premiado:hover{fill:#6b5124}
 .palco .premiado.aceso{fill:#c8922f}
 .palco .arco{fill:none;stroke:#7fb2ff;stroke-width:1.5;stroke-dasharray:4 6;animation:traco 1s linear infinite;pointer-events:none}
@@ -107,17 +108,16 @@ footer{text-align:center;padding:100px 20px 80px;border-top:1px solid var(--linh
 .pin.aceso .onda{animation:pulso 2s ease-out infinite}
 @keyframes pulso{from{transform:scale(.4);opacity:.8}to{transform:scale(1.9);opacity:0}}
 .pin text{fill:#fff;font-weight:700;paint-order:stroke;stroke:#000;stroke-width:3px;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .2s;pointer-events:none}
-.pin:hover text,.perto .pin.aceso text{opacity:1}
+.perto .pin.aceso text,svg:not(.perto) .pin.aceso:not([data-uf=pb]) text{opacity:1}
 .premios h3{font:400 13px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--suave);margin-bottom:20px}
+.escolha{display:grid;grid-template-columns:auto 1fr;gap:32px;min-height:360px}
 .lugares{list-style:none;padding:0}
-.lugares button{font:inherit;font-size:clamp(24px,2.4vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.4;color:#4c4f5a;background:none;border:0;padding:0;cursor:pointer;transition:color .25s}
-.lugares button:hover{color:#a9adbb}
-.lugares .aceso button{color:#fff}
-.feitos{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s,visibility .45s}
-.feitos dl{overflow:hidden;margin:0}
-.aceso .feitos{grid-template-rows:1fr;visibility:visible}
-.feitos dt{margin-top:12px;color:#c9983f;font-size:14px}
-.feitos dd{margin:0 0 4px;color:#d5d7de;max-width:46ch}
-.aceso .feitos dl{padding-bottom:16px}
-@media (max-width:860px){.palco{grid-template-columns:1fr;gap:16px}.palco svg{height:440px}}
-@media (prefers-reduced-motion:reduce){.pin.aceso .onda,.palco .arco{animation:none}.feitos{transition:none}}
+.lugares button{font:inherit;font-size:clamp(22px,2.2vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.5;white-space:nowrap;color:#4c4f5a;background:none;border:0;padding:0;cursor:pointer;transition:color .25s,transform .25s}
+.lugares .aceso button{color:#fff;transform:translateX(10px)}
+.feitos dl{margin:0;animation:entra .35s both}
+.feitos p{color:var(--suave);font-size:15px;margin-top:10px}
+.feitos dt{margin-top:10px;color:#c9983f;font-size:14px}
+.feitos dd{margin:0 0 6px;color:#d5d7de}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+@media (max-width:860px){.palco{grid-template-columns:1fr;gap:16px}.escolha{gap:20px}.palco svg{height:440px}}
+@media (prefers-reduced-motion:reduce){.pin.aceso .onda,.palco .arco,.feitos dl{animation:none}}
