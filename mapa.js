@@ -93,9 +93,8 @@
   lista.innerHTML = ORDEM.map(uf => `<li data-uf="${uf}"><button type="button" aria-pressed="false">${LOCAIS[uf][0]}</button></li>`).join('');
   const texto = raiz.querySelector('.feitos');
   // enquanto nada é escolhido, o espaço da lista mostra o total
-  // um ponto do anel para cada título
   const TOTAL = 25;
-  const convite = `<div class="convite"><div class="medalha"><div class="anel" aria-hidden="true">${Array.from({ length: TOTAL }, (_, i) => `<i style="--a:${i * 360 / TOTAL}deg;--i:${i}"></i>`).join('')}</div><b>${TOTAL}</b></div><p>vezes campeão</p><span>Escolha um lugar no mapa ou na lista.</span></div>`;
+  const convite = `<div class="convite"><b>${TOTAL}</b><p>vezes campeão</p><span>Escolha um lugar no mapa ou na lista.</span></div>`;
 
   // o número sobe de 0 até o total toda vez que aparece
   let contagem = 0;
@@ -113,14 +112,13 @@
   };
   new IntersectionObserver(es => es[0].isIntersecting && contar(), { threshold: .5 }).observe(texto);
 
-  // a medalha inclina na direção do cursor
+  // a luz dentro do número acompanha o cursor
   if (!calmo) {
     texto.addEventListener('pointermove', e => {
       const r = texto.getBoundingClientRect();
-      texto.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 40 + 'deg');
-      texto.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 30 + 'deg');
+      texto.style.setProperty('--lx', ((e.clientX - r.left) / r.width) * 100 + '%');
     });
-    texto.addEventListener('pointerleave', () => ['--rx', '--ry'].forEach(v => texto.style.removeProperty(v)));
+    texto.addEventListener('pointerleave', () => texto.style.removeProperty('--lx'));
   }
 
   // Cada estado cresce no próprio lugar; os menores crescem mais
