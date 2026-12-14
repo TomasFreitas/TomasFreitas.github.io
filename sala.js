@@ -10,11 +10,12 @@ try {
   render.setPixelRatio(Math.min(devicePixelRatio, 2));
   render.shadowMap.enabled = true;
   render.toneMapping = THREE.ACESFilmicToneMapping;
-  render.toneMappingExposure = 1.15;
+  render.toneMappingExposure = 1.2;
   const cena = new THREE.Scene(), sala = new THREE.Group();
   cena.add(sala);
   cena.environment = new THREE.PMREMGenerator(render).fromScene(new RoomEnvironment(), .04).texture;
-  cena.environmentIntensity = .35;
+  cena.environmentIntensity = .18;
+  const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
   const camera = new THREE.OrthographicCamera(-8, 8, 8, -8, .1, 100);
   camera.position.set(14, 12, 14); camera.lookAt(0, 2, 0);
 
@@ -43,11 +44,9 @@ try {
 
   // ---------- Arquitetura ----------
   bloco(10.4, .5, 10.4, '#10121c', -.1, -.3, -.1, sala, .12);
-  const madeira = ['#2a2438', '#2e2740', '#262034', '#312a44'];
-  for (let i = 0; i < 16; i++) for (let j = 0; j < 4; j++)
-    bloco(.6, .06, 2.46, madeira[(i * 3 + j * 5) % 4], -4.7 + i * .625, -.02, -3.75 + j * 2.5 + (i % 2) * .3 - .15, sala, .012);
-  bloco(.4, 6.6, 10.4, '#1b1f3a', -5.2, 3.05, -.1);
-  bloco(10.4, 6.6, .4, '#20264a', .1, 3.05, -5.2);
+  bloco(10, .06, 10, mat('#161a33', { roughness: .5 }), 0, -.02, 0);
+  bloco(.4, 6.6, 10.4, '#121842', -5.2, 3.05, -.1);
+  bloco(10.4, 6.6, .4, '#171f52', .1, 3.05, -5.2);
   bloco(.12, .22, 10, '#3a4170', -4.96, .12, 0); bloco(10, .22, .12, '#3a4170', 0, .12, -4.96);
   bloco(.08, .08, 10, brilho('#4f7dff'), -4.96, 6.1, 0); bloco(10, .08, .08, brilho('#b45cff'), 0, 6.1, -4.96);
 
@@ -171,25 +170,16 @@ try {
     bola(.11, '#0b0c10', Math.cos(a) * .72, .14, Math.sin(a) * .72, cad);
   }
 
-  // ---------- Troféus e medalhas ----------
+  // ---------- Troféus ----------
   const trofeus = grupo(); trofeus.userData = { alvo: '#robotica', nome: 'Títulos' };
-  [2.55, 4.15].forEach(y => { bloco(.95, .1, 4.4, '#b98a5e', -4.52, y, 1.6, trofeus); [-.3, 3.5].forEach(z => bloco(.6, .09, .09, metal('#333'), -4.7, y - .1, z, trofeus)); });
+  bloco(.95, .1, 3.6, '#8a6a4a', -4.52, 3.0, 1.9, trofeus);
   const perfil = [[0, 0], [.1, 0], [.07, .08], [.05, .28], [.11, .34], [.24, .48], [.3, .72], [.33, .9], [.29, .9], [.26, .72], [.18, .52], [0, .46]].map(p => new THREE.Vector2(...p));
-  [[2.6, .2, 1, '#f5b83d'], [2.6, 1.5, 1.3, '#f5b83d'], [2.6, 2.85, .85, '#d5dbe6'], [4.2, .7, .9, '#c57a3d'], [4.2, 2.3, 1.15, '#f5b83d']].forEach(([y, z, s, cor]) => {
-    const t = grupo(-4.5, y, z, trofeus); t.scale.setScalar(s);
+  [[.8, 1, '#d5dbe6'], [1.9, 1.45, '#f5b83d'], [3, .9, '#c57a3d']].forEach(([z, e, cor]) => {
+    const t = grupo(-4.5, 3.05, z, trofeus); t.scale.setScalar(e);
     const m = metal(cor, { side: THREE.DoubleSide });
-    bloco(.46, .2, .46, '#171922', 0, .1, 0, t); bloco(.02, .09, .26, metal(cor), .235, .1, 0, t);
+    bloco(.46, .2, .46, '#171922', 0, .1, 0, t);
     peca(new THREE.LatheGeometry(perfil, 40), m, 0, .2, 0, t);
     [-.31, .31].forEach(dz => peca(new THREE.TorusGeometry(.14, .026, 10, 28), m, 0, .9, dz, t).rotation.y = Math.PI / 2);
-  });
-  // Troféu em forma de estrela
-  bloco(.4, .18, .4, '#171922', -4.5, 4.3, 3.35, trofeus); cil(.04, .04, .3, metal('#f5b83d'), -4.5, 4.52, 3.35, trofeus);
-  peca(new THREE.OctahedronGeometry(.26), metal('#f5b83d'), -4.5, 4.9, 3.35, trofeus);
-  ['#f5b83d', '#d5dbe6', '#c57a3d', '#f5b83d', '#d5dbe6', '#f5b83d', '#f5b83d'].forEach((cor, i) => {
-    const z = -.1 + i * .54, fita = ['#2f55d4', '#1faa62', '#c0392b'][i % 3];
-    [-.07, .07].forEach(dz => bloco(.02, .62, .09, fita, -4.93, 2.17, z + dz, trofeus).rotation.x = dz * 2.2);
-    cil(.21, .21, .05, metal(cor), -4.9, 1.72, z, trofeus).rotation.z = Math.PI / 2;
-    peca(new THREE.TorusGeometry(.14, .018, 8, 28), metal('#ffffff'), -4.87, 1.72, z, trofeus).rotation.y = Math.PI / 2;
   });
 
   // ---------- Parede do fundo ----------
@@ -216,21 +206,12 @@ try {
   certificado(3.6, 4.75, ['International Tournament', 'of Robots'], 'Três vezes campeão, Chile 2026');
   certificado(3.6, 2.95, ['Olimpíada Brasileira', 'de Robótica'], 'Bicampeão Estadual');
 
-  // Prateleira com livros
-  bloco(3.4, .1, .55, '#b98a5e', -1.1, 4.55, -4.72);
-  [['#e24b4b', .7], ['#2f55d4', .85], ['#3ee6b0', .65], ['#f5b83d', .78], ['#8b7bff', .72], ['#e6eaf5', .8]].forEach(([c, h], i) => {
-    bloco(.16, h, .42, c, -2.55 + i * .19, 4.6 + h / 2, -4.72); bloco(.1, .03, .01, '#fff', -2.55 + i * .19, 4.45 + h, -4.5);
-  });
-  // Planta na prateleira
-  cil(.2, .15, .3, '#d9d2c5', .1, 4.76, -4.7);
-  for (let i = 0; i < 14; i++) { const a = i * 2.4; const f = bola(.13, i % 2 ? '#2fa866' : '#237a4b', .1 + Math.cos(a) * .17, 4.98 + (i % 4) * .09, -4.7 + Math.sin(a) * .15); f.scale.set(1, .5, .7); f.rotation.z = a; }
-
   // ---------- Pista e robô ----------
   const curva = new THREE.EllipseCurve(1.3, 1.6, 2.6, 2.1);
   const tapete = textura(1024, 896, g => {
-    g.fillStyle = '#f1f3f7'; g.fillRect(0, 0, 1024, 896);
-    g.strokeStyle = '#d5d9e2'; g.lineWidth = 3; for (let i = 0; i <= 1024; i += 128) { g.strokeRect(i, 0, 128, 896); g.strokeRect(0, i, 1024, 128); }
-    g.strokeStyle = '#111'; g.lineWidth = 24; g.beginPath(); g.ellipse(512, 448, 2.6 / 6.4 * 1024, 2.1 / 5.4 * 896, 0, 0, 7); g.stroke();
+    g.fillStyle = '#1b2040'; g.fillRect(0, 0, 1024, 896);
+    g.strokeStyle = '#262c54'; g.lineWidth = 3; for (let i = 0; i <= 1024; i += 128) { g.strokeRect(i, 0, 128, 896); g.strokeRect(0, i, 1024, 128); }
+    g.strokeStyle = '#dbe4ff'; g.lineWidth = 16; g.beginPath(); g.ellipse(512, 448, 2.6 / 6.4 * 1024, 2.1 / 5.4 * 896, 0, 0, 7); g.stroke();
     g.fillStyle = '#1faa62'; g.fillRect(470, 40, 40, 62); g.fillRect(520, 40, 40, 62);
     g.fillStyle = '#d23b3b'; g.fillRect(920, 420, 70, 56);
     for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#111' : '#fff'; g.fillRect(450 + i * 16, 790, 16, 34); }
@@ -266,23 +247,24 @@ try {
   fio([[-.3, .65, .05], [-.45, .5, .2], [.2, .22, .25], [.62, .17, .2]], '#4f7dff', .014, corpo);
   cil(.014, .014, .38, metal('#bbb'), -.38, .8, .2, corpo); bola(.055, brilho('#ff4b4b', 3), -.38, 1.01, .2, corpo);
 
-  // Caixa de peças no canto
-  bloco(1.1, .55, .8, '#2f55d4', -3.9, .3, 4.1, sala, .06);
-  bloco(1.18, .09, .88, '#24439f', -3.9, .6, 4.1);
-  [[-4.15, '#f5b83d'], [-3.85, '#e24b4b'], [-3.6, '#3ee6b0']].forEach(([x, c], i) => peca(new THREE.TorusGeometry(.12, .045, 8, 20), mat(c), x, .7, 4 + i * .1).rotation.x = Math.PI / 2);
-
-  cena.add(new THREE.HemisphereLight('#aab8ff', '#1a1020', 1.7));
-  const sol = new THREE.DirectionalLight('#ffffff', 1.8);
+  cena.add(new THREE.HemisphereLight('#8a9bff', '#0d0a18', .8));
+  const sol = new THREE.DirectionalLight('#c8d2ff', .8);
   sol.position.set(7, 12, 8); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); sol.shadow.bias = -.0004;
   Object.assign(sol.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9 });
   cena.add(sol);
   const luz = (cor, x, y, z) => { const l = new THREE.PointLight(cor, 18, 9); l.position.set(x, y, z); cena.add(l); };
-  luz('#3f6bff', -3.5, 4.5, 2); luz('#a04bff', 2, 4.5, -3.5);
+  luz('#2f55ff', -3.5, 4.8, 2); luz('#a04bff', 2.5, 5, -3.5); luz('#8fd0ff', -1, 3.2, -3.2);
 
   // Interação: girar, apontar e clicar
   const raio = new THREE.Raycaster(), ponto = new THREE.Vector2(9, 9), alvos = [monitores, trofeus, robo];
   const dica = document.getElementById('dica'), textoDica = dica.textContent;
-  let giro = 0, parallax = 0, arraste = null, andou = 0;
+  const orbita = new OrbitControls(camera, tela);
+  orbita.target.set(0, 2, 0);
+  Object.assign(orbita, { enableZoom: false, enablePan: false, enableDamping: !calmo, dampingFactor: .06, rotateSpeed: .8,
+    minAzimuthAngle: Math.PI / 4 - .75, maxAzimuthAngle: Math.PI / 4 + .75, minPolarAngle: Math.PI / 4.5, maxPolarAngle: Math.PI / 2.15 });
+  tela.style.touchAction = 'pan-y'; // no celular, arrastar na vertical continua rolando a página
+  orbita.update();
+  let inicio = [0, 0];
   function acha(e) {
     const r = tela.getBoundingClientRect();
     ponto.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
@@ -291,19 +273,13 @@ try {
     while (o && !alvos.includes(o)) o = o.parent;
     return o;
   }
-  tela.addEventListener('pointerdown', e => { arraste = e.clientX; andou = 0; });
-  addEventListener('pointerup', () => arraste = null);
-  addEventListener('pointercancel', () => arraste = null);
-  addEventListener('pointermove', e => {
-    parallax = (e.clientX / innerWidth - .5) * .25;
-    if (arraste !== null) { const d = e.clientX - arraste; giro = Math.max(-.6, Math.min(.6, giro + d * .006)); andou += Math.abs(d); arraste = e.clientX; }
-  });
+  tela.addEventListener('pointerdown', e => inicio = [e.clientX, e.clientY]);
   tela.addEventListener('pointermove', e => {
     const o = acha(e);
     tela.style.cursor = o ? 'pointer' : '';
     dica.textContent = o ? o.userData.nome + ': clique para ver' : textoDica;
   });
-  tela.addEventListener('click', e => { const o = andou < 6 && acha(e); if (o) document.querySelector(o.userData.alvo).scrollIntoView(); });
+  tela.addEventListener('click', e => { const o = Math.hypot(e.clientX - inicio[0], e.clientY - inicio[1]) < 6 && acha(e); if (o) document.querySelector(o.userData.alvo).scrollIntoView(); });
 
   function ajusta() {
     const { width: w, height: h } = tela.getBoundingClientRect();
@@ -324,7 +300,7 @@ try {
     const p = curva.getPoint(t % 1), d = curva.getTangent(t % 1);
     robo.position.set(p.x, 0, p.y); robo.rotation.y = -Math.atan2(d.y, d.x);
     if (!calmo) { rodas.forEach(r => r.rotation.z -= dt * 5); helices.forEach(h => h.rotation.x += dt * 8); }
-    sala.rotation.y += (giro + (calmo ? 0 : parallax) - sala.rotation.y) * .08;
+    orbita.update();
     render.render(cena, camera);
   });
 } catch (erro) {
