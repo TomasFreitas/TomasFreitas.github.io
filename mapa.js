@@ -78,10 +78,11 @@
     const meus = pins.filter(p => p.uf === uf);
     const media = k => meus.reduce((s, p) => s + p[k], 0) / meus.length;
     if (uf === 'pb') return [media('x') + 2 - 31, media('y') - 25, 62, 50];
-    // enquadra o trajeto inteiro: Paraíba e o destino
-    const [ax, ay] = xy(-37.3, -7), bx = media('x'), by = media('y');
-    const larg = Math.max(150, Math.abs(bx - ax) * 1.4), alt = Math.max(120, Math.abs(by - ay) * 1.5);
-    return [(ax + bx) / 2 - larg / 2, (ay + by) / 2 - alt / 2, larg, alt];
+    // enquadra o estado inteiro junto com a Paraíba, de onde sai o trajeto
+    const [ax, ay] = xy(-37.3, -7), c = svg.querySelector(`path[data-uf="${uf}"]`).getBBox();
+    const x0 = Math.min(ax, c.x), x1 = Math.max(ax, c.x + c.width), y0 = Math.min(ay, c.y), y1 = Math.max(ay, c.y + c.height);
+    const larg = Math.max(150, (x1 - x0) * 1.5), alt = Math.max(120, (y1 - y0) * 1.5);
+    return [(x0 + x1) / 2 - larg / 2, (y0 + y1) / 2 - alt / 2, larg, alt];
   };
 
   lista.innerHTML = Object.entries(LOCAIS).map(([uf, [nome, feitos]]) =>

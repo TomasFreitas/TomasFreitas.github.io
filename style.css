@@ -93,7 +93,7 @@ footer{text-align:center;padding:100px 20px 80px;border-top:1px solid var(--linh
 .premios{margin-top:32px}
 .palco{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
 .palco svg{width:100%;height:clamp(440px,76vh,700px);cursor:pointer}
-.palco svg.perto{-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
+.palco svg.perto{-webkit-mask-image:radial-gradient(closest-side,#000 75%,transparent 108%);mask-image:radial-gradient(closest-side,#000 75%,transparent 108%)}
 .palco path{stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .palco .pais,.palco .uf{fill:none;stroke:#2c2c36}
 .palco .premiado{fill:#2b2418;stroke:#c9983f;transition:fill .3s}
