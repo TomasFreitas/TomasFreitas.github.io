@@ -110,3 +110,15 @@ footer{text-align:center;padding:100px 20px 80px;border-top:1px solid var(--linh
   section{padding-block:70px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.surge{opacity:1;transform:none}}
+
+.mapa{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;align-items:center;margin-top:48px}
+.mapa h3{font-size:26px}.mapa p{color:var(--suave);margin:6px 0 20px}
+.mapa ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.mapa li{border:1px solid var(--linha);border-radius:99px;padding:8px 18px;cursor:default;transition:background .2s,color .2s}
+.mapa li.aceso{background:#e3ad45;border-color:#e3ad45;color:#111}
+.mapa svg{width:100%;max-height:640px}
+.mapa path{stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.mapa .pais,.mapa .uf{fill:#14141a;stroke:#3a3a48}
+.mapa .premiado{fill:#b9822a;stroke:#ffd98a;transition:fill .2s,filter .2s}
+.mapa .premiado.aceso{fill:#ffc65a;filter:drop-shadow(0 0 8px #ffc65a)}
+@media (max-width:760px){.mapa{grid-template-columns:1fr}}
