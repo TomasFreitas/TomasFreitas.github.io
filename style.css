@@ -31,18 +31,20 @@ h1{font-size:clamp(40px,5.6vw,76px);line-height:1.18;letter-spacing:-.03em}
 .cena.sem3d{background:url(assets/foto.jpg) center/contain no-repeat}
 .dica{position:absolute;bottom:0;left:0;right:0;text-align:center;font:400 12px 'JetBrains Mono',monospace;color:var(--suave)}
 
-.bento{display:grid;grid-template-columns:repeat(5,1fr);gap:56px 32px;margin-top:30px}
-.projeto{grid-column:span 2;min-width:0}.projeto.maior{grid-column:span 3}
-.projeto.larga{grid-column:1/-1}
-.tela{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid var(--linha);background:var(--sup);transition:box-shadow .35s,border-color .35s}
-.projeto.maior .tela{aspect-ratio:4/3}.projeto.larga .tela{aspect-ratio:21/9}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 24px;margin-top:30px}
+.projeto.destaque{grid-column:1/-1;display:grid;grid-template-columns:1.7fr 1fr;gap:32px;align-items:center}
+.destaque .info h3{font-size:clamp(32px,3.6vw,46px);margin-top:0}
+.projeto.viva.destaque{display:flex}
+.projeto{display:flex;flex-direction:column;min-width:0}
+.tela{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--linha);background:var(--sup);transition:box-shadow .35s,border-color .35s}
 .tela:hover{border-color:#6c7a99;box-shadow:0 0 40px rgba(180,205,255,.25)}
 .tela img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
 .tela:hover img{transform:scale(1.03)}
 .tela button{position:absolute;right:14px;bottom:14px;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#fff;color:#000;font:700 14px Manrope,sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 .tela iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
 .projeto.viva{grid-column:1/-1}.projeto.viva .tela{aspect-ratio:auto;height:min(75vh,680px)}
-.projeto h3{font-size:28px;margin-top:18px}.projeto h3 a:hover{color:#7fb2ff}
+.projeto .chips,.projeto .links{margin-top:12px}
+.projeto h3{font-size:24px;margin-top:16px}.projeto h3 a:hover{color:#7fb2ff}
 .projeto p{color:var(--suave)}
 .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips li{font:400 12px 'JetBrains Mono',monospace;border:1px solid var(--linha);border-radius:6px;padding:5px 10px}
@@ -81,8 +83,7 @@ footer{text-align:center;padding:100px 20px 80px;border-top:1px solid var(--linh
   .hero,.sobre,.carreira{grid-template-columns:1fr}
   .hero{min-height:0}
   nav{display:none}
-  .bento{grid-template-columns:1fr}.projeto,.projeto.maior{grid-column:1/-1}
-  .projeto .tela,.projeto.maior .tela,.projeto.larga .tela{aspect-ratio:16/10}
+  .grade{grid-template-columns:1fr}.projeto.destaque{display:flex}
   .projeto.viva .tela{aspect-ratio:auto}
   .empresas{display:none}.painel{padding:22px}.placa{width:84%}
   section{padding-block:70px}
@@ -123,3 +124,4 @@ footer{text-align:center;padding:100px 20px 80px;border-top:1px solid var(--linh
 @keyframes entra{from{opacity:0;transform:translateY(8px)}}
 @media (max-width:860px){.palco{grid-template-columns:1fr;gap:16px}.escolha{gap:20px}.palco svg{height:440px}}
 @media (prefers-reduced-motion:reduce){.pin.aceso .onda,.palco .arco,.feitos>div{animation:none}}
+@media (hover:hover){.tela button{opacity:0;transition:opacity .25s}.tela:hover button,.tela button:focus-visible{opacity:1}}
