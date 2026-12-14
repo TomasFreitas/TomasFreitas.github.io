@@ -158,3 +158,5 @@ footer{text-align:center;padding:100px 20px 80px;border-top:1px solid var(--linh
 .redes a:hover,.redes a:focus-visible{color:#fff}
 .redes a:hover i,.redes a:focus-visible i{translate:0 -6px;scale:1.2}
 #contato .fim{position:absolute;bottom:28px;left:0;right:0;margin:0;color:var(--suave);font-size:13px}
+
+.feitos h4 small{display:block;margin-bottom:2px;color:var(--suave);font:600 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}

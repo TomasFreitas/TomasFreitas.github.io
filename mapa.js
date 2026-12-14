@@ -5,26 +5,26 @@
   // Uma conquista por linha
   const LOCAIS = {
     pb: ['Paraíba', [
-      ['Torneio Juvenil de Robótica, estadual', ['Campeão no Sumô 1,5 kg (2023 a 2026)', 'Campeão no Resgate no Plano (2023, 2024 e 2026)', 'Campeão no Cabo de Guerra (2024)', 'Campeão no Sumô Controlado 1,5 kg (2026)', 'Campeão no Resgate de Alto Risco (2026)']],
+      ['Torneio Juvenil de Robótica', ['Campeão no Sumô 1,5 kg (2023 a 2026)', 'Campeão no Resgate no Plano (2023, 2024 e 2026)', 'Campeão no Cabo de Guerra (2024)', 'Campeão no Sumô Controlado 1,5 kg (2026)', 'Campeão no Resgate de Alto Risco (2026)'], 'Estadual'],
       ['Torneio Juvenil de Robótica, etapas de 2026', ['Campeão no Sumô 1,5 kg em Catolé do Rocha', 'Campeão no Resgate no Plano em Catolé do Rocha', 'Campeão no Sumô 1,5 kg em Patos']],
-      ['Olimpíada Brasileira de Robótica', ['Campeão regional de Resgate (2023 e 2024)', 'Campeão estadual de Resgate (2023 e 2024)']],
+      ['Olimpíada Brasileira de Robótica', ['Campeão regional de Resgate (2023 e 2024)', 'Campeão estadual de Resgate (2023 e 2024)'], 'Regional e estadual'],
       ['Sumô Sertão Challenge, Cajazeiras', ['Campeão no Sumô 1,5 kg']],
       ['Robotec Paraíba, 2024', ['Campeão no Sumô 1,5 kg', 'Campeão no Resgate', 'Campeão no Sumô 500 g Controlado', '2º lugar no Sumô 500 g Autônomo', '2º lugar no Cabo de Guerra']],
-      ['Instituto Federal da Paraíba', ['Campeão geral da Mostra de Robótica (2023)', 'Homenagem da Reitora (2023)', 'Destaque do Ano (2022 e 2024)']]]],
-    cl: ['Chile', [['International Tournament of Robots, 2026', ['Campeão no Sumô 1,5 kg', 'Campeão no Resgate no Plano', 'Campeão no Resgate de Alto Risco', '2º lugar no Cabo de Guerra']]]],
-    ma: ['Maranhão', [['Liga Nacional de Robótica, 2026', ['Campeão no Sumô 1,5 kg']]]],
-    ce: ['Ceará', [['CONNEPI, 2026', ['Campeão no Sumô 1,5 kg']]]],
-    sp: ['São Paulo', [['Torneio Juvenil de Robótica, 2025', ['Vice-campeão nacional no Sumô 1,5 kg']]]],
+      ['Instituto Federal da Paraíba', ['Campeão geral da Mostra de Robótica (2023)', 'Homenagem da Reitora (2023)', 'Destaque do Ano (2022 e 2024)'], 'Institucional']]],
+    cl: ['Chile', [['International Tournament of Robots, 2026', ['Campeão no Sumô 1,5 kg', 'Campeão no Resgate no Plano', 'Campeão no Resgate de Alto Risco', '2º lugar no Cabo de Guerra'], 'Internacional']]],
+    ma: ['Maranhão', [['Liga Nacional de Robótica, 2026', ['Campeão no Sumô 1,5 kg'], 'Nacional']]],
+    ce: ['Ceará', [['CONNEPI, 2026', ['Campeão no Sumô 1,5 kg'], 'Norte e Nordeste']]],
+    sp: ['São Paulo', [['Torneio Juvenil de Robótica, 2025', ['Vice-campeão nacional no Sumô 1,5 kg'], 'Nacional']]],
     go: ['Goiás', [
-      ['Olimpíada Brasileira de Robótica, 2024', ['Finalista nacional', '4º lugar do Brasil', 'Prêmio de Divulgação Científica', 'Convocado para a Super Regional das Américas', 'Convocado para o Mundial da RoboCup 2025']],
-      ['Mostra Nacional de Robótica, 2024', ['Finalista nacional']]]],
+      ['Olimpíada Brasileira de Robótica, 2024', ['Finalista nacional', '4º lugar do Brasil', 'Prêmio de Divulgação Científica', 'Convocado para a Super Regional das Américas', 'Convocado para o Mundial da RoboCup 2025'], 'Nacional'],
+      ['Mostra Nacional de Robótica, 2024', ['Finalista nacional'], 'Nacional']]],
     ba: ['Bahia', [
-      ['Olimpíada Brasileira de Robótica, 2023', ['Finalista nacional', '8º lugar do Brasil', 'Melhor Estratégia de Resgate']],
-      ['Mostra Nacional de Robótica, 2023', ['Finalista nacional', 'Premiado com bolsa CNPq Júnior']]]],
+      ['Olimpíada Brasileira de Robótica, 2023', ['Finalista nacional', '8º lugar do Brasil', 'Melhor Estratégia de Resgate'], 'Nacional'],
+      ['Mostra Nacional de Robótica, 2023', ['Finalista nacional', 'Premiado com bolsa CNPq Júnior'], 'Nacional']]],
     online: ['Online', [
-      ['International Tournament of Robots, 2023', ['Campeão no Sumô 1,5 kg', '2º lugar no Resgate no Plano']],
-      ['International Tournament of Robots, 2022', ['2º lugar na Viagem ao Centro da Terra']],
-      ['Torneio Juvenil de Robótica, 2022', ['Vice-campeão nacional na Viagem ao Centro da Terra']]]]
+      ['International Tournament of Robots, 2023', ['Campeão no Sumô 1,5 kg', '2º lugar no Resgate no Plano'], 'Internacional'],
+      ['International Tournament of Robots, 2022', ['2º lugar na Viagem ao Centro da Terra'], 'Internacional'],
+      ['Torneio Juvenil de Robótica, 2022', ['Vice-campeão nacional na Viagem ao Centro da Terra'], 'Nacional']]]
   };
   // [local, cidade, lon, lat, deslocamento do rótulo (x, y), âncora]
   const PINS = [
@@ -109,8 +109,8 @@
     if (estado && estado.nextSibling !== arco) svg.insertBefore(estado, arco);
     svg.classList.toggle('perto', aproximar && !!uf && uf !== 'online');
     if (mudou) {
-      texto.innerHTML = uf ? `<div class="${LOCAIS[uf][1].flatMap(g => g[1]).length > 8 ? 'longo' : ''}">${LOCAIS[uf][1].map(([c, linhas]) =>
-        `<section><h4>${c}</h4><ul>${linhas.map(t => `<li>${t}</li>`).join('')}</ul></section>`).join('')}</div>` : '';
+      texto.innerHTML = uf ? `<div class="${LOCAIS[uf][1].flatMap(g => g[1]).length > 8 ? 'longo' : ''}">${LOCAIS[uf][1].map(([c, linhas, nivel]) =>
+        `<section><h4>${nivel ? `<small>${nivel}</small>` : ''}${c}</h4><ul>${linhas.map(t => `<li>${t}</li>`).join('')}</ul></section>`).join('')}</div>` : '';
       arco.removeAttribute('d');
       if (uf && uf !== 'pb' && uf !== 'online') {
         const [ax, ay] = xy(-37.3, -7), b = pins.find(p => p.uf === uf);
