@@ -209,3 +209,5 @@ main>section:not(.hero)>.rotulo::before{content:"0" counter(bloco);color:#7fb2ff
 .na-tela .indice [aria-current="true"] i{animation-play-state:running}
 .carrossel:hover .indice i,.carrossel:focus-within .indice i,.carrossel.aberto .indice i{animation-play-state:paused}
 @keyframes encher{from{transform:scaleX(0)}}
+/* altura fixa: a lista não pode se mexer quando o texto ao lado muda de tamanho */
+@media (min-width:861px){.escolha{height:540px;align-items:stretch}.lugares{align-self:center}.feitos{min-height:0;overflow-y:auto}.feitos>div{margin-block:auto}.feitos{justify-content:flex-start}}
