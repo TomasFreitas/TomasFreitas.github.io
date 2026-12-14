@@ -56,10 +56,3 @@ todos('.vitrine').forEach(v => {
   });
   v.addEventListener('pointerleave', () => { p.style.removeProperty('--rx'); p.style.removeProperty('--ry'); });
 });
-
-// Mapa: lista e estados acendem juntos
-todos('.mapa [data-uf]').forEach(el => {
-  const acender = liga => todos(`.mapa [data-uf="${el.dataset.uf}"]`).forEach(x => x.classList.toggle('aceso', liga));
-  ['pointerenter', 'focus'].forEach(ev => el.addEventListener(ev, () => acender(true)));
-  ['pointerleave', 'blur'].forEach(ev => el.addEventListener(ev, () => acender(false)));
-});
